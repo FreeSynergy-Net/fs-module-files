@@ -6,7 +6,8 @@
 mod common;
 
 use common::{Fx, id_of, invoke, names, page, text};
-use fs_storage::sample;
+use fs_kernel_interfaces::object::Keyed as _;
+use fs_kernel_storage::sample;
 
 #[tokio::test]
 async fn the_list_shows_the_real_names_with_their_fields() {
@@ -71,7 +72,7 @@ async fn a_folder_made_by_the_command_is_a_real_folder_in_the_listing_of_its_par
         &[("name", "Photos")],
     )
     .await;
-    assert_eq!(again.unwrap_err().status, 409);
+    assert_eq!(again.unwrap_err().status().code(), 409);
 }
 
 #[tokio::test]
@@ -81,7 +82,7 @@ async fn trash_and_restore_go_through_the_commands_and_delete_takes_only_the_tra
     let id = id_of(&root, "hello.txt");
     // delete for good is refused for an entry that is not in the trash
     let early = invoke(&fx.core, &fx.me, "files.delete", &id, &[]).await;
-    assert_eq!(early.unwrap_err().kind, "not-in-trash");
+    assert_eq!(early.unwrap_err().kind().key(), "not-in-trash");
     assert!(fx.path().join("hello.txt").exists());
 
     let done = invoke(&fx.core, &fx.me, "files.trash", &id, &[])
@@ -117,7 +118,7 @@ async fn trash_and_restore_go_through_the_commands_and_delete_takes_only_the_tra
     );
     assert!(!fx.path().join("hello.txt").exists());
     let gone = invoke(&fx.core, &fx.me, "files.get", &id, &[]).await;
-    assert_eq!(gone.unwrap_err().kind, "unknown-record");
+    assert_eq!(gone.unwrap_err().kind().key(), "unknown-record");
 }
 
 #[tokio::test]
@@ -156,7 +157,7 @@ async fn no_name_and_no_id_leaves_the_folder() {
     let id = id_of(&root, "hello.txt");
     for bad in ["../outside.txt", "a/b", "..", "/etc/passwd", "a\\b"] {
         let said = invoke(&fx.core, &fx.me, "files.rename", &id, &[("name", bad)]).await;
-        assert_eq!(said.unwrap_err().status, 422, "{bad}");
+        assert_eq!(said.unwrap_err().status().code(), 422, "{bad}");
         let made = invoke(
             &fx.core,
             &fx.me,
@@ -165,13 +166,13 @@ async fn no_name_and_no_id_leaves_the_folder() {
             &[("name", bad)],
         )
         .await;
-        assert_eq!(made.unwrap_err().status, 422, "{bad}");
+        assert_eq!(made.unwrap_err().status().code(), 422, "{bad}");
     }
     for bad in ["../..", "/etc", "../outside.txt"] {
         let get = invoke(&fx.core, &fx.me, "files.get", bad, &[]).await;
-        assert_eq!(get.unwrap_err().status, 404, "{bad}");
+        assert_eq!(get.unwrap_err().status().code(), 404, "{bad}");
         let moved = invoke(&fx.core, &fx.me, "files.move", &id, &[("to", bad)]).await;
-        assert_eq!(moved.unwrap_err().status, 404, "{bad}");
+        assert_eq!(moved.unwrap_err().status().code(), 404, "{bad}");
         assert!(
             page(&fx.core, &fx.me, &format!("folder?id={bad}"))
                 .await
@@ -201,7 +202,7 @@ async fn the_list_command_names_the_scope_and_pages_and_sorts() {
     assert_eq!(first.text, "files-list:2:more");
     let sorted = invoke(&fx.core, &fx.me, "files.list", "", &[("sort", "type")]).await;
     assert_eq!(
-        sorted.unwrap_err().status,
+        sorted.unwrap_err().status().code(),
         400,
         "a sort by type is not in this version"
     );

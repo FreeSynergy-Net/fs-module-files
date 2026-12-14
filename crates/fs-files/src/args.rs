@@ -7,8 +7,8 @@
 
 use std::collections::BTreeMap;
 
-use fs_interfaces::module::{Invocation, Refusal};
-use fs_storage::{EntryId, EntryName};
+use fs_kernel_interfaces::module::{Invocation, Refusal};
+use fs_kernel_storage::{EntryId, EntryName};
 
 use crate::errors::{refusal_of, refuse};
 use crate::keys::PAGE_MAX;

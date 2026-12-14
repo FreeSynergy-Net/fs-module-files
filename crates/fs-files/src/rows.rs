@@ -3,8 +3,8 @@
 //! Pattern: Adapter (Projection) – the `Entry` of the storage contract as a `RecordView` by the field names of
 //! `catalog/forms.json` (`name`, `kind`, `size`, `modified`, `type`, `id`, `state`). A time is RFC 3339 (UTC); a folder has no size.
 
-use fs_interfaces::module::{RecordView, Value};
-use fs_storage::{Entry, Kind};
+use fs_kernel_interfaces::module::{RecordView, Value};
+use fs_kernel_storage::{Entry, Kind};
 
 use crate::keys::STATE_TRASH;
 

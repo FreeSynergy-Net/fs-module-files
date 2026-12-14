@@ -5,7 +5,7 @@
 
 #![allow(clippy::result_large_err)] // `Refusal` is the one refusal type of the contract `ModuleCore`
 
-use fs_interfaces::module::Invocation;
+use fs_kernel_interfaces::module::Invocation;
 use fs_kernel_registry::Keyed;
 
 use crate::args::{Args, GET_ARGS, LIST_ARGS, bad};

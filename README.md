@@ -26,16 +26,16 @@ It needs the module `person` for the owner and does not start without it. See `C
 
 ## Layout
 
-- `crates/fs-files`: the logic over the trait `StorageProvider` of `fs-storage`: scope, rows, offers, command objects. No door.
+- `crates/fs-files`: the logic over the trait `StorageProvider` of `fs-kernel-storage`: scope, rows, offers, command objects. No door.
 - `crates/fs-files-service`: the door: `FilesCore` (a `ModuleCore` for `fs_rpc::Guarded`), the rules, serve, maker, the binary
   `fs-files-service`, and the embedded copy of the catalog.
 - `catalog/`: `commands.json`, `forms.json`, `types.bin`, `settings.toml`; `texts/`: the words (en, de).
 
 ## Building
 
-The storage contract `fs-storage` (branch `next/0.7.0` of fs-kernel-interfaces) and the provider `fs-lib-storage-local` are not
-released: the workspace patches them to local checkouts next to this one (`../ki-next`, `../fs-lib-storage-local`). A CI-green
-build waits for their release (see `CHECKLIST.md`). The capability keys `files.*` wait for the release of the branch
-`unreviewed/capabilities-files-keys` of fs-kernel-interfaces: the starter drops a command whose key it does not know.
+The storage contract `fs-kernel-storage` and the contracts `fs-kernel-interfaces`, `fs-kernel-module` (branch `next/0.7.0` of
+fs-kernel-interfaces), `fs-rpc`, the person service and the provider `fs-lib-storage-local` are not released: the workspace carries a
+dev `[patch.freesynergy]` that points at their heads by git rev (a clearly marked block in the last commit, removed before the tag).
+A CI-green build waits for their release (see `CHECKLIST.md`). The capability keys `files.*` are on `next/0.7.0` (`capabilities.txt`).
 
 Licence: MIT OR Apache-2.0.

@@ -2,8 +2,8 @@
 //!
 //! Pattern: Value object – what `Files::list` answers; it turns itself into rows, each dressed with what it offers.
 
-use fs_interfaces::module::RecordView;
-use fs_storage::Entry;
+use fs_kernel_interfaces::module::RecordView;
+use fs_kernel_storage::Entry;
 
 use crate::offer::Offer;
 use crate::rows::{Standing, entry_row};

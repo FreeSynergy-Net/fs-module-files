@@ -1,7 +1,7 @@
 //! The files of `catalog/` agree with the contract and with the code: forms.txt, the capability list, the form source level, the
 //! commands as the host reads them, the type catalog (golden file), and every capability is served.
 //!
-//! Pattern: Contract test + golden file test – the files are the declaration, `fs_interfaces`/`fs_module` the contract; `FS_BLESS=1`
+//! Pattern: Contract test + golden file test – the files are the declaration, `fs_kernel_interfaces`/`fs_kernel_module` the contract; `FS_BLESS=1`
 //! renews `catalog/types.bin`, nothing else does.
 
 mod common;
@@ -14,9 +14,10 @@ use fs_files::{
     TRASH_ARGS,
 };
 use fs_files_service::{read_type_catalog, type_catalog_bytes};
-use fs_interfaces::capabilities::{is_known, is_well_formed};
-use fs_interfaces::forms::{Art, find_key};
-use fs_module::{CommandKind, read_commands};
+use fs_kernel_interfaces::capabilities::{is_known, is_well_formed};
+use fs_kernel_interfaces::forms::{Art, find_key};
+use fs_kernel_interfaces::object::Keyed as _;
+use fs_kernel_module::{CommandKind, read_commands};
 use fs_types::DescribesType as _;
 use serde_json::Value;
 
@@ -78,7 +79,7 @@ fn the_forms_agree_with_forms_txt() {
     }
 }
 
-/// The topic `files` is on the list of fs-interfaces; the eight command keys are the additive change of the branch
+/// The topic `files` is on the list of fs-kernel-interfaces; the eight command keys are the additive change of the branch
 /// `unreviewed/capabilities-files-keys` of fs-kernel-interfaces. Until a release carries them they are the ONLY keys that are not
 /// known (the starter drops a command whose key is unknown); once known, this test stays green.
 #[test]
@@ -97,7 +98,7 @@ fn the_capability_is_on_the_list_and_only_the_files_keys_are_pending() {
     );
     assert_eq!(
         json(COMMANDS)["form_source_level"].as_u64(),
-        Some(u64::from(fs_interfaces::forms::FORM_SOURCE_LEVEL))
+        Some(u64::from(fs_kernel_interfaces::forms::FORM_SOURCE_LEVEL))
     );
     read_commands(COMMANDS, |_| CommandKind::Record).expect("the host reads the commands");
 }
@@ -133,7 +134,7 @@ async fn every_capability_of_the_file_is_served_and_nothing_else_is() {
     for key in keys() {
         let said = invoke(&fx.core, &fx.me, &key, "", &[]).await;
         // An empty call is refused for its arguments or runs (list), never as "no such command".
-        let kind = said.err().map(|r| r.kind);
+        let kind = said.err().map(|r| r.kind().key().to_owned());
         assert_ne!(
             kind.as_deref(),
             Some("unknown-command"),
@@ -141,7 +142,7 @@ async fn every_capability_of_the_file_is_served_and_nothing_else_is() {
         );
     }
     let none = invoke(&fx.core, &fx.me, "files.nothing", "", &[]).await;
-    assert_eq!(none.unwrap_err().kind, "unknown-command");
+    assert_eq!(none.unwrap_err().kind().key(), "unknown-command");
 }
 
 fn file() -> PathBuf {

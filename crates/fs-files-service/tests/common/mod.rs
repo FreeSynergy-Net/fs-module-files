@@ -8,13 +8,14 @@ use std::path::Path;
 use std::sync::Arc;
 
 use fs_files_service::{FilesCore, FilesRules};
-use fs_interfaces::module::{
+use fs_kernel_interfaces::module::{
     Actor, Applied, Caller, Context, ModuleCore, ModuleRead, Page, PageQuery, RecordView, Refusal,
     Value,
 };
-use fs_interfaces::object::Command;
+use fs_kernel_interfaces::object::{Command, CommandKey, KindName};
+use fs_kernel_storage::{PersonRef, sample};
 use fs_lib_storage_local::{LocalConfig, LocalFolder};
-use fs_storage::{PersonRef, sample};
+use fs_types::CheckedName as _;
 use fs_types::Utc;
 
 pub struct Fx {
@@ -70,7 +71,11 @@ pub async fn invoke(
     args: &[(&str, &str)],
 ) -> Result<Applied, Refusal> {
     // What the wrapper would hand the core; the kind and activity play no part below the door.
-    let mut sent = Command::new("Entry", "Update", command);
+    let mut sent = Command::new(
+        KindName::parse("Entry").unwrap(),
+        "Update",
+        &CommandKey::parse(command).unwrap(),
+    );
     sent.what.record = (!record.is_empty()).then(|| record.to_owned());
     sent.what.args = args.iter().map(|(k, v)| Value::new(k, v)).collect();
     core.apply(&sent.stamped_by_connection(ctx(who), Utc::from_millis(0)))

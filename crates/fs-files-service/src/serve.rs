@@ -9,7 +9,7 @@ use std::ffi::OsString;
 use std::io::{self, Write};
 use std::time::Duration;
 
-use fs_interfaces::owner::LocalOwner;
+use fs_kernel_interfaces::owner::LocalOwner;
 use fs_rpc::{
     OsUserIsPerson, ServerIdentity, ServerOptions, Serving, Start, default_data_dir,
     run_until_signal_serving,

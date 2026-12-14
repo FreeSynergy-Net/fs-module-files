@@ -8,21 +8,22 @@
 
 use std::collections::BTreeSet;
 
-use fs_interfaces::module::{
-    Ask, Caller, Context, HiddenReason, READ_COMMAND, REVERT_COMMAND, RightsRules, START_COMMAND,
-    Verdict, WATCH_COMMAND,
+use fs_kernel_interfaces::decision::{Decide, Ruling};
+use fs_kernel_interfaces::module::{
+    Allowed, Ask, Caller, Context, Denied, HiddenReason, READ_COMMAND, REVERT_COMMAND, RightsRules,
+    START_COMMAND, Verdict, WATCH_COMMAND,
 };
-use fs_module::{CommandKind, read_commands};
-use fs_types::PersonRef;
+use fs_kernel_module::{CommandKind, read_commands};
+use fs_types::{CheckedName as _, PersonRef};
 
 /// The reason when the caller is not proven a person.
-pub const NOT_A_PERSON: &str = "not-a-person";
+pub const NOT_A_PERSON: Denied = Denied::fixed("not-a-person");
 /// The reason when there is no living connection behind the context.
-pub const NO_CONNECTION: &str = "no-connection";
+pub const NO_CONNECTION: Denied = Denied::fixed("no-connection");
 /// The reason when the command has no rule (it is not declared by the module).
-pub const NO_RULE: &str = "no-rule";
+pub const NO_RULE: Denied = Denied::fixed("no-rule");
 /// The reason when the context acts for another person than the owner of this installation.
-pub const NOT_THE_OWNER: &str = "not-the-owner";
+pub const NOT_THE_OWNER: Denied = Denied::fixed("not-the-owner");
 
 /// The rules of the files module: the owner, and only the owner.
 #[derive(Clone, Debug)]
@@ -33,22 +34,40 @@ pub struct FilesRules {
 }
 
 impl FilesRules {
-    /// The rules for the installation whose person is `owner`.
+    /// The rules for the installation whose person is `owner`, over the embedded `commands.json`.
     ///
-    /// # Panics
-    /// Never in practice: the embedded `commands.json` is held readable by a test.
+    /// Fail closed: if the embedded file cannot be read (a broken build), the rules know no command, so EVERY ask is denied
+    /// (`NO_RULE`) and every field is hidden; nothing panics.
     #[must_use]
     pub fn new(owner: PersonRef) -> Self {
-        let commands = read_commands(include_str!("../data/commands.json"), |_| CommandKind::Set)
-            .expect("the embedded commands.json reads");
-        // the words of the door itself (reading a record, watching, taking back, starting a run) are asked too
-        let door = [READ_COMMAND, WATCH_COMMAND, REVERT_COMMAND, START_COMMAND].map(str::to_owned);
-        let ruled = commands.into_iter().map(|c| c.key).chain(door).collect();
+        Self::over(owner, include_str!("../data/commands.json"))
+    }
+
+    /// The rules for `owner` over the declaration `commands_json`; text that does not read as a declaration gives rules that
+    /// deny everything.
+    #[must_use]
+    pub fn over(owner: PersonRef, commands_json: &str) -> Self {
+        let ruled = read_commands(commands_json, |_| CommandKind::Set).map_or_else(
+            |_| BTreeSet::new(),
+            |commands| {
+                // the words of the door itself (reading a record, watching, taking back, starting a run) are asked too
+                let door =
+                    [READ_COMMAND, WATCH_COMMAND, REVERT_COMMAND, START_COMMAND].map(str::to_owned);
+                commands
+                    .into_iter()
+                    .map(|c| c.key.as_str().to_owned())
+                    .chain(door)
+                    .collect()
+            },
+        );
         Self { owner, ruled }
     }
 
     /// Why `who` may not, or `None` if `who` is the owner.
-    fn refusal(&self, who: &Context) -> Option<&'static str> {
+    fn refusal(&self, who: &Context) -> Option<Denied> {
+        if self.ruled.is_empty() {
+            return Some(NO_RULE);
+        }
         if !who.in_person() {
             return Some(NOT_A_PERSON);
         }
@@ -59,14 +78,20 @@ impl FilesRules {
     }
 }
 
-impl RightsRules for FilesRules {
-    fn may(&self, ask: &Ask<'_>) -> Verdict {
-        if !self.ruled.contains(ask.command) {
-            return Verdict::deny(NO_RULE);
-        }
-        self.refusal(ask.who).map_or(Verdict::Allow, Verdict::deny)
-    }
+impl Decide<Ask<'_>> for FilesRules {
+    type Yes = Allowed;
+    type No = Denied;
 
+    fn decide(&self, ask: &Ask<'_>) -> Verdict {
+        if !self.ruled.contains(ask.command) {
+            return Ruling::No(NO_RULE);
+        }
+        self.refusal(ask.who)
+            .map_or(Ruling::Yes(Allowed::new()), Ruling::No)
+    }
+}
+
+impl RightsRules for FilesRules {
     fn hidden(&self, who: &Context, _record: &str, _field: &str) -> Option<HiddenReason> {
         self.refusal(who).map(|_| HiddenReason::NoRight)
     }

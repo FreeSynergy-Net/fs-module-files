@@ -5,7 +5,7 @@
 
 #![allow(clippy::result_large_err)] // `Refusal` is the one refusal type of the contract `ModuleCore`
 
-use fs_interfaces::module::Invocation;
+use fs_kernel_interfaces::module::Invocation;
 use fs_kernel_registry::Keyed;
 
 use crate::args::{Args, CREATE_ARGS, MOVE_ARGS, RENAME_ARGS, bad};
@@ -40,7 +40,7 @@ impl FilesCommand for FolderCreate {
                     ));
                 }
                 (Some(_), Some(f)) => Some(f),
-                (Some(r), None) => Some(fs_storage::EntryId(r.to_owned())),
+                (Some(r), None) => Some(fs_kernel_storage::EntryId(r.to_owned())),
                 (None, f) => f,
             };
             let made = files.create_folder(at, &name).await?;

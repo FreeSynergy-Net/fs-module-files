@@ -4,4 +4,6 @@ Version = tag; both crates carry the same version.
 
 ## 0.0.1
 
+- 0.7.0 heads (R-2 names, written with AI help, Claude Sonnet 5.5, builder): the dependencies are `fs-kernel-storage`, `fs-kernel-interfaces`, `fs-kernel-module` (0.7.0); `Refusal` is built by `Refusal::from_wire`; `FilesRules` is a `Decide<Ask>` (typed `Allowed` / `Denied`), and its reasons are `Denied` constants. Fail closed: `FilesRules::new` no longer panics on an unreadable embedded `commands.json`; the rules then know no command, deny every ask (`no-rule`) and hide every field (`FilesRules::over` takes the text, test `rules_closed`).
+
 - First slice (written with AI help, Claude Sonnet 5.5, builder). The form `rows@1.0.0` over the entries of a folder, the root or the trash, and the commands `files.list`, `files.get`, `files.folder.create`, `files.rename`, `files.move`, `files.trash`, `files.restore`, `files.delete`, over the storage contract and the local-folder provider. Not released: it builds against unreleased neighbours (see README). Working version, only lightly tested, may change.

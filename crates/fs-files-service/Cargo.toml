@@ -39,27 +39,27 @@ required-features = ["maker"]
 fs-files = { path = "../fs-files", version = "0.0.1", registry = "freesynergy" }
 # The local-folder provider of the storage contract; not released yet, see `[patch.freesynergy]` in the workspace.
 fs-lib-storage-local = { version = "0.1.0", registry = "freesynergy" }
-fs-storage = { version = "0.7.0", registry = "freesynergy" }
-fs-interfaces = { version = "0.6.16", registry = "freesynergy" }
+fs-kernel-storage = { version = "0.7.0", registry = "freesynergy" }
+fs-kernel-interfaces = { version = "0.7.0", registry = "freesynergy" }
 # The reader of the embedded `data/commands.json` and the `Declaration` the wrapper asks.
-fs-module = { version = "0.6.16", registry = "freesynergy" }
-fs-kernel-registry = { version = "0.6.16", registry = "freesynergy" }
-fs-rpc = { version = "0.6.6", registry = "freesynergy" }
+fs-kernel-module = { version = "0.7.0", registry = "freesynergy" }
+fs-kernel-registry = { version = "0.7.0", registry = "freesynergy" }
+fs-rpc = { version = "0.6.7", registry = "freesynergy" }
 fs-types = { version = "0.1.5", registry = "freesynergy" }
 # The owner is the person "me" of the module person, asked from its service and never made up (as the module group does).
-fs-person-service = { version = "0.6.3", registry = "freesynergy", features = ["client"], optional = true }
+fs-person-service = { version = "0.7.0", registry = "freesynergy", features = ["client"], optional = true }
 capnp = "0.27"
 capnp-rpc = "0.27"
 async-trait = "0.1"
 tokio = { version = "1", features = ["rt", "net", "sync", "time"] }
 
 [dev-dependencies]
-fs-module = { version = "0.6.16", registry = "freesynergy", features = ["conformance"] }
+fs-kernel-module = { version = "0.7.0", registry = "freesynergy", features = ["conformance"] }
 fs-texts-pack = { git = "https://github.com/FreeSynergy-Net/fs-tool-release", rev = "d4eb70c626d126e06057d2fd66dd697a3b1e840e" }
 fs-components-mf2 = { version = "0.4", registry = "freesynergy", default-features = false }
 fs-components-words = { version = "0.4", registry = "freesynergy" }
-fs-interfaces = { version = "0.6.16", registry = "freesynergy", features = ["fake"] }
-fs-storage = { version = "0.7.0", registry = "freesynergy", features = ["fake"] }
+fs-kernel-interfaces = { version = "0.7.0", registry = "freesynergy", features = ["fake"] }
+fs-kernel-storage = { version = "0.7.0", registry = "freesynergy", features = ["fake"] }
 serde_json = "1"
 tempfile = "3"
 tokio = { version = "1", features = ["rt", "net", "sync", "time", "macros"] }

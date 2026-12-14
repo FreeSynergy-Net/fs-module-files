@@ -1,23 +1,19 @@
 //! The refusals the module speaks: a failure of the storage contract as the `Refusal` of the module contract.
 //!
-//! Pattern: Adapter – each `Error` of `fs-storage` keeps its own status; the kind is the word the host knows (`unknown-record`,
+//! Pattern: Adapter – each `Error` of `fs-kernel-storage` keeps its own status; the kind is the word the host knows (`unknown-record`,
 //! `conflict`, `forbidden`, `rejected`). No text of the contract is parsed, only its variants. The one `match` over the error lives
 //! here and nowhere else.
 
-#![allow(clippy::field_reassign_with_default)] // `Refusal` is `#[non_exhaustive]`: built by Default plus assignment
 #![allow(clippy::result_large_err)] // `Refusal` is the one refusal type of the contract `ModuleCore`
 
-use fs_interfaces::module::{Invocation, Refusal};
-use fs_storage::Error;
+use fs_kernel_interfaces::module::{Invocation, Refusal};
+use fs_kernel_storage::Error;
 
 /// A refusal of `kind` (without the prefix of the wire), with its status and a reason for people.
 #[must_use]
 pub fn refuse(kind: &str, status: u16, detail: impl Into<String>) -> Refusal {
-    let mut r = Refusal::default();
-    kind.clone_into(&mut r.kind);
-    r.status = status;
-    r.detail = detail.into();
-    r
+    // The one way in for a word and a number; the contract checks both and keeps nothing of an `internal` or a 500.
+    Refusal::from_wire(kind, status, &detail.into(), None)
 }
 
 /// None of the commands knows a compare-and-set yet: an `expect` is refused, never silently dropped.

@@ -9,7 +9,7 @@
 use std::future::Future;
 use std::pin::Pin;
 
-use fs_interfaces::module::{Applied, Invocation, Refusal};
+use fs_kernel_interfaces::module::{Applied, Invocation, Refusal};
 use fs_kernel_registry::{Keyed, Registry};
 
 use crate::tree::Files;

@@ -65,7 +65,7 @@ fn without_an_owner_nothing_is_opened() {
 fn with_an_owner_the_folder_is_opened_and_marked() {
     let dir = tempfile::tempdir().unwrap();
     let root = dir.path().join("files");
-    let me = fs_storage::sample().anna;
+    let me = fs_kernel_storage::sample().anna;
     LocalSet::new().block_on(&current_thread(), async {
         let start = Start::new(dir.path().join("data"), AllBots).with_owner(me);
         assert!(build(&start, &FilesRoot::at(&root)).is_ok());

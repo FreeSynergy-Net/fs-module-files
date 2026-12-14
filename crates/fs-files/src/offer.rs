@@ -4,7 +4,7 @@
 //! the door do). Creating a folder belongs to the page of a folder or the root, never of the trash; rename, move and trash to a living
 //! row; restore and delete only to a row that stands in the trash. A command the storage cannot do (`StorageCaps`) is not offered.
 
-use fs_storage::{Kind, StorageCaps};
+use fs_kernel_storage::{Kind, StorageCaps};
 
 use crate::keys::{
     COMMAND_DELETE, COMMAND_FOLDER_CREATE, COMMAND_MOVE, COMMAND_RENAME, COMMAND_RESTORE,

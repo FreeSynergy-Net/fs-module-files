@@ -15,13 +15,13 @@
 use std::sync::Arc;
 
 use fs_files::{FORM_ROWS, Files, Handlers, LEVEL, PROVIDER, handlers, refuse};
-use fs_interfaces::module::{
+use fs_kernel_interfaces::module::{
     Applied, Blob, ChangeFeed, ChangePage, ChangesQuery, ClearedRevert, Context, Declaration,
     ModuleCore, ModuleRead, Page, PageQuery, Refusal, RightsRules, StepRef,
 };
-use fs_interfaces::object::Stamped;
-use fs_module::{CommandKind, declaration, read_commands};
-use fs_storage::StorageProvider;
+use fs_kernel_interfaces::object::Stamped;
+use fs_kernel_module::{CommandKind, declaration, read_commands};
+use fs_kernel_storage::StorageProvider;
 use fs_types::{PersonRef, Utc};
 
 use crate::pages::rows_form;

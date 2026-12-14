@@ -38,7 +38,8 @@ pub fn build(start: &Start, root: &FilesRoot) -> io::Result<FilesService<LocalFo
             "the system knows no home directory: name a folder with --root",
         )
     })?;
-    let folder = LocalFolder::open(config).map_err(|e| io::Error::other(refusal_of(&e).detail))?;
+    let folder =
+        LocalFolder::open(config).map_err(|e| io::Error::other(refusal_of(&e).detail()))?;
     let core = FilesCore::over(Arc::new(folder), Box::new(FilesRules::new(me)));
     Ok(build_over(core, ports))
 }
@@ -48,7 +49,7 @@ pub fn build(start: &Start, root: &FilesRoot) -> io::Result<FilesService<LocalFo
 /// # Panics
 /// Outside a `LocalSet`.
 #[must_use]
-pub fn build_over<P: fs_storage::StorageProvider + 'static>(
+pub fn build_over<P: fs_kernel_storage::StorageProvider + 'static>(
     core: FilesCore<P>,
     ports: Ports,
 ) -> FilesService<P> {

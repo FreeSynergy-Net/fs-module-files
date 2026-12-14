@@ -1,7 +1,7 @@
 //! `fs-files`: the files logic of the module `files` over the storage contract: what a folder shows as rows, what a row offers, and
 //! the commands as objects that tell the provider what is wanted. No door, no disk, no socket: the service crate carries those.
 //!
-//! The provider is any `StorageProvider` of `fs-storage` and decides per asker (the person on whose behalf it is called); nothing
+//! The provider is any `StorageProvider` of `fs-kernel-storage` and decides per asker (the person on whose behalf it is called); nothing
 //! here checks a right. Slice 1: list, get, folder create, rename, move, trash, restore, delete (purge, from the trash only).
 //!
 //! Pattern: Facade – this file only declares modules and re-exports.

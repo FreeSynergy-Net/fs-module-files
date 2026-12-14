@@ -4,9 +4,9 @@ What is left to complete THIS repo (English; public).
 
 ## Blocks a green CI and a release
 
-- [ ] `fs-storage` is `publish = false` (branch `next/0.7.0` of fs-kernel-interfaces): release it, then drop the `[patch.freesynergy]` line and use the registry version.
-- [ ] `fs-lib-storage-local` is not released (branch `unreviewed/first-slice`): release it, then drop the second `[patch.freesynergy]` line.
-- [ ] The capability keys `files.*` are on the branch `unreviewed/capabilities-files-keys` of fs-kernel-interfaces: wait for the release that carries them (the starter drops a command with an unknown key), then raise `fs-interfaces`.
+- [ ] `fs-kernel-storage` is `publish = false` (branch `next/0.7.0` of fs-kernel-interfaces): release it, then drop the dev `[patch.freesynergy]` block (git rev) and use the registry versions.
+- [ ] `fs-lib-storage-local` is not released (branch `unreviewed/first-slice-070`): release it, then drop its entry in the dev patch block.
+- [ ] The capability keys `files.*` are in `capabilities.txt` of fs-kernel-interfaces `next/0.7.0`: wait for the 0.7.0 release, then the dependencies need no patch.
 - [ ] Entry of the repo in the release tooling (the preapproved list, the module and repo rows of the blueprint catalog); a step of the owner of fs-tool-release.
 
 ## Slice 1 gaps

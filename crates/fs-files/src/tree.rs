@@ -5,8 +5,8 @@
 
 #![allow(clippy::result_large_err)] // `Refusal` is the one refusal type of the contract `ModuleCore`
 
-use fs_interfaces::module::Refusal;
-use fs_storage::{
+use fs_kernel_interfaces::module::Refusal;
+use fs_kernel_storage::{
     Delete, Entry, EntryId, EntryName, Kind, OnConflict, PageReq, RootKind, StorageProvider,
 };
 use fs_types::PageCursor;

@@ -7,8 +7,8 @@
 #![allow(clippy::field_reassign_with_default)] // `Page` is `#[non_exhaustive]`: built by Default plus assignment
 
 use fs_files::{Files, PAGE_MAX, Scope};
-use fs_interfaces::forms::parse_key;
-use fs_interfaces::module::{Page, PageQuery, Refusal};
+use fs_kernel_interfaces::forms::parse_key;
+use fs_kernel_interfaces::module::{Page, PageQuery, Refusal};
 
 /// Whether `form` names `rows@1.0` (the patch does not count).
 pub(crate) fn rows_form(form: &str) -> bool {

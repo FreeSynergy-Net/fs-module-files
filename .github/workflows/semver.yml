@@ -23,13 +23,13 @@ jobs:
       - uses: FreeSynergy-Net/fs-tool-release/actions/setup-rust@2a63db92f5f04c45a3e512978aa65ad78ad143f0
         with:
           cache-key: semver
-      - name: semver fs-group
+      - name: semver fs-files
         uses: FreeSynergy-Net/fs-tool-release/actions/semver-baseline@d4eb70c626d126e06057d2fd66dd697a3b1e840e
         with:
-          package: fs-group
-          version: "0.3.5"
-      - name: semver fs-group-service
+          package: fs-files
+          version: "0.0.1"
+      - name: semver fs-files-service
         uses: FreeSynergy-Net/fs-tool-release/actions/semver-baseline@d4eb70c626d126e06057d2fd66dd697a3b1e840e
         with:
-          package: fs-group-service
-          version: "0.3.5"
+          package: fs-files-service
+          version: "0.0.1"

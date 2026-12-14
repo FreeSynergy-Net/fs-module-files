@@ -4,7 +4,9 @@
 
 use fs_files_service::{FilesRules, NO_RULE};
 use fs_kernel_interfaces::decision::{Decide, Ruling};
-use fs_kernel_interfaces::module::{Actor, Ask, Caller, Context, HiddenReason, RightsRules};
+use fs_kernel_interfaces::module::{
+    Actor, Ask, Caller, Context, HiddenReason, READ_COMMAND, RightsRules,
+};
 use fs_kernel_storage::sample;
 use fs_types::Utc;
 
@@ -40,9 +42,9 @@ fn the_embedded_declaration_lets_the_owner_read() {
     let anna = sample().anna;
     let rules = FilesRules::new(anna.clone());
     let who = ctx(&anna);
-    let ask = Ask::new(&who, "read", None, Utc::from_millis(0));
+    let ask = Ask::new(&who, READ_COMMAND, None, Utc::from_millis(0));
     assert!(matches!(rules.decide(&ask), Ruling::Yes(_)));
     let other = ctx(&sample().ben);
-    let ask = Ask::new(&other, "read", None, Utc::from_millis(0));
+    let ask = Ask::new(&other, READ_COMMAND, None, Utc::from_millis(0));
     assert!(matches!(rules.decide(&ask), Ruling::No(_)));
 }

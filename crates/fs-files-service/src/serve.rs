@@ -73,7 +73,10 @@ pub fn serve_waiting(
             return 0;
         }
         Err(problem) => {
-            let _ = writeln!(err, "{NAME}: {problem} (the options of this service also take {ROOT_OPTION} DIR)");
+            let _ = writeln!(
+                err,
+                "{NAME}: {problem} (the options of this service also take {ROOT_OPTION} DIR)"
+            );
             return 2;
         }
     };

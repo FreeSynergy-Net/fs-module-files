@@ -50,7 +50,10 @@ impl<'a> Args<'a> {
         let mut got = BTreeMap::new();
         for a in &call.args {
             if !allowed.contains(&a.path.as_str()) {
-                return Err(bad(&a.path, format!("unknown argument (allowed: {})", allowed.join(", "))));
+                return Err(bad(
+                    &a.path,
+                    format!("unknown argument (allowed: {})", allowed.join(", ")),
+                ));
             }
             if got.insert(a.path.clone(), a.text.clone()).is_some() {
                 return Err(bad(&a.path, "given twice"));
@@ -80,7 +83,9 @@ impl<'a> Args<'a> {
     /// A folder argument; empty = none (the caller takes the root).
     #[must_use]
     pub fn folder(&self, field: &str) -> Option<EntryId> {
-        Some(self.text(field)).filter(|t| !t.is_empty()).map(|t| EntryId(t.to_owned()))
+        Some(self.text(field))
+            .filter(|t| !t.is_empty())
+            .map(|t| EntryId(t.to_owned()))
     }
 
     /// The entry the record or the argument `field` names (the same one).
@@ -88,11 +93,17 @@ impl<'a> Args<'a> {
     /// # Errors
     /// Both name different entries, or neither is given.
     pub fn entry(&self, field: &str) -> Result<EntryId, Refusal> {
-        let record = self.call.record.as_deref().map(str::trim).filter(|t| !t.is_empty());
+        let record = self
+            .call
+            .record
+            .as_deref()
+            .map(str::trim)
+            .filter(|t| !t.is_empty());
         match (record, self.folder(field)) {
-            (Some(r), Some(a)) if r != a.as_str() => {
-                Err(bad(field, "`record` and the argument name different entries"))
-            }
+            (Some(r), Some(a)) if r != a.as_str() => Err(bad(
+                field,
+                "`record` and the argument name different entries",
+            )),
             (Some(r), _) => Ok(EntryId(r.to_owned())),
             (None, Some(a)) => Ok(a),
             (None, None) => Err(bad(field, "is missing (or the record)")),

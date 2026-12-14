@@ -9,7 +9,7 @@ use std::sync::Arc;
 
 use fs_files_service::{FilesCore, FilesRules};
 use fs_interfaces::module::{
-    Actor, Applied, Caller, Context, ModuleCore, ModuleRead, Page, PageQuery, Refusal, RecordView,
+    Actor, Applied, Caller, Context, ModuleCore, ModuleRead, Page, PageQuery, RecordView, Refusal,
     Value,
 };
 use fs_interfaces::object::Command;

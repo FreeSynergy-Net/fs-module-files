@@ -2,10 +2,10 @@
 //!
 //! Pattern: Scenario test over the Abstract Factory `fs_rpc::Maker`.
 
-use std::collections::BTreeSet;
 use fs_files::PROVIDER;
 use fs_files_service::{FilesMaker, FilesRoot, build, maker};
 use fs_rpc::{AllBots, Maker as _, Start};
+use std::collections::BTreeSet;
 use tokio::task::LocalSet;
 
 fn current_thread() -> tokio::runtime::Runtime {
@@ -51,7 +51,11 @@ fn without_an_owner_nothing_is_opened() {
     let dir = tempfile::tempdir().unwrap();
     let root = dir.path().join("files");
     LocalSet::new().block_on(&current_thread(), async {
-        let why = build(&Start::new(dir.path().join("data"), AllBots), &FilesRoot::at(&root)).err();
+        let why = build(
+            &Start::new(dir.path().join("data"), AllBots),
+            &FilesRoot::at(&root),
+        )
+        .err();
         assert_eq!(why.unwrap().kind(), std::io::ErrorKind::NotFound);
     });
     assert!(!root.exists());

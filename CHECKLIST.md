@@ -16,5 +16,6 @@ What is left to complete THIS repo (English; public).
 - [ ] `files.delete` finds the entry in the trash by walking its pages (O(trash)); ask the contract for "is this in the trash".
 - [ ] Taking back of a change (the log), the change feed, `expect` (compare-and-set): not in this slice.
 - [ ] Rights beyond the owner (groups, several persons): the local folder serves one person.
+- [ ] Search (`files.search`), then join the kind `entry` to the set `records.read` and name it by `name` (the kit row `names-not-readable` wants get, list and search).
 - [ ] Upload, search, S3, sharing, previews, versions; sensitive files.
 - [ ] Windows: build and smoke test run in CI only; not tried by hand.

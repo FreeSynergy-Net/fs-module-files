@@ -38,9 +38,14 @@ impl FilesCommand for List {
             };
             let mut scope = Scope::of(place);
             scope.sort = SortWord::parse(args.text("sort"))?;
-            let page = files.list(&scope, args.text("cursor"), args.limit()?).await?;
+            let page = files
+                .list(&scope, args.text("cursor"), args.limit()?)
+                .await?;
             let more = if page.next.is_some() { ":more" } else { "" };
-            Ok(done(&scope.text(), &format!("files-list:{}{more}", page.entries.len())))
+            Ok(done(
+                &scope.text(),
+                &format!("files-list:{}{more}", page.entries.len()),
+            ))
         })
     }
 }

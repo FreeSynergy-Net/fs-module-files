@@ -90,7 +90,9 @@ fn the_capability_is_on_the_list_and_only_the_files_keys_are_pending() {
     assert_eq!(json(COMMANDS)["provides"][0], "files");
     let unknown: Vec<String> = keys().into_iter().filter(|k| !is_known(k)).collect();
     assert!(
-        unknown.iter().all(|k| k.starts_with("files.") && is_well_formed(k)),
+        unknown
+            .iter()
+            .all(|k| k.starts_with("files.") && is_well_formed(k)),
         "keys that are neither known nor files keys: {unknown:?}"
     );
     assert_eq!(

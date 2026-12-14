@@ -1,5 +1,4 @@
-//! The kit rows for the kind `entry`: what `commands.json` declares as kinds, and that the field that names an entry is a text of its
-//! type.
+//! The kit rows for the kind `entry`: what `commands.json` declares as kinds, and that it joins no set yet.
 //!
 //! Pattern: Contract test (the rows of `fs-module`), like the kind `group` of the module group.
 
@@ -18,7 +17,9 @@ fn the_kinds_keep_the_kit_rows() {
     let commands = read_commands(COMMANDS, |_| CommandKind::Record).unwrap();
     assert_eq!(kinds.len(), 1);
     assert_eq!(kinds[0].object.as_deref(), Some("Entry"));
-    assert_eq!(kinds[0].names.as_deref(), Some("name"));
+    // The kind names nothing for other modules yet: naming needs the set `records.read` (get, list AND search), and there is no search
+    // in this slice (see CHECKLIST.md).
+    assert_eq!(kinds[0].names, None);
     let types = type_registry();
     let field_of = |object: &str, field: &str| {
         let t = types.get(object)?;

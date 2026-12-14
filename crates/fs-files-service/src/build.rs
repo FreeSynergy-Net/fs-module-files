@@ -33,7 +33,10 @@ pub fn build(start: &Start, root: &FilesRoot) -> io::Result<FilesService<LocalFo
         .ok_or_else(|| io::Error::new(io::ErrorKind::NotFound, "the start value has no owner"))?;
     let ports = start.ports()?;
     let config = root.config(me.clone()).ok_or_else(|| {
-        io::Error::new(io::ErrorKind::NotFound, "the system knows no home directory: name a folder with --root")
+        io::Error::new(
+            io::ErrorKind::NotFound,
+            "the system knows no home directory: name a folder with --root",
+        )
     })?;
     let folder = LocalFolder::open(config).map_err(|e| io::Error::other(refusal_of(&e).detail))?;
     let core = FilesCore::over(Arc::new(folder), Box::new(FilesRules::new(me)));

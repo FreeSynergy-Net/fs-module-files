@@ -5,42 +5,17 @@
 
 #![allow(clippy::result_large_err)] // `Refusal` is the one refusal type of the contract `ModuleCore`
 
-use fs_interfaces::module::{RecordView, Refusal};
+use fs_interfaces::module::Refusal;
 use fs_storage::{
     Delete, Entry, EntryId, EntryName, Kind, OnConflict, PageReq, RootKind, StorageProvider,
 };
 use fs_types::PageCursor;
 
 use crate::errors::{refusal_of, refuse};
+use crate::listing::Listing;
 use crate::offer::Offer;
-use crate::rows::{Standing, entry_row};
+use crate::rows::Standing;
 use crate::scope::{Place, Scope};
-
-/// The page of a place: its entries, and where the next page starts.
-#[derive(Debug)]
-pub struct Listing {
-    /// The entries of the page.
-    pub entries: Vec<Entry>,
-    /// The cursor of the next page, `None` = the last page.
-    pub next: Option<String>,
-    /// Where the entries stand.
-    pub standing: Standing,
-}
-
-impl Listing {
-    /// The rows of the page, each with what it offers.
-    #[must_use]
-    pub fn records(&self, offer: &Offer) -> Vec<RecordView> {
-        self.entries
-            .iter()
-            .map(|e| {
-                let mut row = entry_row(e, self.standing);
-                row.may = offer.row(self.standing, e.kind);
-                row
-            })
-            .collect()
-    }
-}
 
 /// The files of one provider as asked by one person.
 pub struct Files<'a> {
@@ -82,7 +57,12 @@ impl<'a> Files<'a> {
     ///
     /// # Errors
     /// What the provider refuses (no such folder, no right ...).
-    pub async fn list(&self, scope: &Scope, cursor: &str, limit: usize) -> Result<Listing, Refusal> {
+    pub async fn list(
+        &self,
+        scope: &Scope,
+        cursor: &str,
+        limit: usize,
+    ) -> Result<Listing, Refusal> {
         let (at, standing) = match &scope.place {
             Place::Root => (self.root_of(RootKind::Mine).await?, Standing::Living),
             Place::Trash => (self.root_of(RootKind::Trash).await?, Standing::Trashed),
@@ -90,8 +70,14 @@ impl<'a> Files<'a> {
         };
         let mut req = PageReq::first(limit);
         req.sort = scope.sort.order();
-        req.cursor = Some(cursor).filter(|c| !c.is_empty()).map(|c| PageCursor(c.to_owned()));
-        let page = self.provider.list(&at, req).await.map_err(|e| refusal_of(&e))?;
+        req.cursor = Some(cursor)
+            .filter(|c| !c.is_empty())
+            .map(|c| PageCursor(c.to_owned()));
+        let page = self
+            .provider
+            .list(&at, req)
+            .await
+            .map_err(|e| refusal_of(&e))?;
         Ok(Listing {
             entries: page.items,
             next: page.next.map(|c| c.0),
@@ -111,7 +97,11 @@ impl<'a> Files<'a> {
     ///
     /// # Errors
     /// What the provider refuses.
-    pub async fn create_folder(&self, at: Option<EntryId>, name: &EntryName) -> Result<Entry, Refusal> {
+    pub async fn create_folder(
+        &self,
+        at: Option<EntryId>,
+        name: &EntryName,
+    ) -> Result<Entry, Refusal> {
         let at = self.folder_or_root(at).await?;
         self.provider
             .create(&at, name, Kind::Folder, OnConflict::Fail)
@@ -124,7 +114,10 @@ impl<'a> Files<'a> {
     /// # Errors
     /// What the provider refuses.
     pub async fn rename(&self, id: &EntryId, name: &EntryName) -> Result<Entry, Refusal> {
-        self.provider.rename(id, name, OnConflict::Fail).await.map_err(|e| refusal_of(&e))
+        self.provider
+            .rename(id, name, OnConflict::Fail)
+            .await
+            .map_err(|e| refusal_of(&e))
     }
 
     /// Into the folder `to` (the root where none is named).
@@ -133,7 +126,10 @@ impl<'a> Files<'a> {
     /// What the provider refuses (a name taken, a move into itself ...).
     pub async fn move_to(&self, id: &EntryId, to: Option<EntryId>) -> Result<Entry, Refusal> {
         let to = self.folder_or_root(to).await?;
-        self.provider.move_to(id, &to, OnConflict::Fail).await.map_err(|e| refusal_of(&e))
+        self.provider
+            .move_to(id, &to, OnConflict::Fail)
+            .await
+            .map_err(|e| refusal_of(&e))
     }
 
     /// Into the trash.
@@ -141,7 +137,10 @@ impl<'a> Files<'a> {
     /// # Errors
     /// What the provider refuses.
     pub async fn trash(&self, id: &EntryId) -> Result<(), Refusal> {
-        self.provider.delete(id, Delete::Trash).await.map_err(|e| refusal_of(&e))
+        self.provider
+            .delete(id, Delete::Trash)
+            .await
+            .map_err(|e| refusal_of(&e))
     }
 
     /// Out of the trash, to its old place or into the folder `to`.
@@ -150,7 +149,10 @@ impl<'a> Files<'a> {
     /// `not-in-trash` when it is not there; what the provider refuses.
     pub async fn restore(&self, id: &EntryId, to: Option<&EntryId>) -> Result<Entry, Refusal> {
         self.in_trash(id).await?;
-        self.provider.restore(id, to, OnConflict::Fail).await.map_err(|e| refusal_of(&e))
+        self.provider
+            .restore(id, to, OnConflict::Fail)
+            .await
+            .map_err(|e| refusal_of(&e))
     }
 
     /// Gone for good: only what stands in the trash.
@@ -159,7 +161,10 @@ impl<'a> Files<'a> {
     /// `not-in-trash` when it is not there; what the provider refuses.
     pub async fn purge(&self, id: &EntryId) -> Result<(), Refusal> {
         self.in_trash(id).await?;
-        self.provider.delete(id, Delete::Purge).await.map_err(|e| refusal_of(&e))
+        self.provider
+            .delete(id, Delete::Purge)
+            .await
+            .map_err(|e| refusal_of(&e))
     }
 
     /// Whether `id` is on the top level of the trash; the pages of the trash are walked until it is found.
@@ -167,14 +172,22 @@ impl<'a> Files<'a> {
         let trash = self.root_of(RootKind::Trash).await?;
         let mut req = PageReq::first(1000);
         loop {
-            let page = self.provider.list(&trash, req.clone()).await.map_err(|e| refusal_of(&e))?;
+            let page = self
+                .provider
+                .list(&trash, req.clone())
+                .await
+                .map_err(|e| refusal_of(&e))?;
             if page.items.iter().any(|e| e.id == *id) {
                 return Ok(());
             }
             match page.next {
                 Some(next) => req.cursor = Some(next),
                 None => {
-                    return Err(refuse("not-in-trash", 409, "that entry is not in the trash"));
+                    return Err(refuse(
+                        "not-in-trash",
+                        409,
+                        "that entry is not in the trash",
+                    ));
                 }
             }
         }

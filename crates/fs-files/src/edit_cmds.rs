@@ -29,9 +29,15 @@ impl FilesCommand for FolderCreate {
             let args = Args::of(c, &CREATE_ARGS)?;
             no_expect(c)?;
             let name = args.name("name")?;
-            let at = match (c.record.as_deref().filter(|r| !r.is_empty()), args.folder("folder")) {
+            let at = match (
+                c.record.as_deref().filter(|r| !r.is_empty()),
+                args.folder("folder"),
+            ) {
                 (Some(r), Some(f)) if r != f.as_str() => {
-                    return Err(bad("folder", "`record` and `folder` name different folders"));
+                    return Err(bad(
+                        "folder",
+                        "`record` and `folder` name different folders",
+                    ));
                 }
                 (Some(_), Some(f)) => Some(f),
                 (Some(r), None) => Some(fs_storage::EntryId(r.to_owned())),

@@ -19,7 +19,6 @@
     {
       "kind": "entry",
       "object": "Entry",
-      "names": "name",
       "sets": []
     }
   ],

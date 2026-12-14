@@ -29,7 +29,10 @@ pub fn no_expect(c: &Invocation) -> Result<(), Refusal> {
         return Err(refuse(
             "unsupported",
             501,
-            format!("{} has no compare-and-set yet: `expect` is not taken", c.command),
+            format!(
+                "{} has no compare-and-set yet: `expect` is not taken",
+                c.command
+            ),
         ));
     }
     Ok(())
@@ -54,9 +57,13 @@ pub fn refusal_of(e: &Error) -> Refusal {
     let detail = match e {
         Error::NotFound(_) => "no such entry".to_owned(),
         Error::NameConflict { name } => format!("the name {name:?} is taken in that folder"),
-        Error::InvalidName { name, reason } => format!("the name {name:?} is not allowed: {reason:?}"),
+        Error::InvalidName { name, reason } => {
+            format!("the name {name:?} is not allowed: {reason:?}")
+        }
         Error::NotAFolder(_) => "that entry is no folder".to_owned(),
-        Error::Cycle(_) => "a folder cannot go into itself or into one of its own folders".to_owned(),
+        Error::Cycle(_) => {
+            "a folder cannot go into itself or into one of its own folders".to_owned()
+        }
         Error::Unsupported { capability } => format!("the storage cannot do {capability}"),
         Error::Forbidden { .. } => "not allowed".to_owned(),
         Error::BackendFailed(_) => "the storage failed".to_owned(),

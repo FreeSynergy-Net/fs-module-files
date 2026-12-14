@@ -19,14 +19,28 @@ pub struct EntryType;
 
 impl DescribesType for EntryType {
     fn describe() -> TypeDescription {
-        let field = |name: &str, basic| FieldDescription::new(name, basic).label(&format!("entry.{name}"));
-        TypeDescription::new(ENTRY, PROGRAM, "ActivityStreams 2 Document or Collection", "entry")
-            .field(field("name", BasicType::Text).required())
-            .field(field("kind", BasicType::Choice).choices(&KIND_WORDS).read_only())
-            .field(field("size", BasicType::Integer).read_only())
-            .field(field("modified", BasicType::DateTime).read_only())
-            .field(field("type", BasicType::Text).read_only())
-            .field(field("id", BasicType::Text).read_only())
-            .field(field("state", BasicType::Choice).choices(&[STATE_TRASH]).read_only())
+        let field =
+            |name: &str, basic| FieldDescription::new(name, basic).label(&format!("entry.{name}"));
+        TypeDescription::new(
+            ENTRY,
+            PROGRAM,
+            "ActivityStreams 2 Document or Collection",
+            "entry",
+        )
+        .field(field("name", BasicType::Text).required())
+        .field(
+            field("kind", BasicType::Choice)
+                .choices(&KIND_WORDS)
+                .read_only(),
+        )
+        .field(field("size", BasicType::Integer).read_only())
+        .field(field("modified", BasicType::DateTime).read_only())
+        .field(field("type", BasicType::Text).read_only())
+        .field(field("id", BasicType::Text).read_only())
+        .field(
+            field("state", BasicType::Choice)
+                .choices(&[STATE_TRASH])
+                .read_only(),
+        )
     }
 }

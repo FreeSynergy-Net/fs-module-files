@@ -49,7 +49,9 @@ impl FilesCommand for Restore {
         Box::pin(async move {
             let args = Args::of(c, &RESTORE_ARGS)?;
             no_expect(c)?;
-            let back = files.restore(&args.entry("id")?, args.folder("to").as_ref()).await?;
+            let back = files
+                .restore(&args.entry("id")?, args.folder("to").as_ref())
+                .await?;
             Ok(done(&back.id.0, "entry-restored"))
         })
     }

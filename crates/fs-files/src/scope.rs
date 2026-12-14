@@ -45,7 +45,10 @@ impl SortWord {
     }
 
     fn word(self) -> &'static str {
-        SORTS.iter().find(|(_, s)| *s == self.0).map_or("name", |(w, _)| w)
+        SORTS
+            .iter()
+            .find(|(_, s)| *s == self.0)
+            .map_or("name", |(w, _)| w)
     }
 }
 
@@ -97,7 +100,11 @@ impl Scope {
             ("" | "root", None) => Place::Root,
             ("trash", None) => Place::Trash,
             ("folder", Some(id)) if !id.is_empty() => Place::Folder(EntryId(id)),
-            _ => return Err(unknown(format!("the scopes are root, trash and folder?id=..., not {text:?}"))),
+            _ => {
+                return Err(unknown(format!(
+                    "the scopes are root, trash and folder?id=..., not {text:?}"
+                )));
+            }
         };
         Ok(Self { place, sort })
     }

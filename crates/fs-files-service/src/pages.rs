@@ -18,7 +18,11 @@ pub(crate) fn rows_form(form: &str) -> bool {
 /// One page of the scope of `q`: the rows, the cursor of the next page and what the page offers.
 pub(crate) async fn entries_page(files: &Files<'_>, q: &PageQuery) -> Result<Page, Refusal> {
     let scope = Scope::parse(&q.scope)?;
-    let limit = if q.limit == 0 { PAGE_MAX } else { q.limit.min(PAGE_MAX) } as usize;
+    let limit = if q.limit == 0 {
+        PAGE_MAX
+    } else {
+        q.limit.min(PAGE_MAX)
+    } as usize;
     let listing = files.list(&scope, &q.cursor, limit).await?;
     let offer = files.offer();
     let mut page = Page::default();

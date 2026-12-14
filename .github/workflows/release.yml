@@ -1,0 +1,25 @@
+# Release of the module `files` on a version tag (fs-release caller, pinned): ONE arch RPM `fs-module-files` (kind module).
+name: release
+on:
+  push: { tags: ["v*"] }
+permissions:
+  actions: read
+  contents: write
+  id-token: write
+  attestations: write
+  packages: write
+jobs:
+  release:
+    uses: FreeSynergy-Net/fs-tool-release/.github/workflows/release.yml@b11171d4e8252ffbd38ffddbd04cc2cdf1ba182a
+    with:
+      kind: module
+      # `name` is the HOST module name (RPM = fs-module-files), not the repo name; `binaries` is exactly the one service.
+      name: files
+      binaries: fs-files-service
+      cargo-package: fs-files-service
+      # One binary only. Windows is always on (CLAUDE.md section 4): the smoke test starts the binary there.
+      macos: false
+      windows-targets: "x86_64"
+    secrets:
+      GPG_PRIVATE_KEY: ${{ secrets.GPG_PRIVATE_KEY }}
+      GPG_PASSPHRASE: ${{ secrets.GPG_PASSPHRASE }}

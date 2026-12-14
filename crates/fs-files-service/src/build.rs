@@ -1,0 +1,59 @@
+//! The ONE way the files module comes into being, for both composition roots: the service binary (`serve.rs`) and the maker of a
+//! linked program (`maker.rs`).
+//!
+//! Pattern: Factory Method – the owner (ready, never asked for here), the folder and the connection ports come from the composition
+//! root; no owner, no home directory or a folder that cannot be opened make no module. Deviation from the module group: the module
+//! keeps no store of its own in its data folder (the index of ids and the trash live in the hidden folder of the shown folder, see
+//! `fs-lib-storage-local`), so the data folder is not made.
+
+use std::io;
+use std::sync::Arc;
+
+use fs_files::refusal_of;
+use fs_lib_storage_local::LocalFolder;
+use fs_rpc::{Ports, Start};
+
+use crate::core::FilesCore;
+use crate::root::FilesRoot;
+use crate::rules::FilesRules;
+use crate::service::FilesService;
+
+/// The name in front of every line of the module.
+pub(crate) const NAME: &str = "fs-files-service";
+
+/// The module over the folder `root` as the person the start value names. Call it inside the `LocalSet` of the program.
+///
+/// # Errors
+/// The start value has no owner (nothing is opened then), the system knows no home directory for the default folder, or the folder
+/// does not open.
+pub fn build(start: &Start, root: &FilesRoot) -> io::Result<FilesService<LocalFolder>> {
+    let me = start
+        .owner()
+        .cloned()
+        .ok_or_else(|| io::Error::new(io::ErrorKind::NotFound, "the start value has no owner"))?;
+    let ports = start.ports()?;
+    let config = root.config(me.clone()).ok_or_else(|| {
+        io::Error::new(
+            io::ErrorKind::NotFound,
+            "the system knows no home directory: name a folder with --root",
+        )
+    })?;
+    let folder =
+        LocalFolder::open(config).map_err(|e| io::Error::other(refusal_of(&e).detail()))?;
+    let core = FilesCore::over(Arc::new(folder), Box::new(FilesRules::new(me)));
+    Ok(build_over(core, ports))
+}
+
+/// A core (over any provider) behind the door.
+///
+/// # Panics
+/// Outside a `LocalSet`.
+#[must_use]
+pub fn build_over<P: fs_kernel_storage::StorageProvider + 'static>(
+    core: FilesCore<P>,
+    ports: Ports,
+) -> FilesService<P> {
+    FilesService::guarding(core, ports, |why| {
+        eprintln!("{NAME}: connection dropped, the system did not say who it is: {why:?}");
+    })
+}

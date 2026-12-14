@@ -1,0 +1,24 @@
+[workspace]
+resolver = "2"
+members = ["crates/fs-files", "crates/fs-files-service"]
+
+[workspace.package]
+version = "0.0.1"
+authors = ["FreeSynergy <support@freesynergy.net>"]
+repository = "https://github.com/FreeSynergy-Net/fs-module-files"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+rust-version = "1.89"
+
+# DEV PATCH (remove before tag; CLAUDE.md 4b): the 0.7.0 contracts and the lib are not released, so they come by git rev.
+[patch.freesynergy]
+fs-kernel-storage = { git = "https://github.com/FreeSynergy-Net/fs-kernel-interfaces", rev = "e80b8b1ce446cea4ccc481cb44329e99185fec6e" }
+fs-kernel-interfaces = { git = "https://github.com/FreeSynergy-Net/fs-kernel-interfaces", rev = "e80b8b1ce446cea4ccc481cb44329e99185fec6e" }
+fs-kernel-module = { git = "https://github.com/FreeSynergy-Net/fs-kernel-interfaces", rev = "e80b8b1ce446cea4ccc481cb44329e99185fec6e" }
+fs-kernel-registry = { git = "https://github.com/FreeSynergy-Net/fs-kernel-interfaces", rev = "e80b8b1ce446cea4ccc481cb44329e99185fec6e" }
+fs-rpc = { git = "https://github.com/FreeSynergy-Net/fs-kernel-rpc", rev = "59e404422e10de44acea6d04ebd238cc708f6a69" }
+fs-lib-storage-local = { git = "https://github.com/FreeSynergy-Net/fs-lib-storage-local", rev = "6b746cd2467c2a6e1ff2c1b1370c3dcd05ada81c" }
+fs-kernel-person-directory = { git = "https://github.com/FreeSynergy-Net/fs-kernel-interfaces", rev = "e80b8b1ce446cea4ccc481cb44329e99185fec6e" }
+fs-kernel-service-kit = { git = "https://github.com/FreeSynergy-Net/fs-kernel-rpc", rev = "59e404422e10de44acea6d04ebd238cc708f6a69" }
+fs-kernel-rights = { git = "https://github.com/FreeSynergy-Net/fs-kernel-rpc", rev = "59e404422e10de44acea6d04ebd238cc708f6a69" }
+fs-person-service = { git = "https://github.com/FreeSynergy-Net/fs-module-person", rev = "0ee29f7033b587ad7c4a03df8402e21258e3fee6" }

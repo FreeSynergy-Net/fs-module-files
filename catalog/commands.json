@@ -1,0 +1,336 @@
+{
+  "module": "files",
+  "version": "0.0.1",
+  "contract": "files",
+  "contract_version": "0.0.1",
+  "scope": "own-contract",
+  "form_source_level": 2,
+  "provides": [
+    "files"
+  ],
+  "requires": [
+    {
+      "module": "person",
+      "required": true,
+      "at_least": "0.6.3"
+    }
+  ],
+  "kinds": [
+    {
+      "kind": "entry",
+      "object": "Entry",
+      "sets": []
+    }
+  ],
+  "commands": [
+    {
+      "capability": "files.list",
+      "object": "Entry",
+      "activity": "Read",
+      "call": "FormSource.invoke",
+      "label": "files.cmd.list",
+      "access": "read",
+      "params": [
+        {
+          "path": "folder",
+          "type": "text",
+          "label": "files.param.folder",
+          "hint": "files.hint.folder",
+          "order": 1
+        },
+        {
+          "path": "trash",
+          "type": "flag",
+          "label": "files.param.trash",
+          "hint": "files.hint.trash",
+          "order": 2
+        },
+        {
+          "path": "sort",
+          "type": "text",
+          "label": "files.param.sort",
+          "choices": [
+            {
+              "value": "name",
+              "label": "files.choice.sort.name"
+            },
+            {
+              "value": "modified",
+              "label": "files.choice.sort.modified"
+            },
+            {
+              "value": "size",
+              "label": "files.choice.sort.size"
+            }
+          ],
+          "hint": "files.hint.sort",
+          "order": 3
+        },
+        {
+          "path": "cursor",
+          "type": "text",
+          "label": "files.param.cursor",
+          "hint": "files.hint.cursor",
+          "order": 4
+        },
+        {
+          "path": "limit",
+          "type": "number",
+          "label": "files.param.limit",
+          "min": 1,
+          "max": 500,
+          "hint": "files.hint.limit",
+          "order": 5
+        }
+      ],
+      "help": {
+        "topic": "files-list",
+        "text": {
+          "en": "List the entries of a folder, one page at a time. Optional: folder = the id of a folder (none = the root of your files), trash = true to list the trash instead, sort = name (the default), modified or size, cursor (the next page) and limit (1 to 500). The answer is the scope to open in the form rows (folder?id=...&sort=...) and files-list:<n> for the entries on the page, with :more when another page follows. Sorting by type is not in this version.",
+          "de": "Listet die Einträge eines Ordners seitenweise auf. Wahlweise: folder = die Id eines Ordners (keiner = die Wurzel deiner Dateien), trash = true listet stattdessen den Papierkorb, sort = name (Standard), modified oder size, cursor (nächste Seite) und limit (1 bis 500). Die Antwort ist der Bereich, den man in der Form rows öffnet (folder?id=...&sort=...), und files-list:<n> für die Einträge der Seite, mit :more, wenn eine weitere Seite folgt. Nach Art zu sortieren gibt es in dieser Version noch nicht."
+        }
+      }
+    },
+    {
+      "capability": "files.get",
+      "object": "Entry",
+      "activity": "Read",
+      "call": "FormSource.invoke",
+      "label": "files.cmd.get",
+      "access": "read",
+      "one_of": [
+        [
+          "id",
+          "record"
+        ]
+      ],
+      "params": [
+        {
+          "path": "id",
+          "type": "text",
+          "label": "files.param.id",
+          "hint": "files.hint.get-id",
+          "order": 1
+        }
+      ],
+      "help": {
+        "topic": "files-get",
+        "text": {
+          "en": "Look up one folder or file by its id. The answer is its id and the word entry-found. An unknown id is refused with unknown-record.",
+          "de": "Sucht einen Ordner oder eine Datei über ihre Id. Die Antwort ist ihre Id und das Wort entry-found. Eine unbekannte Id wird mit unknown-record abgelehnt."
+        }
+      }
+    },
+    {
+      "capability": "files.folder.create",
+      "object": "Entry",
+      "activity": "Create",
+      "human_only": true,
+      "call": "FormSource.invoke",
+      "label": "files.cmd.folder-create",
+      "access": "write",
+      "params": [
+        {
+          "path": "name",
+          "type": "text",
+          "label": "files.param.name",
+          "required": true,
+          "hint": "files.hint.name",
+          "order": 1
+        },
+        {
+          "path": "folder",
+          "type": "text",
+          "label": "files.param.folder",
+          "hint": "files.hint.into",
+          "order": 2
+        }
+      ],
+      "help": {
+        "topic": "files-folder-create",
+        "text": {
+          "en": "Create a folder: a name (required) and the id of the folder it goes into (none = the root of your files). A name that is taken is refused, nothing is replaced. The answer is the id of the new folder and the word folder-created.",
+          "de": "Legt einen Ordner an: ein Name (Pflicht) und die Id des Ordners, in den er kommt (keiner = die Wurzel deiner Dateien). Ein Name, der schon vergeben ist, wird abgelehnt, nichts wird ersetzt. Die Antwort ist die Id des neuen Ordners und das Wort folder-created."
+        }
+      }
+    },
+    {
+      "capability": "files.rename",
+      "object": "Entry",
+      "activity": "Update",
+      "human_only": true,
+      "call": "FormSource.invoke",
+      "label": "files.cmd.rename",
+      "access": "write",
+      "one_of": [
+        [
+          "id",
+          "record"
+        ]
+      ],
+      "params": [
+        {
+          "path": "id",
+          "type": "text",
+          "label": "files.param.id",
+          "hint": "files.hint.named",
+          "order": 1
+        },
+        {
+          "path": "name",
+          "type": "text",
+          "label": "files.param.name",
+          "required": true,
+          "hint": "files.hint.new-name",
+          "order": 2
+        }
+      ],
+      "help": {
+        "topic": "files-rename",
+        "text": {
+          "en": "Give a folder or file a new name in the same folder. A name that is taken is refused. The answer is its id and the word entry-renamed.",
+          "de": "Gibt einem Ordner oder einer Datei einen neuen Namen im selben Ordner. Ein Name, der schon vergeben ist, wird abgelehnt. Die Antwort ist ihre Id und das Wort entry-renamed."
+        }
+      }
+    },
+    {
+      "capability": "files.move",
+      "object": "Entry",
+      "activity": "Update",
+      "human_only": true,
+      "call": "FormSource.invoke",
+      "label": "files.cmd.move",
+      "access": "write",
+      "one_of": [
+        [
+          "id",
+          "record"
+        ]
+      ],
+      "params": [
+        {
+          "path": "id",
+          "type": "text",
+          "label": "files.param.id",
+          "hint": "files.hint.named",
+          "order": 1
+        },
+        {
+          "path": "to",
+          "type": "text",
+          "label": "files.param.to",
+          "hint": "files.hint.into",
+          "order": 2
+        }
+      ],
+      "help": {
+        "topic": "files-move",
+        "text": {
+          "en": "Move a folder or file into another folder, named by its id (none = the root of your files). A move into the folder itself or into one of its own folders is refused, and so is a name that is taken there. The answer is its id and the word entry-moved.",
+          "de": "Verschiebt einen Ordner oder eine Datei in einen anderen Ordner, genannt über seine Id (keiner = die Wurzel deiner Dateien). Ein Verschieben in den Ordner selbst oder in einen seiner eigenen Ordner wird abgelehnt, ebenso ein Name, der dort schon vergeben ist. Die Antwort ist ihre Id und das Wort entry-moved."
+        }
+      }
+    },
+    {
+      "capability": "files.trash",
+      "object": "Entry",
+      "activity": "Delete",
+      "human_only": true,
+      "call": "FormSource.invoke",
+      "label": "files.cmd.trash",
+      "access": "delete",
+      "one_of": [
+        [
+          "id",
+          "record"
+        ]
+      ],
+      "params": [
+        {
+          "path": "id",
+          "type": "text",
+          "label": "files.param.id",
+          "hint": "files.hint.named",
+          "order": 1
+        }
+      ],
+      "help": {
+        "topic": "files-trash",
+        "text": {
+          "en": "Move a folder or file, with everything in it, into the trash. It can be brought back with files.restore until it is deleted for good. The answer is its id and the word entry-trashed.",
+          "de": "Legt einen Ordner oder eine Datei samt Inhalt in den Papierkorb. Mit files.restore holst du sie zurück, bis sie endgültig gelöscht wird. Die Antwort ist ihre Id und das Wort entry-trashed."
+        }
+      }
+    },
+    {
+      "capability": "files.restore",
+      "object": "Entry",
+      "activity": "Update",
+      "human_only": true,
+      "call": "FormSource.invoke",
+      "label": "files.cmd.restore",
+      "access": "write",
+      "one_of": [
+        [
+          "id",
+          "record"
+        ]
+      ],
+      "params": [
+        {
+          "path": "id",
+          "type": "text",
+          "label": "files.param.id",
+          "hint": "files.hint.trashed",
+          "order": 1
+        },
+        {
+          "path": "to",
+          "type": "text",
+          "label": "files.param.to",
+          "hint": "files.hint.restore-to",
+          "order": 2
+        }
+      ],
+      "help": {
+        "topic": "files-restore",
+        "text": {
+          "en": "Bring a folder or file back from the trash to its old place, or into the folder named by to. A name that is taken there is refused. An entry that is not in the trash is refused with not-in-trash. The answer is its id and the word entry-restored.",
+          "de": "Holt einen Ordner oder eine Datei aus dem Papierkorb an ihren alten Platz zurück oder in den Ordner, den to nennt. Ein Name, der dort schon vergeben ist, wird abgelehnt. Ein Eintrag, der nicht im Papierkorb liegt, wird mit not-in-trash abgelehnt. Die Antwort ist ihre Id und das Wort entry-restored."
+        }
+      }
+    },
+    {
+      "capability": "files.delete",
+      "object": "Entry",
+      "activity": "Delete",
+      "human_only": true,
+      "call": "FormSource.invoke",
+      "label": "files.cmd.delete",
+      "access": "delete",
+      "one_of": [
+        [
+          "id",
+          "record"
+        ]
+      ],
+      "question": "files.ask.delete",
+      "params": [
+        {
+          "path": "id",
+          "type": "text",
+          "label": "files.param.id",
+          "hint": "files.hint.trashed",
+          "order": 1
+        }
+      ],
+      "help": {
+        "topic": "files-delete",
+        "text": {
+          "en": "Delete a folder or file for good. Only an entry that is in the trash can be deleted, and it cannot be brought back. You are asked every time. The answer is its id and the word entry-deleted.",
+          "de": "Löscht einen Ordner oder eine Datei endgültig. Nur ein Eintrag im Papierkorb kann gelöscht werden, und er ist nicht wieder herzuholen. Du wirst jedes Mal gefragt. Die Antwort ist ihre Id und das Wort entry-deleted."
+        }
+      }
+    }
+  ]
+}

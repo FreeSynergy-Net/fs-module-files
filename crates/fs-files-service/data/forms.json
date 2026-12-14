@@ -1,0 +1,34 @@
+[
+  {
+    "name": "rows",
+    "version": "1.0.0",
+    "type": "Entry",
+    "map": {
+      "items": "Entry",
+      "label": "name",
+      "state": "state",
+      "columns": [
+        "kind",
+        "size",
+        "modified",
+        "type"
+      ],
+      "actions": [
+        "files.rename",
+        "files.move",
+        "files.trash",
+        "files.restore",
+        "files.delete"
+      ]
+    },
+    "fields": {
+      "name": "text",
+      "kind": "text",
+      "size": "number",
+      "modified": "date-time",
+      "type": "text",
+      "id": "text",
+      "state": "text"
+    }
+  }
+]

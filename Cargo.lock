@@ -903,7 +903,6 @@ dependencies = [
  "fs-kernel-registry",
  "fs-lib-storage-local",
  "fs-module",
- "fs-person-directory",
  "fs-person-service",
  "fs-rpc",
  "fs-storage",

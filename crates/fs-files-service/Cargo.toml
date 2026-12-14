@@ -29,6 +29,9 @@ name = "maker"
 required-features = ["maker"]
 
 [[test]]
+name = "files"
+
+[[test]]
 name = "packed_texts"
 required-features = ["maker"]
 
@@ -56,7 +59,7 @@ fs-texts-pack = { git = "https://github.com/FreeSynergy-Net/fs-tool-release", re
 fs-components-mf2 = { version = "0.4", registry = "freesynergy", default-features = false }
 fs-components-words = { version = "0.4", registry = "freesynergy" }
 fs-interfaces = { version = "0.6.16", registry = "freesynergy", features = ["fake"] }
-fs-person-directory = { version = "0.6.16", registry = "freesynergy" }
+fs-storage = { version = "0.7.0", registry = "freesynergy", features = ["fake"] }
 serde_json = "1"
 tempfile = "3"
 tokio = { version = "1", features = ["rt", "net", "sync", "time", "macros"] }

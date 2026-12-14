@@ -1,0 +1,18 @@
+[workspace]
+resolver = "2"
+members = ["crates/fs-files", "crates/fs-files-service"]
+
+[workspace.package]
+version = "0.0.1"
+authors = ["FreeSynergy <support@freesynergy.net>"]
+repository = "https://github.com/FreeSynergy-Net/fs-module-files"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+rust-version = "1.89"
+
+# Develop against the local heads of the neighbours (CLAUDE.md 4b). Neither is in the registry yet: `fs-storage` is `publish = false`
+# until it is renamed and released (branch next/0.7.0 of fs-kernel-interfaces), `fs-lib-storage-local` is unreleased
+# (branch unreviewed/first-slice). The checkouts lie next to this repo: ../ki-next and ../fs-lib-storage-local.
+[patch.freesynergy]
+fs-storage = { path = "../ki-next/crates/fs-storage" }
+fs-lib-storage-local = { path = "../fs-lib-storage-local/crates/fs-lib-storage-local" }

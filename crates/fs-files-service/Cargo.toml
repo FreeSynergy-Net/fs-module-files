@@ -1,0 +1,62 @@
+[package]
+name = "fs-files-service"
+description = "The files module as a service of FreeSynergy: one process per person, serving the form source of the module files (the entries of a folder as rows)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+publish = ["freesynergy"]
+
+[lib]
+name = "fs_files_service"
+
+[[bin]]
+name = "fs-files-service"
+path = "src/main.rs"
+required-features = ["service"]
+
+[features]
+default = ["service", "maker"]
+# `maker()` and `FilesMaker`, for a program that links the module in (`default-features = false, features = ["maker"]`).
+maker = []
+# The service binary: it asks the module person for the owner. A program that links the module in leaves it off.
+service = ["dep:fs-person-service"]
+
+[[test]]
+name = "maker"
+required-features = ["maker"]
+
+[[test]]
+name = "packed_texts"
+required-features = ["maker"]
+
+[dependencies]
+fs-files = { path = "../fs-files", version = "0.0.1", registry = "freesynergy" }
+# The local-folder provider of the storage contract; not released yet, see `[patch.freesynergy]` in the workspace.
+fs-lib-storage-local = { version = "0.1.0", registry = "freesynergy" }
+fs-storage = { version = "0.7.0", registry = "freesynergy" }
+fs-interfaces = { version = "0.6.16", registry = "freesynergy" }
+# The reader of the embedded `data/commands.json` and the `Declaration` the wrapper asks.
+fs-module = { version = "0.6.16", registry = "freesynergy" }
+fs-kernel-registry = { version = "0.6.16", registry = "freesynergy" }
+fs-rpc = { version = "0.6.6", registry = "freesynergy" }
+fs-types = { version = "0.1.5", registry = "freesynergy" }
+# The owner is the person "me" of the module person, asked from its service and never made up (as the module group does).
+fs-person-service = { version = "0.6.3", registry = "freesynergy", features = ["client"], optional = true }
+capnp = "0.27"
+capnp-rpc = "0.27"
+async-trait = "0.1"
+tokio = { version = "1", features = ["rt", "net", "sync", "time"] }
+
+[dev-dependencies]
+fs-module = { version = "0.6.16", registry = "freesynergy", features = ["conformance"] }
+fs-texts-pack = { git = "https://github.com/FreeSynergy-Net/fs-tool-release", rev = "d4eb70c626d126e06057d2fd66dd697a3b1e840e" }
+fs-components-mf2 = { version = "0.4", registry = "freesynergy", default-features = false }
+fs-components-words = { version = "0.4", registry = "freesynergy" }
+fs-interfaces = { version = "0.6.16", registry = "freesynergy", features = ["fake"] }
+fs-person-directory = { version = "0.6.16", registry = "freesynergy" }
+serde_json = "1"
+tempfile = "3"
+tokio = { version = "1", features = ["rt", "net", "sync", "time", "macros"] }

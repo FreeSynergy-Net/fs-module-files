@@ -44,7 +44,7 @@ fs-kernel-interfaces = { version = "0.7.0", registry = "freesynergy" }
 # The reader of the embedded `data/commands.json` and the `Declaration` the wrapper asks.
 fs-kernel-module = { version = "0.7.0", registry = "freesynergy" }
 fs-kernel-registry = { version = "0.7.0", registry = "freesynergy" }
-fs-rpc = { version = "0.6.7", registry = "freesynergy" }
+fs-rpc = { version = "0.7.0", registry = "freesynergy" }
 fs-types = { version = "0.1.5", registry = "freesynergy" }
 # The owner is the person "me" of the module person, asked from its service and never made up (as the module group does).
 fs-person-service = { version = "0.7.0", registry = "freesynergy", features = ["client"], optional = true }

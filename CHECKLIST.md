@@ -20,3 +20,5 @@ What is left to complete THIS repo (English; public).
 - [ ] Upload, search, S3, sharing, previews, versions; sensitive files.
 - [ ] Windows: build and smoke test run in CI only; not tried by hand.
 - [ ] 15.12. After the common connection base (cooperation-platforms plan, revision 9): a platform as a storage PLACE: a new storage provider kind per platform that can store (Telegram saved messages/channel, Matrix media, mail attachments); `files` shows it like any other place, marked "robust, not secret"; its own small package with its own row, after the mail and Matrix kinds
+- [ ] 15.12. The picture, sound and capture modules need two commands of this module (module lacks command): a way to store bytes and get back a `FileRef`, and a way to read the FACTS of a stored file (media type, size, and for an image width and height) under the caller's rights; a foreign or missing file answers NotFound alike. Until then the picture module asks a port with a fake.
+- [ ] 15.12. Hash: `FileRef` of the object model names SHA-256, this module hashes with blake3: settle which one is the identity of a file (one answer, in the contract) before the media modules attach files.

@@ -19,4 +19,4 @@ What is left to complete THIS repo (English; public).
 - [ ] Search (`files.search`), then join the kind `entry` to the set `records.read` and name it by `name` (the kit row `names-not-readable` wants get, list and search).
 - [ ] Upload, search, S3, sharing, previews, versions; sensitive files.
 - [ ] Windows: build and smoke test run in CI only; not tried by hand.
-- [ ] 15.12. After CN-1 (plan PLAN-cooperation-platforms rev 9): a platform as a storage PLACE: a new storage provider kind per platform that can store (Telegram saved messages/channel, Matrix media, mail attachments); `files` shows it like any other place, marked "robust, not secret"; its own small package with its own row, after the mail and Matrix kinds
+- [ ] 15.12. After the common connection base (cooperation-platforms plan, revision 9): a platform as a storage PLACE: a new storage provider kind per platform that can store (Telegram saved messages/channel, Matrix media, mail attachments); `files` shows it like any other place, marked "robust, not secret"; its own small package with its own row, after the mail and Matrix kinds

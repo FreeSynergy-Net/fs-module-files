@@ -2,6 +2,14 @@
 
 Version = tag; both crates carry the same version.
 
+## 0.1.1
+
+Working version, only lightly tested, may change.
+
+- (written with AI help, Claude Sonnet 5.5, builder) Changed (behaviour): `files.list` without the argument `folder` lists the folder that is the record of the call (a gesture on a row sends the row there); before, it listed the root. Without both it lists the root as before; with `trash` the record is not read.
+- A file (or anything that is no folder) where a folder is wanted is refused with its own word `files-not-a-folder` and a sentence (en, de), in `files.list` and likewise for the target of a new folder or a move; before, the word was `rejected`.
+- The release caller is pinned to the tooling that signs packages with a purpose.
+
 ## 0.1.0
 
 Working version, only lightly tested, may change.

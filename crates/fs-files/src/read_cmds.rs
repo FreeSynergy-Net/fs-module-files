@@ -15,7 +15,8 @@ use crate::keys::{COMMAND_GET, COMMAND_LIST};
 use crate::scope::{Place, Scope, SortWord};
 use crate::tree::Files;
 
-/// `files.list`: a page of a folder (empty = the root) or of the trash.
+/// `files.list`: a page of a folder or of the trash. Without the argument `folder` the record of the call is the folder (a gesture
+/// on a row sends the row there), without both it is the root. The trash takes no folder and reads no record.
 pub(crate) struct List;
 
 impl Keyed for List {
@@ -29,11 +30,12 @@ impl FilesCommand for List {
         Box::pin(async move {
             let args = Args::of(c, &LIST_ARGS)?;
             no_expect(c)?;
-            let place = match (args.text("trash"), args.folder("folder")) {
-                ("" | "false", None) => Place::Root,
-                ("" | "false", Some(id)) => Place::Folder(id),
-                ("true", None) => Place::Trash,
-                ("true", Some(_)) => return Err(bad("trash", "the trash has no folder")),
+            let place = match args.text("trash") {
+                "" | "false" => args
+                    .folder_or_record("folder")
+                    .map_or(Place::Root, Place::Folder),
+                "true" if args.folder("folder").is_none() => Place::Trash,
+                "true" => return Err(bad("trash", "the trash has no folder")),
                 _ => return Err(bad("trash", "is true or false")),
             };
             let mut scope = Scope::of(place);

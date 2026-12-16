@@ -9,6 +9,8 @@
 use fs_kernel_interfaces::module::{Invocation, Refusal};
 use fs_kernel_storage::Error;
 
+use crate::keys::NOT_A_FOLDER;
+
 /// A refusal of `kind` (without the prefix of the wire), with its status and a reason for people.
 #[must_use]
 pub fn refuse(kind: &str, status: u16, detail: impl Into<String>) -> Refusal {
@@ -39,6 +41,7 @@ fn kind_of(e: &Error) -> &'static str {
     match e {
         Error::NotFound(_) => "unknown-record",
         Error::NameConflict { .. } => "conflict",
+        Error::NotAFolder(_) => NOT_A_FOLDER,
         Error::Forbidden { .. } | Error::NeedsLogin => "forbidden",
         Error::Unsupported { .. } => "unsupported",
         Error::Offline | Error::Timeout => "unavailable",
@@ -56,7 +59,7 @@ pub fn refusal_of(e: &Error) -> Refusal {
         Error::InvalidName { name, reason } => {
             format!("the name {name:?} is not allowed: {reason:?}")
         }
-        Error::NotAFolder(_) => "that entry is no folder".to_owned(),
+        Error::NotAFolder(_) => "that entry is not a folder".to_owned(),
         Error::Cycle(_) => {
             "a folder cannot go into itself or into one of its own folders".to_owned()
         }

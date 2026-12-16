@@ -88,7 +88,10 @@ fn compiled(name: &str) -> &'static [u8] {
 /// The words the module declares: the labels of its type (and their choices), and of every command the title, the question and per
 /// parameter the group, the hint and the label.
 fn declared() -> BTreeSet<String> {
-    let mut out = BTreeSet::from([fs_files_service::INDEX_UNREADABLE.to_owned()]);
+    let mut out = BTreeSet::from([
+        fs_files_service::INDEX_UNREADABLE.to_owned(),
+        fs_files::NOT_A_FOLDER.to_owned(),
+    ]);
     for d in [EntryType::describe()] {
         out.insert(d.label.clone());
         for f in d.fields {

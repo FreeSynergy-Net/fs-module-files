@@ -30,7 +30,8 @@ pub use describe::{ENTRY, EntryType, PROGRAM as TYPE_PROGRAM};
 pub use errors::{no_expect, refusal_of, refuse};
 pub use keys::{
     COMMAND_DELETE, COMMAND_FOLDER_CREATE, COMMAND_GET, COMMAND_LIST, COMMAND_MOVE, COMMAND_RENAME,
-    COMMAND_RESTORE, COMMAND_TRASH, FORM_ROWS, LEVEL, PAGE_MAX, PROVIDER, STATE_TRASH,
+    COMMAND_RESTORE, COMMAND_TRASH, FORM_ROWS, LEVEL, NOT_A_FOLDER, PAGE_MAX, PROVIDER,
+    STATE_TRASH,
 };
 pub use listing::Listing;
 pub use offer::Offer;

@@ -21,8 +21,11 @@ fn ids(text: &str) -> BTreeSet<String> {
 }
 
 fn labels() -> BTreeSet<String> {
-    // Said by the service itself at its start, not declared in the catalog.
-    let mut labels = BTreeSet::from([fs_files_service::INDEX_UNREADABLE.to_owned()]);
+    // Said by the service itself at its start, and by the host for a refusal word: not declared in the catalog.
+    let mut labels = BTreeSet::from([
+        fs_files_service::INDEX_UNREADABLE.to_owned(),
+        fs_files::NOT_A_FOLDER.to_owned(),
+    ]);
     let d = EntryType::describe();
     labels.insert(d.label.clone());
     for f in d.fields {

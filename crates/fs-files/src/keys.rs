@@ -14,6 +14,9 @@ pub const PAGE_MAX: u32 = 500;
 /// The word `state` of an entry in the trash.
 pub const STATE_TRASH: &str = "trash";
 
+/// The refusal word of an entry that stands where a folder is wanted; the host says the text of this name (`texts/`).
+pub const NOT_A_FOLDER: &str = "files-not-a-folder";
+
 /// `files.list`: one page of a folder, the root or the trash (read).
 pub const COMMAND_LIST: &str = "files.list";
 /// `files.get`: one entry by id (read).

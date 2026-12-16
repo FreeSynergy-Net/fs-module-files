@@ -13,7 +13,7 @@ use fs_kernel_storage::{EntryId, EntryName};
 use crate::errors::{refusal_of, refuse};
 use crate::keys::PAGE_MAX;
 
-/// The arguments `files.list` takes: the folder (empty = the root), the trash switch, the order and paging.
+/// The arguments `files.list` takes: the folder (empty = the record of the call, else the root), the trash switch, the order and paging.
 pub const LIST_ARGS: [&str; 5] = ["folder", "trash", "sort", "cursor", "limit"];
 /// The arguments `files.get` takes: the entry (`id`, or the record).
 pub const GET_ARGS: [&str; 1] = ["id"];
@@ -88,23 +88,34 @@ impl<'a> Args<'a> {
             .map(|t| EntryId(t.to_owned()))
     }
 
+    /// The entry the record of the call names (a gesture on a row sends the row there).
+    #[must_use]
+    pub fn record(&self) -> Option<EntryId> {
+        self.call
+            .record
+            .as_deref()
+            .map(str::trim)
+            .filter(|t| !t.is_empty())
+            .map(|t| EntryId(t.to_owned()))
+    }
+
+    /// The folder of the argument `field`, else the record of the call; neither = none (the caller takes the root).
+    #[must_use]
+    pub fn folder_or_record(&self, field: &str) -> Option<EntryId> {
+        self.folder(field).or_else(|| self.record())
+    }
+
     /// The entry the record or the argument `field` names (the same one).
     ///
     /// # Errors
     /// Both name different entries, or neither is given.
     pub fn entry(&self, field: &str) -> Result<EntryId, Refusal> {
-        let record = self
-            .call
-            .record
-            .as_deref()
-            .map(str::trim)
-            .filter(|t| !t.is_empty());
-        match (record, self.folder(field)) {
-            (Some(r), Some(a)) if r != a.as_str() => Err(bad(
+        match (self.record(), self.folder(field)) {
+            (Some(r), Some(a)) if r != a => Err(bad(
                 field,
                 "`record` and the argument name different entries",
             )),
-            (Some(r), _) => Ok(EntryId(r.to_owned())),
+            (Some(r), _) => Ok(r),
             (None, Some(a)) => Ok(a),
             (None, None) => Err(bad(field, "is missing (or the record)")),
         }

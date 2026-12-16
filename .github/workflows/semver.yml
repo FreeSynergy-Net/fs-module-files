@@ -27,9 +27,9 @@ jobs:
         uses: FreeSynergy-Net/fs-tool-release/actions/semver-baseline@cd628b65b6795c103480b3f87779d9fc53755f20
         with:
           package: fs-files
-          version: "0.1.1"
+          version: "0.2.0"
       - name: semver fs-files-service
         uses: FreeSynergy-Net/fs-tool-release/actions/semver-baseline@cd628b65b6795c103480b3f87779d9fc53755f20
         with:
           package: fs-files-service
-          version: "0.1.1"
+          version: "0.2.0"

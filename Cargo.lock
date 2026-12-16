@@ -873,7 +873,7 @@ dependencies = [
 
 [[package]]
 name = "fs-files"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "form_urlencoded",
  "fs-kernel-interfaces",
@@ -885,7 +885,7 @@ dependencies = [
 
 [[package]]
 name = "fs-files-service"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "async-trait",
  "capnp",

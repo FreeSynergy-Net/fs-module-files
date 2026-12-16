@@ -3,7 +3,7 @@
 The service of FreeSynergy Files: it serves the folders and files of a real local folder to the forms host as the form `rows`,
 and takes the commands to list, look up, make a folder, rename, move, trash, restore and delete for good.
 
-Status: working version, only lightly tested, may change. Version 0.1.1, the first slice.
+Status: working version, only lightly tested, may change. Version 0.2.0, the first slice.
 
 ## What works
 

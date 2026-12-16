@@ -10,15 +10,15 @@ rust-version.workspace = true
 publish = ["freesynergy"]
 
 [dependencies]
-# The storage contract (trait `StorageProvider`, `Entry`, `EntryId`): not released yet, see `[patch.freesynergy]` in the workspace.
-fs-kernel-storage = { version = "0.7.0", registry = "freesynergy" }
+# The storage contract (trait `StorageProvider`, `Entry`, `EntryId`).
+fs-kernel-storage = { version = "0.7.8", registry = "freesynergy" }
 # The module contract: `RecordView`, `Invocation`, `Applied`, `Refusal`.
-fs-kernel-interfaces = { version = "0.7.0", registry = "freesynergy" }
+fs-kernel-interfaces = { version = "0.7.8", registry = "freesynergy" }
 # The registry of the command objects (the contract's `Keyed` and `Registry`, a leaf crate without dependencies).
-fs-kernel-registry = { version = "0.7.0", registry = "freesynergy" }
-fs-types = { version = "0.1.5", registry = "freesynergy" }
+fs-kernel-registry = { version = "0.7.8", registry = "freesynergy" }
+fs-types = { version = "0.1.16", registry = "freesynergy" }
 form_urlencoded = "1"
 
 [dev-dependencies]
-fs-kernel-storage = { version = "0.7.0", registry = "freesynergy", features = ["fake"] }
+fs-kernel-storage = { version = "0.7.8", registry = "freesynergy", features = ["fake"] }
 tokio = { version = "1", features = ["rt", "macros"] }

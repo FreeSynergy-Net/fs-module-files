@@ -3,14 +3,9 @@ resolver = "2"
 members = ["crates/fs-files", "crates/fs-files-service"]
 
 [workspace.package]
-version = "0.0.1"
+version = "0.1.0"
 authors = ["FreeSynergy <support@freesynergy.net>"]
 repository = "https://github.com/FreeSynergy-Net/fs-module-files"
 edition = "2024"
 license = "MIT OR Apache-2.0"
 rust-version = "1.95"
-
-# DEV PATCH (remove before tag; CLAUDE.md 4b): not served on the registry yet, so they come by git rev: fs-kernel-storage (publish = false, fs-kernel-interfaces tag v0.7.0) and the lib fs-lib-storage-local.
-[patch.freesynergy]
-fs-kernel-storage = { git = "https://github.com/FreeSynergy-Net/fs-kernel-interfaces", rev = "41db408e804c9748067e6909256e42f0082677dd" }
-fs-lib-storage-local = { git = "https://github.com/FreeSynergy-Net/fs-lib-storage-local", rev = "6b746cd2467c2a6e1ff2c1b1370c3dcd05ada81c" }

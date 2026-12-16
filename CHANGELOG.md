@@ -2,6 +2,15 @@
 
 Version = tag; both crates carry the same version.
 
+## 0.1.0
+
+Working version, only lightly tested, may change.
+
+- First release (written with AI help, Claude Sonnet 5.5, builder): RPM `fs-module-files` and a Windows MSI. The service and its eight `files.*` commands as described under 0.0.1.
+- All contracts, `fs-lib-storage-local` 0.1.0 and the module person (0.7.2) come from the registry; the dev patch is gone. `fs-rpc` stays at 0.7.x because the person service 0.7.2 is built on it.
+- The package carries the packed words (en, de) below `catalog/texts/`, made from `texts/` by the packaging step.
+- Needs the module person 0.6.3 or newer.
+
 ## 0.0.1
 
 - Pin only (written with AI help, Claude Sonnet 5.5): fs-rpc, fs-kernel-rights, fs-kernel-service-kit and fs-kernel-service-shell are taken from the registry at 0.7.0 (fs-kernel-interfaces 0.7.0 already was); the git-rev dev patch of the contracts is gone; MSRV 1.95. The module person comes from the registry at 0.7.0 too; only fs-kernel-storage (publish = false, git rev of the fs-kernel-interfaces tag v0.7.0) and fs-lib-storage-local stay dev patches. No change of behaviour.

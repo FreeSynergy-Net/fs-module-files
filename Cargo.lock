@@ -1098,9 +1098,9 @@ dependencies = [
 
 [[package]]
 name = "fs-lib-storage-local"
-version = "0.1.0"
+version = "0.2.0"
 source = "registry+https://github.com/FreeSynergy-Net/fs-crates"
-checksum = "35fe18099c1c8d4368fafa64fb1f94b46a787c3052ca1fa556a83fe73d0c9312"
+checksum = "5a2eca90121862062d0c12606ec55b0ac8dafd17bbaefe37b6dffba4045b17d8"
 dependencies = [
  "async-trait",
  "cap-std",

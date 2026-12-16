@@ -15,9 +15,7 @@ use fs_rpc::{CatalogFile, Made, Maker, Start};
 use crate::build::build;
 use crate::root::FilesRoot;
 use crate::service::FilesService;
-
-/// The files an installed module has in its folder, with its packed words (installed below `texts/`). The list is generated.
-const CATALOG: &[CatalogFile] = &include!("../data/catalog.rs");
+use crate::start_words::CATALOG;
 
 /// The maker of the module `files` (always over the local folder).
 #[derive(Clone, Copy, Debug, Default)]

@@ -45,3 +45,4 @@ files.hint.into = The id of the folder it goes into; none is the root of your fi
 files.hint.named = The id of the folder or file
 files.hint.trashed = The id of an entry in the trash
 files.hint.restore-to = The id of a folder to put it into; none is its old place
+files.start.index-unreadable = The index of your files folder cannot be read: {$path}. Nothing was changed. To go on, move that file aside; what is in the trash is taken in again at the next start.

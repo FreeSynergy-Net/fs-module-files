@@ -9,7 +9,7 @@
 use std::io;
 use std::sync::Arc;
 
-use fs_files::refusal_of;
+use fs_components_words::ProcessEnv;
 use fs_lib_storage_local::LocalFolder;
 use fs_rpc::{Ports, Start};
 
@@ -17,6 +17,7 @@ use crate::core::FilesCore;
 use crate::root::FilesRoot;
 use crate::rules::FilesRules;
 use crate::service::FilesService;
+use crate::start_words::open_problem;
 
 /// The name in front of every line of the module.
 pub(crate) const NAME: &str = "fs-files-service";
@@ -25,7 +26,7 @@ pub(crate) const NAME: &str = "fs-files-service";
 ///
 /// # Errors
 /// The start value has no owner (nothing is opened then), the system knows no home directory for the default folder, or the folder
-/// does not open.
+/// does not open (an id index that cannot be read is said with its path and the way out, `open_problem`).
 pub fn build(start: &Start, root: &FilesRoot) -> io::Result<FilesService<LocalFolder>> {
     let me = start
         .owner()
@@ -38,8 +39,9 @@ pub fn build(start: &Start, root: &FilesRoot) -> io::Result<FilesService<LocalFo
             "the system knows no home directory: name a folder with --root",
         )
     })?;
-    let folder =
-        LocalFolder::open(config).map_err(|e| io::Error::other(refusal_of(&e).detail()))?;
+    let shown = config.root.clone();
+    let folder = LocalFolder::open(config)
+        .map_err(|e| io::Error::other(open_problem(&shown, &e, &ProcessEnv)))?;
     let core = FilesCore::over(Arc::new(folder), Box::new(FilesRules::new(me)));
     Ok(build_over(core, ports))
 }

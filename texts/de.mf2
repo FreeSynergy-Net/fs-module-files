@@ -45,3 +45,4 @@ files.hint.into = Die Id des Ordners, in den er kommt; keine ist die Wurzel dein
 files.hint.named = Die Id des Ordners oder der Datei
 files.hint.trashed = Die Id eines Eintrags im Papierkorb
 files.hint.restore-to = Die Id eines Ordners, in den er kommt; keine ist sein alter Platz
+files.start.index-unreadable = Der Index deines Dateiordners kann nicht gelesen werden: {$path}. Nichts wurde geändert. Verschiebe diese Datei beiseite, um weiterzumachen; der Inhalt des Papierkorbs wird beim nächsten Start wieder aufgenommen.

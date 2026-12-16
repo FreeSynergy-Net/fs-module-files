@@ -88,7 +88,7 @@ fn compiled(name: &str) -> &'static [u8] {
 /// The words the module declares: the labels of its type (and their choices), and of every command the title, the question and per
 /// parameter the group, the hint and the label.
 fn declared() -> BTreeSet<String> {
-    let mut out = BTreeSet::new();
+    let mut out = BTreeSet::from([fs_files_service::INDEX_UNREADABLE.to_owned()]);
     for d in [EntryType::describe()] {
         out.insert(d.label.clone());
         for f in d.fields {
@@ -135,7 +135,7 @@ fn every_declared_word_is_said_from_the_catalog_of_the_maker() {
         assert!(files.iter().any(|(n, _)| n.starts_with(&format!("{tag}."))));
         let locale = Locale::parse(tag).unwrap();
         let texts = Mf2Texts::from_files(&PackedBytes::new(&files), &locale, &NoDates).unwrap();
-        let args = Args::new().text("name", "x");
+        let args = Args::new().text("name", "x").text("path", "x");
         let missing: Vec<_> = words
             .iter()
             .filter(|id| !texts.say(&TextId::new(id.as_str()), &args).is_found())

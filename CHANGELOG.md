@@ -7,9 +7,11 @@ Version = tag; both crates carry the same version.
 Working version, only lightly tested, may change.
 
 - First release (written with AI help, Claude Sonnet 5.5, builder): RPM `fs-module-files` and a Windows MSI. The service and its eight `files.*` commands as described under 0.0.1.
-- All contracts, `fs-lib-storage-local` 0.1.0 and the module person (0.7.2) come from the registry; the dev patch is gone. `fs-rpc` stays at 0.7.x because the person service 0.7.2 is built on it.
+- All contracts, `fs-lib-storage-local` 0.2.0 and the module person (0.7.2) come from the registry; the dev patch is gone. `fs-rpc` stays at 0.7.x because the person service 0.7.2 is built on it.
 - The package carries the packed words (en, de) below `catalog/texts/`, made from `texts/` by the packaging step.
 - Needs the module person 0.6.3 or newer.
+- With a damaged or unreadable id index of the files folder the service does not start and says so (en, de): the file, that nothing was changed, and the way out (move the file aside; what is in the trash is taken in again at the next start). The text is on the standard error of the service; the window of fs-starter 0.9.0 only says that the module is not reachable. Answers over the door carry no path.
+- Tried once, by hand-driven input, in a container with its own home (the packaged RPM, built locally, fs-starter 0.9.0, module person 0.7.2, the frontend of fs-files): list, new folder, move to the trash, restore, and the start with a damaged index. Not tried: rename, move, delete for good, entering a folder, Windows by hand. Seen there: the frontend cannot draw its breadcrumb yet, and the head of the name column reads "Person".
 
 ## 0.0.1
 

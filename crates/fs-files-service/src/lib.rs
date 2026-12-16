@@ -30,6 +30,7 @@ mod root;
 mod rules;
 mod serve;
 mod service;
+mod start_words;
 mod wait_me;
 
 pub use build::{build, build_over};
@@ -43,4 +44,5 @@ pub use root::{FilesRoot, ROOT_OPTION};
 pub use rules::{FilesRules, NO_CONNECTION, NO_RULE, NOT_A_PERSON, NOT_THE_OWNER};
 pub use serve::{PROGRAM, serve_command, serve_waiting, serve_with};
 pub use service::FilesService;
+pub use start_words::{INDEX_UNREADABLE, open_problem};
 pub use wait_me::{OWNER_RETRY_EVERY, OWNER_RETRY_FOR, no_me_message, wait_for_owner};

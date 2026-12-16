@@ -42,7 +42,11 @@ fn the_start_names_the_damaged_file_and_leaves_it() {
 fn the_start_words_are_said_in_the_language_of_the_person() {
     let root = std::path::Path::new("/r");
     let error = refused(".hidden/index.toml");
-    let path = root.join(".hidden/index.toml").display().to_string();
+    let path = root
+        .join(".hidden")
+        .join("index.toml")
+        .display()
+        .to_string();
     let en = open_problem(root, &error, &lang("en_US.UTF-8"));
     assert!(
         en.contains("Nothing was changed") && en.contains(&path),

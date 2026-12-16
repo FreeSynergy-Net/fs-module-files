@@ -35,7 +35,10 @@ pub fn open_problem(root: &Path, e: &Error, env: &dyn Env) -> String {
     };
     let files: Vec<(&str, &[u8])> = CATALOG.iter().map(|f| (f.name, f.bytes)).collect();
     let locale = resolve(None, None, env, &["en", "de"]).locale;
-    let path = root.join(file).display().to_string();
+    // The provider writes `/` between the parts on every system; the person gets the path as the system writes it.
+    let below = file.split('/');
+    let path = below.fold(root.to_path_buf(), |path, part| path.join(part));
+    let path = path.display().to_string();
     match Mf2Texts::from_files(&PackedBytes::new(&files), &locale, &NoDates) {
         Ok(texts) => texts
             .say(

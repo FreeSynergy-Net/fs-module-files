@@ -8,7 +8,7 @@ Status: working version, only lightly tested, may change. Version 0.2.0, the fir
 ## What works
 
 - Form `rows@1.0.0` over the entries of a folder, the root or the trash, with the fields `name`, `kind`, `size`, `modified`,
-  `type` (media type), `id` and `state` (`trash`). Every row says what it offers (`may`): rename, move and trash on a living
+  `type` (media type), `id` and `state` (`trash`). Every row says what it offers (`may`): listing on a living folder row, rename, move and trash on a living
   row, restore and delete on a row in the trash; a page offers a new folder on the root and on a folder, never in the trash.
   What the storage cannot do is not offered.
 - Commands (capability keys): `files.list`, `files.get`, `files.folder.create`, `files.rename`, `files.move`, `files.trash`,

@@ -1,21 +1,23 @@
 //! What the module offers on a page and on a row.
 //!
 //! Pattern: Strategy by place (data tables, no `if` chain) – the module LISTS what it offers; it checks no right (the provider and
-//! the door do). Creating a folder belongs to the page of a folder or the root, never of the trash; rename, move and trash to a living
+//! the door do). Creating a folder belongs to the page of a folder or the root, never of the trash; listing (opening) to a living folder row; rename, move and trash to a living
 //! row; restore and delete only to a row that stands in the trash. A command the storage cannot do (`StorageCaps`) is not offered.
 
 use fs_kernel_storage::{Kind, StorageCaps};
 
 use crate::keys::{
-    COMMAND_DELETE, COMMAND_FOLDER_CREATE, COMMAND_MOVE, COMMAND_RENAME, COMMAND_RESTORE,
-    COMMAND_TRASH,
+    COMMAND_DELETE, COMMAND_FOLDER_CREATE, COMMAND_LIST, COMMAND_MOVE, COMMAND_RENAME,
+    COMMAND_RESTORE, COMMAND_TRASH,
 };
 use crate::rows::Standing;
 use crate::scope::Place;
 
 /// What the page of a folder or of the root offers: a new folder.
 const ON_FOLDER_PAGE: [&str; 1] = [COMMAND_FOLDER_CREATE];
-/// What a living file or folder offers.
+/// What a living folder offers: it can be listed (opened), and what a file offers.
+const ON_LIVING_FOLDER: [&str; 4] = [COMMAND_LIST, COMMAND_RENAME, COMMAND_MOVE, COMMAND_TRASH];
+/// What a living file offers.
 const ON_LIVING: [&str; 3] = [COMMAND_RENAME, COMMAND_MOVE, COMMAND_TRASH];
 /// What a living link or other entry offers: only the way out.
 const ON_LIVING_OTHER: [&str; 1] = [COMMAND_TRASH];
@@ -24,7 +26,8 @@ const ON_TRASHED: [&str; 2] = [COMMAND_RESTORE, COMMAND_DELETE];
 
 /// Whether the storage can do what the command key says.
 fn can(caps: &StorageCaps, key: &str) -> bool {
-    let table: [(&str, bool); 6] = [
+    let table: [(&str, bool); 7] = [
+        (COMMAND_LIST, true),
         (COMMAND_FOLDER_CREATE, caps.create),
         (COMMAND_RENAME, caps.rename),
         (COMMAND_MOVE, caps.move_to),
@@ -69,7 +72,8 @@ impl Offer {
     pub fn row(&self, standing: Standing, kind: Kind) -> Vec<String> {
         match (standing, kind) {
             (Standing::Trashed, _) => self.served(&ON_TRASHED),
-            (Standing::Living, Kind::File | Kind::Folder) => self.served(&ON_LIVING),
+            (Standing::Living, Kind::Folder) => self.served(&ON_LIVING_FOLDER),
+            (Standing::Living, Kind::File) => self.served(&ON_LIVING),
             (Standing::Living, _) => self.served(&ON_LIVING_OTHER),
         }
     }

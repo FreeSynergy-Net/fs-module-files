@@ -8,6 +8,7 @@ Working version, only lightly tested, may change.
 
 - (written with AI help, Claude Sonnet 5.5, builder) Changed (behaviour): `files.list` without the argument `folder` lists the folder that is the record of the call (for a caller that sends a row that way; the released window does not yet, so folders still cannot be opened there); before, it listed the root. Without both it lists the root as before; with `trash` the record is not read.
 - A file (or anything that is no folder) where a folder is wanted is refused with its own word `files-not-a-folder` and a sentence (en, de), in `files.list` and likewise for the target of a new folder or a move; before, the word was `rejected`.
+- A living folder row offers `files.list` (in `may`, and in the actions of the form `rows`), so a window may send it; a file row does not. The contract version is 0.0.2. The released window still cannot open a folder: it needs a starter and a frontend that send it.
 - The release caller is pinned to the tooling that signs packages with a purpose.
 
 ## 0.1.0

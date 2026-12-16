@@ -11,7 +11,7 @@
   </description>
   <url type="homepage">https://github.com/FreeSynergy-Net/fs-module-files</url>
   <custom>
-    <value key="fs:provides">files@0.0.1</value>
+    <value key="fs:provides">files@0.0.2</value>
     <value key="fs:needs">person@&gt;=0.6.3</value>
   </custom>
   <releases>

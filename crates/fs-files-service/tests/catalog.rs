@@ -170,3 +170,11 @@ fn types_bin_is_what_the_code_writes_and_reads_back() {
     assert_eq!(read.fields.len(), EntryType::describe().fields.len());
     assert!(read_type_catalog(&bytes[..bytes.len() / 2]).is_err());
 }
+
+/// A row may only be asked what the form lists as an action: opening a folder is one of them.
+#[test]
+fn the_form_lists_files_list_as_an_action_of_a_row() {
+    let forms: serde_json::Value = serde_json::from_str(FORMS).unwrap();
+    let actions = forms[0]["map"]["actions"].as_array().unwrap();
+    assert!(actions.iter().any(|a| a == "files.list"), "{actions:?}");
+}

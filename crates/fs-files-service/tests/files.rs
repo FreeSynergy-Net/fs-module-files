@@ -126,10 +126,17 @@ async fn what_a_page_and_a_row_offer_depends_on_where_they_are() {
     let fx = Fx::new();
     let root = page(&fx.core, &fx.me, "").await.unwrap();
     assert_eq!(root.may, ["files.folder.create"]);
-    for row in &root.records {
-        assert_eq!(row.may, ["files.rename", "files.move", "files.trash"]);
-    }
     let trips = id_of(&root, "Trips");
+    for row in &root.records {
+        // only a folder can be listed (opened)
+        let opens: &[&str] = if row.id == trips {
+            &["files.list"]
+        } else {
+            &[]
+        };
+        let all = [opens, &["files.rename", "files.move", "files.trash"]].concat();
+        assert_eq!(row.may, all);
+    }
     let inside = page(&fx.core, &fx.me, &format!("folder?id={trips}"))
         .await
         .unwrap();

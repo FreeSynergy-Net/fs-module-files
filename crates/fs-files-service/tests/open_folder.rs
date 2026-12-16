@@ -87,10 +87,11 @@ mod over_the_door {
         )
     }
 
-    /// The id of the entry named `name` in the root, as the door pages it.
-    async fn row(door: &form_source::Client, name: &str) -> String {
+    /// The entry named `name` in `scope` as the door pages it: its id and what it offers.
+    async fn row(door: &form_source::Client, scope: &str, name: &str) -> (String, Vec<String>) {
         let mut req = door.page_request();
         req.get().set_form("rows@1.0.0");
+        req.get().set_scope(scope);
         let answer = req.send().promise.await.unwrap();
         let records = answer
             .get()
@@ -106,7 +107,11 @@ mod over_the_door {
                 .any(|v| v.get_path().unwrap() == "name" && v.get_text().unwrap() == name)
         });
         let found = found.unwrap_or_else(|| panic!("no row {name}"));
-        found.get_id().unwrap().to_string().unwrap()
+        let may = found.get_may().unwrap().iter();
+        (
+            found.get_id().unwrap().to_string().unwrap(),
+            may.map(|k| k.unwrap().to_string().unwrap()).collect(),
+        )
     }
 
     #[test]
@@ -129,12 +134,16 @@ mod over_the_door {
             let serving =
                 tokio::task::spawn_local(serve_callers(bound, service, std::future::pending()));
             let door = connect::<form_source::Client>(&socket).await.unwrap();
-            let trips = row(&door.client, "Trips").await;
+            let (trips, may) = row(&door.client, "", "Trips").await;
+            assert!(may.iter().any(|k| k == "files.list"), "{may:?}");
             let (failed, _, record, text) = ask(&door.client, "files.list", &trips).await;
             assert!(!failed);
             assert!(record.starts_with("folder?id="), "{record}");
             assert_eq!(text, "files-list:1");
-            let file = row(&door.client, "hello.txt").await;
+            // the answered scope, taken as it is by the form source, is that folder
+            row(&door.client, &record, "inside.txt").await;
+            let (file, may) = row(&door.client, "", "hello.txt").await;
+            assert!(!may.iter().any(|k| k == "files.list"), "{may:?}");
             let (failed, kind, ..) = ask(&door.client, "files.list", &file).await;
             assert!(failed);
             assert!(kind.ends_with(NOT_A_FOLDER), "{kind}");

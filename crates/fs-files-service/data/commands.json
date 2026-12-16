@@ -2,7 +2,7 @@
   "module": "files",
   "version": "0.2.0",
   "contract": "files",
-  "contract_version": "0.0.1",
+  "contract_version": "0.0.2",
   "scope": "own-contract",
   "form_source_level": 2,
   "provides": [

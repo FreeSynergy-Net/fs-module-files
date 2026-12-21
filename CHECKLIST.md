@@ -24,15 +24,13 @@ What is left to complete THIS repo (English; public).
 - [ ] Windows: build and smoke test run in CI only; not tried by hand.
 - [ ] 15.12. After the common connection base (cooperation-platforms plan, revision 9): a platform as a storage PLACE: a new storage provider kind per platform that can store (Telegram saved messages/channel, Matrix media, mail attachments); `files` shows it like any other place, marked "robust, not secret"; its own small package with its own row, after the mail and Matrix kinds
 - [ ] 15.12. The picture, sound and capture modules need two commands of this module (module lacks command): a way to store bytes and get back a `FileRef`, and a way to read the FACTS of a stored file (media type, size, and for an image width and height) under the caller's rights; a foreign or missing file answers NotFound alike. Until then the picture module asks a port with a fake.
-- [ ] 15.12. Hash: `FileRef` of the object model names SHA-256, this module hashes with blake3: settle which one is the identity of a file (one answer, in the contract) before the media modules attach files.
 - [ ] 21.12. Crates missing from the allowed-sources list in the crate registry · Not needed for the packages; needed before publishing
 - [ ] 21.12. Damaged index refusal drops the reason, service shows a generic failure · Must name the file, say nothing was changed, and give the way out; the message is a text object; must close before the 0.1.0 tag
 - [ ] 21.12. File replace with expected revision (compare-and-swap), offered by the local-folder and git kinds · Needed for writing a file back safely; the files module never replaces silently today
-- [ ] 21.12. Files module hashes with the wrong algorithm · the module hashes with blake3 while the reference type names SHA-256; open card since 15.12
 - [ ] 21.12. Files module names dropped and sorting by type refused · The files module drops names and refuses sorting by type; these are kept
 - [ ] 21.12. Files module texts and person 0.6.3 · Files module packs its texts and needs person 0.6.3 or later; raw keys appear in the heads
 - [ ] 21.12. Full review of the files module and storage library, gate row 654, never closed · Rights and path access review; must close before the 0.1.0 tag
-- [ ] 21.12. Implement stat-by-reference and open-by-reference in the files module, with per-file SHA-256
+- [ ] 21.12. FILES SEAM (advisors 21.12., order in the strategy files `sonnet/c4/FILES-SEAM-ORDER-2026-12-21.md`): stat by ref = read form `file-facts@1.0.0`, open by ref = `blob()` of the module (provider already checks the sha256 while reading), store = a sink capability (additive interfaces change first); owner index ref -> entry, no capability by hash, no dedup oracle, media type and image size measured from the bytes at store, size limit as data. SHA-256 is already the hash (the blake3 cards were stale and are deleted).
 - [ ] 21.12. Import of pictures from outside the device · bringing a file in from outside is a later card at the files module
 - [ ] 21.12. iOS file access only through the system picker and remembered bookmarks · an iOS object to pick and remember foreign places; no free paths
 - [ ] 21.12. Missing commands for facts by reference and a way in for bytes · two commands are missing, with their own card from 15.12

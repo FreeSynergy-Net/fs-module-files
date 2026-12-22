@@ -48,7 +48,6 @@ What is left to complete THIS repo (English; public).
 - [ ] 21.12. Module files: upload and resumable uploads · Not in slice 1; to be built in the module and lib first.
 - [ ] 21.12. Release 0.0.1 · Version 0.0.1 is working but not released
 - [ ] 21.12. Run the packaged service once with the starter in its own home (list, new folder, trash, restore), or say in the changelog it was not tried
-- [ ] 21.12. SECURITY Files rules fail closed · The files rules constructor uses expect on embedded data and panics; it must fail closed (deny everything) instead
 - [ ] 21.12. SECURITY Permit profile for read-only seats · Read-only seats need a permit profile in the files module
 - [ ] 21.12. Sharing, previews and versions for files · Not in the first slice
 - [ ] 21.12. Thumbnails, editing, EXIF removal and sharing of pictures · later cards: thumbnails as a derived cache owned by the files module, paint editing as the second step, metadata removal as a module card
@@ -60,7 +59,6 @@ What is left to complete THIS repo (English; public).
 - [ ] 22.12. Forget path: tracked files and kept blobs deleted, id-only tombstone; read rule on Publication (P5, M2/M3)
 - [ ] 22.12. Cards K1-K3: plain merge uses a TRANSIENT foreign record (only if the format can read the kind); re-check the digest right before the rename; the log never invents an actor ("unknown") and escapes its fields
 - [ ] 23.12. Files seam words (NOTE-files-module-plan step 4): `files.store` (stream in, `FileRef` out, SHA-256, same answer whether the bytes existed), `files.stat` and `files.open` by `FileRef`; answer only if the caller sees a record that points at that content (a hash is never a right); stored type = measured; size limit as data with a floor; no bytes in arguments; closes the cards "wrong algorithm", "stat/open by reference" and "two commands missing"; needs interfaces 0.7.19 and F5b (C7); rows both advisors
-- [ ] 23.12. SECURITY first code step: the files rules constructor fails closed (deny everything) instead of `expect` (before any further release; rides step 4)
 - [ ] 23.12. Content kind sheets (step 5-6): content base `MediaObject` (released fs-types graph), `Folder` = Collection with items by reference, no `FileEntry` kind; `content()` on the host with C5; blocked by the one `MediaType` card and facets F1-F3
 - [ ] 23.12. Refcount delete (K3) before clone is offered: purge of one record keeps bytes still referenced; Forget erases the bytes even when shared; decide what the other holder's record shows ("content forgotten") before P5
 - [ ] 23.12. Publication place is a typed value `{folder: Reference, name: FileName}`; `FileName` checks inside (no separator, no `..`, no control chars, no Windows reserved names, no trailing dot or space), resolved at write time with no-follow

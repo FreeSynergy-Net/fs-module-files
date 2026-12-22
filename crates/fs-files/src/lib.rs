@@ -18,6 +18,7 @@ mod errors;
 mod keys;
 mod listing;
 mod offer;
+mod publication;
 mod read_cmds;
 mod rows;
 mod scope;
@@ -35,6 +36,9 @@ pub use keys::{
 };
 pub use listing::Listing;
 pub use offer::Offer;
+pub use publication::{
+    PUBLICATION_PROGRAM, PUBLICATION_STANDARD, PUBLICATION_STATES, PublicationKind,
+};
 pub use rows::{Standing, entry_row};
 pub use scope::{Place, Scope, SortWord};
 pub use tree::Files;

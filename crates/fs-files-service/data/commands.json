@@ -21,6 +21,70 @@
       "object": "Entry",
       "sets": []
     }
+,
+    {
+      "kind": "publication",
+      "object": "Publication",
+      "label": "publication",
+      "extends": [
+        "Object"
+      ],
+      "standard": "none",
+      "sets": [],
+      "fields": [
+        {
+          "name": "source",
+          "basic": "reference",
+          "label": "publication.source",
+          "required": true,
+          "read_only": true
+        },
+        {
+          "name": "format",
+          "basic": "text",
+          "label": "publication.format",
+          "required": true
+        },
+        {
+          "name": "targetFolder",
+          "basic": "reference",
+          "label": "publication.target-folder",
+          "required": true,
+          "read_only": true
+        },
+        {
+          "name": "targetName",
+          "basic": "text",
+          "label": "publication.target-name",
+          "required": true,
+          "read_only": true
+        },
+        {
+          "name": "revision",
+          "basic": "text",
+          "label": "publication.revision",
+          "read_only": true
+        },
+        {
+          "name": "baseDigest",
+          "basic": "text",
+          "label": "publication.base-digest",
+          "read_only": true
+        },
+        {
+          "name": "state",
+          "basic": "choice",
+          "label": "publication.state",
+          "required": true,
+          "read_only": true,
+          "choices": [
+            "current",
+            "rewritten",
+            "stopped"
+          ]
+        }
+      ]
+    }
   ],
   "commands": [
     {

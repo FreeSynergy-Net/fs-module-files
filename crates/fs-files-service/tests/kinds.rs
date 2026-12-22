@@ -16,7 +16,7 @@ const COMMANDS: &str = include_str!("../../../catalog/commands.json");
 fn the_kinds_keep_the_kit_rows() {
     let kinds = read_kinds(COMMANDS).unwrap();
     let commands = read_commands(COMMANDS, |_| CommandKind::Record).unwrap();
-    assert_eq!(kinds.len(), 1);
+    assert_eq!(kinds.len(), 2, "entry and publication");
     assert_eq!(
         kinds[0].object.as_ref().map(CheckedName::as_str),
         Some("Entry")

@@ -1099,8 +1099,6 @@ dependencies = [
 [[package]]
 name = "fs-lib-storage-local"
 version = "0.2.0"
-source = "registry+https://github.com/FreeSynergy-Net/fs-crates"
-checksum = "5a2eca90121862062d0c12606ec55b0ac8dafd17bbaefe37b6dffba4045b17d8"
 dependencies = [
  "async-trait",
  "cap-std",
@@ -1111,6 +1109,8 @@ dependencies = [
  "notify",
  "serde",
  "sha2 0.10.9",
+ "tempfile",
+ "tokio",
  "toml 0.8.23",
 ]
 

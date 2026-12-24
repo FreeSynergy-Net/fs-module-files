@@ -1,0 +1,28 @@
+[package]
+name = "fs-lib-storage-local"
+description = "The local-folder provider of the storage contract: the real files of a folder under their real names"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+repository.workspace = true
+publish = false
+
+[dependencies]
+async-trait = "0.1"
+cap-std = "3"
+dirs = "6"
+fs-kernel-storage = { version = "0.7.1", registry = "freesynergy" }
+fs-types = { version = "0.1", registry = "freesynergy" }
+mime_guess = "2"
+# Outside changes; 8.2.2 on purpose (9.x needs a newer MSRV, CUT-tasks-views-sync TV-C2)
+notify = "8.2.2"
+serde = { version = "1", features = ["derive"] }
+sha2 = "0.10"
+toml = "0.8"
+
+[dev-dependencies]
+fs-kernel-storage = { version = "0.7.1", registry = "freesynergy", features = ["fake"] }
+tempfile = "3"
+tokio = { version = "1", features = ["rt", "macros", "time"] }

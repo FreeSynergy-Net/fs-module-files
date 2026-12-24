@@ -1,0 +1,93 @@
+//! The trait impl: every method hands over to the operation of its own file.
+//!
+//! Pattern: Facade – `StorageProvider` of the contract in front of the operations of this crate. What the local
+//! folder cannot do keeps the trait's honest `Unsupported` default.
+
+use crate::store::LocalFolder;
+use async_trait::async_trait;
+use fs_kernel_storage::{
+    Blob, ByteSource, ChangeSet, Ctl, Delete, Entry, EntryId, EntryName, GeneratorName, Kind,
+    Listener, OnConflict, PageReq, Result, Root, StorageCaps, StorageProvider, Subscription, Token,
+    WriteOpts,
+};
+use fs_types::Page;
+
+#[async_trait]
+impl StorageProvider for LocalFolder {
+    fn capabilities(&self) -> StorageCaps {
+        StorageCaps {
+            create: true,
+            write: true,
+            rename: true,
+            move_to: true,
+            copy: true,
+            trash: true,
+            restore: true,
+            range: true,
+            watch: true,
+            delta_since: true,
+            scope: true,
+        }
+    }
+    async fn roots(&self) -> Result<Vec<Root>> {
+        Ok(self.do_roots())
+    }
+    async fn list(&self, at: &EntryId, page: PageReq) -> Result<Page<Entry>> {
+        self.do_list(at, &page)
+    }
+    async fn stat(&self, id: &EntryId) -> Result<Entry> {
+        self.do_stat(id)
+    }
+    async fn open(&self, id: &EntryId, ctl: &Ctl) -> Result<Box<dyn Blob>> {
+        self.do_open(id, ctl)
+    }
+    async fn write(
+        &self,
+        at: &EntryId,
+        name: &EntryName,
+        src: &mut dyn ByteSource,
+        o: WriteOpts,
+        ctl: &Ctl,
+    ) -> Result<Entry> {
+        self.do_write(at, name, src, o, ctl).await
+    }
+    async fn create(
+        &self,
+        at: &EntryId,
+        name: &EntryName,
+        kind: Kind,
+        on: OnConflict,
+    ) -> Result<Entry> {
+        self.do_create(at, name, kind, on)
+    }
+    async fn rename(&self, id: &EntryId, name: &EntryName, on: OnConflict) -> Result<Entry> {
+        self.do_rename(id, name, on)
+    }
+    async fn move_to(&self, id: &EntryId, to: &EntryId, on: OnConflict) -> Result<Entry> {
+        self.do_move(id, to, on)
+    }
+    async fn copy_to(
+        &self,
+        id: &EntryId,
+        to: &EntryId,
+        on: OnConflict,
+        ctl: &Ctl,
+    ) -> Result<Entry> {
+        self.do_copy(id, to, on, ctl)
+    }
+    async fn delete(&self, id: &EntryId, how: Delete) -> Result<()> {
+        self.do_delete(id, how)
+    }
+    async fn restore(&self, id: &EntryId, to: Option<&EntryId>, on: OnConflict) -> Result<Entry> {
+        self.do_restore(id, to, on)
+    }
+    async fn scope(&self, generator: &GeneratorName, page: PageReq) -> Result<Page<Entry>> {
+        self.do_scope(generator, &page)
+    }
+    async fn watch(&self, at: &EntryId, l: Listener) -> Result<Subscription> {
+        self.do_watch(at, l)
+    }
+    async fn changes(&self, since: Option<&Token>) -> Result<ChangeSet> {
+        self.lock().log.since(since)
+    }
+}

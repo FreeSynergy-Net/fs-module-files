@@ -1,6 +1,6 @@
 [workspace]
 resolver = "2"
-members = ["crates/fs-files", "crates/fs-files-service"]
+members = ["crates/fs-files", "crates/fs-files-service", "crates/fs-lib-storage-local"]
 
 [workspace.package]
 version = "0.2.0"

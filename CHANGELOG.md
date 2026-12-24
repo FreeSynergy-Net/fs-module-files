@@ -2,6 +2,10 @@
 
 Version = tag; both crates carry the same version.
 
+## Unreleased
+
+- (written with AI help, Claude Sonnet 5.5) Fold, a pure move (moved from fs-lib-storage-local@b6f7ef66c88c1d9faebf950a36b0ba170e648c43): the crate `fs-lib-storage-local` is now a crate of this workspace (`crates/fs-lib-storage-local`), files taken byte for byte from commit b6f7ef66c88c1d9faebf950a36b0ba170e648c43 of the repo `fs-lib-storage-local` (the source of its release 0.2.0, which was never tagged). Changed only: the manifest says `publish = false` (the crate is not released again), the service depends on it by path, `rust-version` comes from this workspace (1.95, was 1.89), the lock. No code change; no behaviour change.
+
 ## 0.2.0
 
 Working version, only lightly tested, may change.

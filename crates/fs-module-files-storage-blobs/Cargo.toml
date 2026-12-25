@@ -1,5 +1,5 @@
 [package]
-name = "fs-lib-storage-blobs"
+name = "fs-module-files-storage-blobs"
 description = "The content-addressed blob store of the storage contract: bytes by their SHA-256 in the asker's own hidden space, one root, one owner"
 version.workspace = true
 edition.workspace = true

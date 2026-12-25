@@ -5,7 +5,7 @@
 use fs_kernel_storage::{
     ChangeKind, Ctl, EntryName, MemSource, OnConflict, StorageProvider, WriteOpts, sample,
 };
-use fs_lib_storage_local::{LocalConfig, LocalFolder};
+use fs_module_files_storage_local::{LocalConfig, LocalFolder};
 use std::sync::Arc;
 use std::time::{Duration, Instant};
 

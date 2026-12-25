@@ -10,7 +10,7 @@ use async_trait::async_trait;
 use fs_kernel_storage::{
     BlobOpts, ByteCount, ByteSource, Ctl, Error, MemSource, PersonRef, StorageProvider, sample,
 };
-use fs_lib_storage_blobs::{BlobLimits, LocalBlobs};
+use fs_module_files_storage_blobs::{BlobLimits, LocalBlobs};
 use sha2::{Digest, Sha256};
 
 const MAX: u64 = 1024;

@@ -9,7 +9,7 @@ use fs_kernel_storage::{
     sample,
 };
 use fs_kernel_types::PersonRef;
-use fs_lib_storage_local::{LocalConfig, LocalFolder};
+use fs_module_files_storage_local::{LocalConfig, LocalFolder};
 
 /// Rules a single-person local folder cannot meet, each with the reason. Matching is by rule-name prefix.
 const SKIPS: &[(&str, &str)] = &[

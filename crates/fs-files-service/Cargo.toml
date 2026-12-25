@@ -38,9 +38,9 @@ required-features = ["maker"]
 [dependencies]
 fs-files = { path = "../fs-files", version = "0.3.0", registry = "freesynergy" }
 # The local-folder provider of the storage contract.
-fs-lib-storage-local = { path = "../fs-lib-storage-local", version = "0.3.0", registry = "freesynergy" }
+fs-module-files-storage-local = { path = "../fs-module-files-storage-local", version = "0.3.0", registry = "freesynergy" }
 # The blob store of this person, in the data folder of the module (`blobs/`); one owner, an owner file that refuses another person.
-fs-lib-storage-blobs = { path = "../fs-lib-storage-blobs", version = "0.3.0", registry = "freesynergy" }
+fs-module-files-storage-blobs = { path = "../fs-module-files-storage-blobs", version = "0.3.0", registry = "freesynergy" }
 fs-kernel-storage = { version = "0.9.1", registry = "freesynergy" }
 # The words a person reads at the start, from the packed texts (the loader only, no compiler).
 fs-components-mf2 = { version = "0.16.1", registry = "freesynergy", default-features = false }

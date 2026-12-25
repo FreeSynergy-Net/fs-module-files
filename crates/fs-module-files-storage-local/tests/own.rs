@@ -6,7 +6,7 @@ use fs_kernel_storage::{
     Ctl, Delete, EntryId, EntryName, Error, Kind, MemSource, OnConflict, PageReq, StorageProvider,
     WriteOpts, sample,
 };
-use fs_lib_storage_local::{LocalConfig, LocalFolder};
+use fs_module_files_storage_local::{LocalConfig, LocalFolder};
 
 fn open(root: &std::path::Path) -> LocalFolder {
     LocalFolder::open(LocalConfig::new(root, sample().anna)).expect("open")

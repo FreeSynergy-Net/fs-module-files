@@ -4,7 +4,7 @@
 //! fails when the text stops being a valid revision (so `None` would hide it).
 
 use fs_kernel_storage::{EntryId, PageReq, StorageProvider, sample};
-use fs_lib_storage_local::{LocalConfig, LocalFolder};
+use fs_module_files_storage_local::{LocalConfig, LocalFolder};
 
 #[tokio::test]
 async fn a_listed_file_has_its_etag() {

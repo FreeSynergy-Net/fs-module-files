@@ -1,14 +1,14 @@
 //! Bytes by content and by reference: `store_blob`, `stat_by_ref`, `open_by_ref` of a local folder (F5b).
 //!
 //! Pattern: Scenario tests on a temporary folder. Ported from the first local implementation of the seam (a branch that is not folded):
-//! the rows run against the DELEGATING folder, whose blob store is the one crate `fs-lib-storage-blobs` (its own rows are in that crate).
+//! the rows run against the DELEGATING folder, whose blob store is the one crate `fs-module-files-storage-blobs` (its own rows are in that crate).
 
 use fs_kernel_storage::{
     BlobOpts, ByteCount, ByteSource, Ctl, EntryId, Error, MemSource, StorageProvider, sample,
 };
 use fs_kernel_types::{BasicValue, FileRef, MediaType, Reference};
-use fs_lib_storage_blobs::{BlobLimits, LocalBlobs};
-use fs_lib_storage_local::{LocalConfig, LocalFolder};
+use fs_module_files_storage_blobs::{BlobLimits, LocalBlobs};
+use fs_module_files_storage_local::{LocalConfig, LocalFolder};
 use sha2::{Digest, Sha256};
 use std::time::Duration;
 

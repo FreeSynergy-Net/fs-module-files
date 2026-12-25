@@ -1,4 +1,4 @@
-//! `fs-lib-storage-local`: the local-folder provider of the storage contract.
+//! `fs-module-files-storage-local`: the local-folder provider of the storage contract.
 //!
 //! Pattern: Adapter – the real files of one folder, under their real names, behind `StorageProvider` of `fs-kernel-storage`.
 //!

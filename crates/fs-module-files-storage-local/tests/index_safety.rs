@@ -6,7 +6,7 @@ use fs_kernel_storage::{
     Ctl, Delete, EntryId, EntryName, Error, MemSource, OnConflict, PageReq, StorageProvider,
     WriteOpts, sample,
 };
-use fs_lib_storage_local::{LocalConfig, LocalFolder, TRASH_ID};
+use fs_module_files_storage_local::{LocalConfig, LocalFolder, TRASH_ID};
 use std::path::{Path, PathBuf};
 
 fn try_open(root: &Path) -> Result<LocalFolder, Error> {

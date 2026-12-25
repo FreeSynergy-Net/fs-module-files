@@ -5,7 +5,7 @@
 use std::time::Duration;
 
 use fs_kernel_storage::{BlobOpts, ByteCount, Ctl, MediaType, MemSource, StorageProvider, sample};
-use fs_lib_storage_blobs::{BlobLimits, LocalBlobs};
+use fs_module_files_storage_blobs::{BlobLimits, LocalBlobs};
 
 fn png(width: u32, height: u32) -> Vec<u8> {
     let mut b = vec![0x89, b'P', b'N', b'G', 0x0D, 0x0A, 0x1A, 0x0A, 0, 0, 0, 13];

@@ -69,7 +69,7 @@ pub struct LocalFolder {
     pub(crate) stage_dir: RelPath,
     pub(crate) stage_seq: AtomicU64,
     /// The blob store behind the by-reference words; none = those words stay `Unsupported`.
-    pub(crate) blobs: Option<fs_lib_storage_blobs::LocalBlobs>,
+    pub(crate) blobs: Option<fs_module_files_storage_blobs::LocalBlobs>,
     state: Mutex<State>,
 }
 
@@ -126,7 +126,7 @@ impl LocalFolder {
     /// Puts the blob store behind the by-reference words (`store_blob`, `stat_by_ref`, `open_by_ref`): they hand over to it. The store
     /// serves one owner below its own root, away from the shown folder (the caller names a folder of the module's own data).
     #[must_use]
-    pub fn with_blobs(mut self, blobs: fs_lib_storage_blobs::LocalBlobs) -> Self {
+    pub fn with_blobs(mut self, blobs: fs_module_files_storage_blobs::LocalBlobs) -> Self {
         self.blobs = Some(blobs);
         self
     }

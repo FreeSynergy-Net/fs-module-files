@@ -1,7 +1,7 @@
 //! `fs-files-service`: the files module as a service (one process per person) over fs-rpc. It serves the form source of the module
 //! `files` as `Guarded<FilesCore<P>>` (rights: `FilesRules`): the form `rows@1.0.0` (the entries of a folder, the root or the trash)
 //! and the commands `files.list`, `files.get`, `files.folder.create`, `files.rename`, `files.move`, `files.trash`, `files.restore`
-//! and `files.delete`. The files are the trait `StorageProvider` of `fs-kernel-storage` (here `LocalFolder` of `fs-lib-storage-local`, the real
+//! and `files.delete`. The files are the trait `StorageProvider` of `fs-kernel-storage` (here `LocalFolder` of `fs-module-files-storage-local`, the real
 //! folder `~/FreeSynergy/Files` or the one `--root` names). The logic (rows, offers, commands) is in `fs-files`.
 //!
 //! Nobody names the actor: the connection only decides who may call (fs-rpc admits the same user, read from the system), the owner is

@@ -1,5 +1,5 @@
 [package]
-name = "fs-lib-storage-local"
+name = "fs-module-files-storage-local"
 description = "The local-folder provider of the storage contract: the real files of a folder under their real names"
 version.workspace = true
 edition.workspace = true
@@ -15,7 +15,7 @@ cap-std = "3"
 dirs = "6"
 fs-kernel-storage = { version = "0.9.1", registry = "freesynergy" }
 # The ONE blob store behind the by-reference words (`store_blob`, `stat_by_ref`, `open_by_ref`); this crate delegates, it has no second one.
-fs-lib-storage-blobs = { path = "../fs-lib-storage-blobs", version = "0.3.0", registry = "freesynergy" }
+fs-module-files-storage-blobs = { path = "../fs-module-files-storage-blobs", version = "0.3.0", registry = "freesynergy" }
 fs-kernel-types = { version = "0.2.6", registry = "freesynergy" }
 mime_guess = "2"
 # Outside changes; 8.2.2 on purpose (9.x needs a newer minimum Rust version)

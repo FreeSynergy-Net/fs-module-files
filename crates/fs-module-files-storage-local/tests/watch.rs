@@ -6,7 +6,7 @@ use fs_kernel_storage::{
     Change, ChangeKind, Ctl, EntryName, Kind, Listener, MemSource, OnConflict, StorageProvider,
     WriteOpts, sample,
 };
-use fs_lib_storage_local::{LocalConfig, LocalFolder};
+use fs_module_files_storage_local::{LocalConfig, LocalFolder};
 use std::sync::{Arc, Mutex};
 
 fn collector() -> (Listener, Arc<Mutex<Vec<Change>>>) {

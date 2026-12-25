@@ -9,7 +9,7 @@ use std::io;
 use std::pin::Pin;
 
 use fs_kernel_registry::Keyed;
-use fs_lib_storage_local::LocalFolder;
+use fs_module_files_storage_local::LocalFolder;
 use fs_rpc::{CatalogFile, Made, Maker, Start};
 
 use crate::build::build;

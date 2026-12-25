@@ -16,7 +16,7 @@ use fs_kernel_interfaces::object::{Command, CommandKey, KindName};
 use fs_kernel_storage::{PersonRef, sample};
 use fs_kernel_types::CheckedName as _;
 use fs_kernel_types::Utc;
-use fs_lib_storage_local::{LocalConfig, LocalFolder};
+use fs_module_files_storage_local::{LocalConfig, LocalFolder};
 
 pub struct Fx {
     pub dir: tempfile::TempDir,

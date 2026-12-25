@@ -8,7 +8,7 @@ use std::ffi::OsString;
 use std::path::PathBuf;
 
 use fs_kernel_types::PersonRef;
-use fs_lib_storage_local::LocalConfig;
+use fs_module_files_storage_local::LocalConfig;
 
 /// The option of the service that names the folder.
 pub const ROOT_OPTION: &str = "--root";

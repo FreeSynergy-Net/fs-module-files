@@ -4,15 +4,15 @@
 //! Pattern: Factory Method – the owner (ready, never asked for here), the folder and the connection ports come from the composition
 //! root; no owner, no home directory or a folder that cannot be opened make no module. Deviation from the module group: the module
 //! keeps no store of its own in its data folder (the index of ids and the trash live in the hidden folder of the shown folder, see
-//! `fs-lib-storage-local`), so nothing is written into the data folder (the service creates it if it is missing and makes it private at its start, `PrivateDataDir`; a link, a foreign folder or an ancestor others can change stops the start).
+//! `fs-module-files-storage-local`), so nothing is written into the data folder (the service creates it if it is missing and makes it private at its start, `PrivateDataDir`; a link, a foreign folder or an ancestor others can change stops the start).
 
 use std::io;
 use std::sync::Arc;
 
 use fs_components_words::ProcessEnv;
 use fs_kernel_storage::ByteCount;
-use fs_lib_storage_blobs::{BlobLimits, LocalBlobs};
-use fs_lib_storage_local::LocalFolder;
+use fs_module_files_storage_blobs::{BlobLimits, LocalBlobs};
+use fs_module_files_storage_local::LocalFolder;
 use fs_rpc::{Ports, Start};
 
 use crate::core::FilesCore;

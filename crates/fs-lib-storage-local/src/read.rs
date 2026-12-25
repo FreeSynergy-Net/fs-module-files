@@ -14,7 +14,7 @@ use crate::store::{LocalFolder, MINE_ID, TRASH_ID};
 use fs_kernel_storage::{
     Blob, Ctl, Entry, EntryId, Error, GeneratorName, Kind, PageReq, Result, Root, Sort,
 };
-use fs_types::Page;
+use fs_kernel_types::Page;
 
 impl LocalFolder {
     pub(crate) fn do_roots(&self) -> Vec<Root> {

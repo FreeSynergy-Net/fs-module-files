@@ -5,17 +5,17 @@
 use fs_files_service::type_registry;
 use fs_kernel_interfaces::function_sets::FunctionSets;
 use fs_kernel_module::{
-    CommandKind, UnsaidField, check_kind_names, check_param_fields, check_sets, read_commands,
-    read_kinds,
+    CommandKind, ModuleCatalog, UnsaidField, check_kind_names, check_param_fields, check_sets,
 };
-use fs_types::CheckedName;
+use fs_kernel_types::CheckedName;
 
 const COMMANDS: &str = include_str!("../../../catalog/commands.json");
 
 #[test]
 fn the_kinds_keep_the_kit_rows() {
-    let kinds = read_kinds(COMMANDS).unwrap();
-    let commands = read_commands(COMMANDS, |_| CommandKind::Record).unwrap();
+    let catalog = ModuleCatalog::parse(COMMANDS).unwrap();
+    let kinds = catalog.declared_kinds();
+    let commands = catalog.declared_commands(|_| CommandKind::Record);
     assert_eq!(kinds.len(), 2, "entry and publication");
     assert_eq!(
         kinds[0].object.as_ref().map(CheckedName::as_str),

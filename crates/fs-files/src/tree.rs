@@ -9,7 +9,7 @@ use fs_kernel_interfaces::module::Refusal;
 use fs_kernel_storage::{
     Delete, Entry, EntryId, EntryName, Kind, OnConflict, PageReq, RootKind, StorageProvider,
 };
-use fs_types::PageCursor;
+use fs_kernel_types::PageCursor;
 
 use crate::errors::{refusal_of, refuse};
 use crate::listing::Listing;

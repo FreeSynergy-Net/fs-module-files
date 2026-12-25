@@ -14,9 +14,9 @@ use fs_kernel_interfaces::module::{
 };
 use fs_kernel_interfaces::object::{Command, CommandKey, KindName};
 use fs_kernel_storage::{PersonRef, sample};
+use fs_kernel_types::CheckedName as _;
+use fs_kernel_types::Utc;
 use fs_lib_storage_local::{LocalConfig, LocalFolder};
-use fs_types::CheckedName as _;
-use fs_types::Utc;
 
 pub struct Fx {
     pub dir: tempfile::TempDir,
@@ -43,10 +43,7 @@ impl Fx {
 
 pub fn ctx(who: &PersonRef) -> Context {
     Context::from_connection(
-        Caller::Connection {
-            system_id: "1000".into(),
-            system_name: None,
-        },
+        Caller::Connection(fs_kernel_way::Caller::made_up("1000", None)),
         Actor::Person,
         who.clone(),
     )

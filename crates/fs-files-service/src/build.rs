@@ -4,7 +4,7 @@
 //! Pattern: Factory Method – the owner (ready, never asked for here), the folder and the connection ports come from the composition
 //! root; no owner, no home directory or a folder that cannot be opened make no module. Deviation from the module group: the module
 //! keeps no store of its own in its data folder (the index of ids and the trash live in the hidden folder of the shown folder, see
-//! `fs-lib-storage-local`), so the data folder is not made.
+//! `fs-lib-storage-local`), so nothing is written into the data folder (the service makes it empty and private at its start, `PrivateDataDir`).
 
 use std::io;
 use std::sync::Arc;

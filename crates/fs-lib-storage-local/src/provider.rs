@@ -10,24 +10,23 @@ use fs_kernel_storage::{
     Listener, OnConflict, PageReq, Result, Root, StorageCaps, StorageProvider, Subscription, Token,
     WriteOpts,
 };
-use fs_types::Page;
+use fs_kernel_types::Page;
 
 #[async_trait]
 impl StorageProvider for LocalFolder {
     fn capabilities(&self) -> StorageCaps {
-        StorageCaps {
-            create: true,
-            write: true,
-            rename: true,
-            move_to: true,
-            copy: true,
-            trash: true,
-            restore: true,
-            range: true,
-            watch: true,
-            delta_since: true,
-            scope: true,
-        }
+        StorageCaps::none()
+            .with_create(true)
+            .with_write(true)
+            .with_rename(true)
+            .with_move_to(true)
+            .with_copy(true)
+            .with_trash(true)
+            .with_restore(true)
+            .with_range(true)
+            .with_watch(true)
+            .with_delta_since(true)
+            .with_scope(true)
     }
     async fn roots(&self) -> Result<Vec<Root>> {
         Ok(self.do_roots())

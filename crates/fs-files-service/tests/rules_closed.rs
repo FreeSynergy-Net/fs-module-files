@@ -8,14 +8,11 @@ use fs_kernel_interfaces::module::{
     Actor, Ask, Caller, Context, HiddenReason, READ_COMMAND, RightsRules,
 };
 use fs_kernel_storage::sample;
-use fs_types::Utc;
+use fs_kernel_types::Utc;
 
 fn ctx(who: &fs_kernel_storage::PersonRef) -> Context {
     Context::from_connection(
-        Caller::Connection {
-            system_id: "1000".into(),
-            system_name: None,
-        },
+        Caller::Connection(fs_kernel_way::Caller::made_up("1000", None)),
         Actor::Person,
         who.clone(),
     )

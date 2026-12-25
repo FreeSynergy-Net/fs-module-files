@@ -52,7 +52,10 @@ fn without_an_owner_nothing_is_opened() {
     let root = dir.path().join("files");
     LocalSet::new().block_on(&current_thread(), async {
         let why = build(
-            &Start::new(dir.path().join("data"), AllBots),
+            &Start::new(
+                fs_rpc::PrivateDataDir::prepare(&dir.path().join("data")).unwrap(),
+                AllBots,
+            ),
             &FilesRoot::at(&root),
         )
         .err();
@@ -67,7 +70,11 @@ fn with_an_owner_the_folder_is_opened_and_marked() {
     let root = dir.path().join("files");
     let me = fs_kernel_storage::sample().anna;
     LocalSet::new().block_on(&current_thread(), async {
-        let start = Start::new(dir.path().join("data"), AllBots).with_owner(me);
+        let start = Start::new(
+            fs_rpc::PrivateDataDir::prepare(&dir.path().join("data")).unwrap(),
+            AllBots,
+        )
+        .with_owner(me);
         assert!(build(&start, &FilesRoot::at(&root)).is_ok());
     });
     // the provider keeps its ids and its trash in the hidden folder of the shown folder

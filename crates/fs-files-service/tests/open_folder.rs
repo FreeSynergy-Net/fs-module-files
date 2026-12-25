@@ -59,7 +59,8 @@ mod over_the_door {
     use fs_files::NOT_A_FOLDER;
     use fs_files_service::{FilesRoot, build};
     use fs_kernel_interfaces::formsource_capnp::form_source;
-    use fs_rpc::{OsUserIsPerson, Start, bind_socket, connect, serve_callers};
+    use fs_kernel_service_shell::edge_way;
+    use fs_rpc::{OsUserIsPerson, PrivateDataDir, Reach, Start, connect, serve_callers};
     use tokio::task::LocalSet;
 
     /// (failed, problem type, record, text) of one `invoke` on the row `record`.
@@ -127,13 +128,17 @@ mod over_the_door {
             .build()
             .unwrap();
         LocalSet::new().block_on(&runtime, async {
-            let start = Start::new(dir.path().join("data"), OsUserIsPerson)
-                .with_owner(fs_kernel_storage::sample().anna);
+            let start = Start::new(
+                PrivateDataDir::prepare(&dir.path().join("data")).unwrap(),
+                OsUserIsPerson,
+            )
+            .with_owner(fs_kernel_storage::sample().anna);
             let service = build(&start, &FilesRoot::at(&root)).unwrap();
-            let bound = bind_socket(&socket).await.unwrap();
+            let reach = Reach::named(edge_way(), socket.to_str().expect("a text path"));
+            let bound = reach.listen().await.unwrap();
             let serving =
                 tokio::task::spawn_local(serve_callers(bound, service, std::future::pending()));
-            let door = connect::<form_source::Client>(&socket).await.unwrap();
+            let door = connect::<form_source::Client>(&reach).await.unwrap();
             let (trips, may) = row(&door.client, "", "Trips").await;
             assert!(may.iter().any(|k| k == "files.list"), "{may:?}");
             let (failed, _, record, text) = ask(&door.client, "files.list", &trips).await;

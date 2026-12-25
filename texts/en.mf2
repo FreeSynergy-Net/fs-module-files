@@ -47,3 +47,11 @@ files.hint.trashed = The id of an entry in the trash
 files.hint.restore-to = The id of a folder to put it into; none is its old place
 files.start.index-unreadable = The index of your files folder cannot be read: {$path}. Nothing was changed. To go on, move that file aside; what is in the trash is taken in again at the next start.
 files-not-a-folder = That is not a folder.
+files.help.list = List the entries of a folder, one page at a time. Optional: folder = the id of a folder (none = the root of your files), trash = true to list the trash instead, sort = name (the default), modified or size, cursor (the next page) and limit (1 to 500). The answer is the scope to open in the form rows (folder?id=...&sort=...) and files-list:<n> for the entries on the page, with :more when another page follows. Sorting by type is not in this version.
+files.help.get = Look up one folder or file by its id. The answer is its id and the word entry-found. An unknown id is refused with unknown-record.
+files.help.folder.create = Create a folder: a name (required) and the id of the folder it goes into (none = the root of your files). A name that is taken is refused, nothing is replaced. The answer is the id of the new folder and the word folder-created.
+files.help.rename = Give a folder or file a new name in the same folder. A name that is taken is refused. The answer is its id and the word entry-renamed.
+files.help.move = Move a folder or file into another folder, named by its id (none = the root of your files). A move into the folder itself or into one of its own folders is refused, and so is a name that is taken there. The answer is its id and the word entry-moved.
+files.help.trash = Move a folder or file, with everything in it, into the trash. It can be brought back with files.restore until it is deleted for good. The answer is its id and the word entry-trashed.
+files.help.restore = Bring a folder or file back from the trash to its old place, or into the folder named by to. A name that is taken there is refused. An entry that is not in the trash is refused with not-in-trash. The answer is its id and the word entry-restored.
+files.help.delete = Delete a folder or file for good. Only an entry that is in the trash can be deleted, and it cannot be brought back. You are asked every time. The answer is its id and the word entry-deleted.

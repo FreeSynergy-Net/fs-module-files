@@ -10,9 +10,11 @@ use std::io::{self, Write};
 use std::time::Duration;
 
 use fs_kernel_interfaces::owner::LocalOwner;
+use fs_kernel_service_shell::edge_way;
+use fs_kernel_types::{CheckedName as _, ProviderName};
 use fs_rpc::{
-    OsUserIsPerson, ServerIdentity, ServerOptions, Serving, Start, default_data_dir,
-    run_until_signal_serving,
+    OsUserIsPerson, PrivateDataDir, ServerIdentity, ServerOptions, Serving, Start,
+    default_data_dir, run_until_signal_serving,
 };
 
 use crate::build::{NAME, build};
@@ -66,7 +68,14 @@ pub fn serve_waiting(
     (every, within): (Duration, Duration),
 ) -> i32 {
     let (root, args) = FilesRoot::take(words(args));
-    let options = match ServerOptions::parse(PROGRAM, args) {
+    let Ok(provider) = ProviderName::parse(PROGRAM) else {
+        let _ = writeln!(
+            err,
+            "{NAME}: the socket name of this module is no provider name"
+        );
+        return 2;
+    };
+    let options = match ServerOptions::parse(edge_way(), &provider, args) {
         Ok(Some(options)) => options,
         Ok(None) => {
             println!("{USAGE}");
@@ -92,6 +101,13 @@ pub fn serve_waiting(
     // The heartbeat starts right after the bind, before the folder is opened (fs-rpc `Serving::with_heartbeat`), on every system.
     let serving =
         Serving::new(ServerIdentity::new(NAME, env!("CARGO_PKG_VERSION"))).with_heartbeat();
+    let data = match PrivateDataDir::prepare(&data) {
+        Ok(data) => data,
+        Err(why) => {
+            let _ = writeln!(err, "{NAME}: {why}");
+            return 1;
+        }
+    };
     let start = Start::new(data, OsUserIsPerson).with_owner(me);
     let served = run_until_signal_serving(&socket, serving, || async move { build(&start, &root) });
     match served {

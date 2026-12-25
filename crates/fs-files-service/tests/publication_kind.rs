@@ -2,7 +2,7 @@
 //!
 //! Pattern: Contract test – the typed reader of `fs-kernel-module` reads the kind as the host will.
 
-use fs_kernel_module::read_kinds;
+use fs_kernel_module::ModuleCatalog;
 
 const SHEET: &str = include_str!("../data/commands.json");
 
@@ -19,7 +19,9 @@ fn publication() -> serde_json::Value {
 
 #[test]
 fn the_typed_reader_reads_the_kind_beside_entry() {
-    let kinds = read_kinds(SHEET).expect("the sheet reads");
+    let kinds = ModuleCatalog::parse(SHEET)
+        .expect("the sheet reads")
+        .declared_kinds();
     let names: Vec<String> = kinds.iter().map(|k| k.kind.to_string()).collect();
     assert!(names.contains(&"entry".to_owned()), "{names:?}");
     assert!(names.contains(&"publication".to_owned()), "{names:?}");

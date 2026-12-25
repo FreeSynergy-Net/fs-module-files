@@ -6,7 +6,7 @@
 use std::collections::BTreeSet;
 
 use fs_files::EntryType;
-use fs_types::DescribesType as _;
+use fs_kernel_types::DescribesType as _;
 use serde_json::Value;
 
 const EN: &str = include_str!("../../../texts/en.mf2");
@@ -36,6 +36,8 @@ fn labels() -> BTreeSet<String> {
     for c in doc["commands"].as_array().unwrap() {
         labels.extend(c["label"].as_str().map(str::to_owned));
         labels.extend(c["question"].as_str().map(str::to_owned));
+        // the help text of a command is a key of the words (`help.text`), as the typed catalog says
+        labels.extend(c["help"]["text"].as_str().map(str::to_owned));
         for p in c["params"].as_array().unwrap() {
             for key in ["group", "hint", "label"] {
                 labels.extend(p[key].as_str().map(str::to_owned));

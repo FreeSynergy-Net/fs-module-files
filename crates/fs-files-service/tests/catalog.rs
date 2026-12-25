@@ -17,8 +17,8 @@ use fs_files_service::{read_type_catalog, type_catalog_bytes};
 use fs_kernel_interfaces::capabilities::{is_known, is_well_formed};
 use fs_kernel_interfaces::forms::{Art, find_key};
 use fs_kernel_interfaces::object::Keyed as _;
-use fs_kernel_module::{CommandKind, read_commands};
-use fs_types::DescribesType as _;
+use fs_kernel_module::{CommandKind, ModuleCatalog};
+use fs_kernel_types::DescribesType as _;
 use serde_json::Value;
 
 const COMMANDS: &str = include_str!("../../../catalog/commands.json");
@@ -100,7 +100,9 @@ fn the_capability_is_on_the_list_and_only_the_files_keys_are_pending() {
         json(COMMANDS)["form_source_level"].as_u64(),
         Some(u64::from(fs_kernel_interfaces::forms::FORM_SOURCE_LEVEL))
     );
-    read_commands(COMMANDS, |_| CommandKind::Record).expect("the host reads the commands");
+    ModuleCatalog::parse(COMMANDS)
+        .expect("the host reads the commands")
+        .declared_commands(|_| CommandKind::Record);
 }
 
 #[test]

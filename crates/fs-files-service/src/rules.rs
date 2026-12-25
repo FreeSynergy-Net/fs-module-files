@@ -13,8 +13,8 @@ use fs_kernel_interfaces::module::{
     Allowed, Ask, Caller, Context, Denied, HiddenReason, READ_COMMAND, REVERT_COMMAND, RightsRules,
     START_COMMAND, Verdict, WATCH_COMMAND,
 };
-use fs_kernel_module::{CommandKind, read_commands};
-use fs_types::{CheckedName as _, PersonRef};
+use fs_kernel_module::{CommandKind, ModuleCatalog};
+use fs_kernel_types::{CheckedName as _, PersonRef};
 
 /// The reason when the caller is not proven a person.
 pub const NOT_A_PERSON: Denied = Denied::fixed("not-a-person");
@@ -47,19 +47,21 @@ impl FilesRules {
     /// deny everything.
     #[must_use]
     pub fn over(owner: PersonRef, commands_json: &str) -> Self {
-        let ruled = read_commands(commands_json, |_| CommandKind::Set).map_or_else(
-            |_| BTreeSet::new(),
-            |commands| {
-                // the words of the door itself (reading a record, watching, taking back, starting a run) are asked too
-                let door =
-                    [READ_COMMAND, WATCH_COMMAND, REVERT_COMMAND, START_COMMAND].map(str::to_owned);
-                commands
-                    .into_iter()
-                    .map(|c| c.key.as_str().to_owned())
-                    .chain(door)
-                    .collect()
-            },
-        );
+        let ruled = ModuleCatalog::parse(commands_json)
+            .map(|catalog| catalog.declared_commands(|_| CommandKind::Set))
+            .map_or_else(
+                |_| BTreeSet::new(),
+                |commands| {
+                    // the words of the door itself (reading a record, watching, taking back, starting a run) are asked too
+                    let door = [READ_COMMAND, WATCH_COMMAND, REVERT_COMMAND, START_COMMAND]
+                        .map(str::to_owned);
+                    commands
+                        .into_iter()
+                        .map(|c| c.key.as_str().to_owned())
+                        .chain(door)
+                        .collect()
+                },
+            );
         Self { owner, ruled }
     }
 

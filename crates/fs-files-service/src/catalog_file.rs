@@ -8,8 +8,8 @@
 use capnp::message::{Builder, HeapAllocator, ReaderOptions};
 use capnp::serialize;
 use fs_files::EntryType;
-use fs_types::TypeRegistry;
-use fs_types::types_capnp::type_catalog::describe_results;
+use fs_kernel_types::TypeRegistry;
+use fs_kernel_types::types_capnp::type_catalog::describe_results;
 
 /// The most words a catalog file may traverse when it is read (a file of the module is small; this bounds a damaged one).
 const TRAVERSAL_LIMIT_WORDS: usize = 1 << 20;

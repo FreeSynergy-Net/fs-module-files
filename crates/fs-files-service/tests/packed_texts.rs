@@ -13,8 +13,8 @@ use fs_components_mf2::{Mf2Texts, NoDates, PackedBytes};
 use fs_components_words::{Args, Locale, TextId, Words};
 use fs_files::EntryType;
 use fs_files_service::FilesMaker;
+use fs_kernel_types::DescribesType as _;
 use fs_rpc::Maker as _;
-use fs_types::DescribesType as _;
 
 fn here(path: &str) -> PathBuf {
     PathBuf::from(env!("CARGO_MANIFEST_DIR")).join(path)

@@ -4,7 +4,7 @@
 //! no state on our side.
 
 use fs_kernel_storage::{Entry, Error, Kind, PageReq, Result, Sort};
-use fs_types::{Page, PageCursor, Problem};
+use fs_kernel_types::{Page, PageCursor, Problem};
 use std::cmp::Reverse;
 
 /// Most entries one page may hold (the contract says 1 to 1000).
@@ -38,7 +38,7 @@ pub fn page_of(mut items: Vec<Entry>, req: &PageReq) -> Page<Entry> {
         }),
         Sort::Modified => items.sort_by_cached_key(|e| {
             (
-                Reverse(e.modified.as_ref().map(fs_types::Utc::millis)),
+                Reverse(e.modified.as_ref().map(fs_kernel_types::Utc::millis)),
                 e.name.clone(),
             )
         }),

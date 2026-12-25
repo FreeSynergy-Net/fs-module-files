@@ -2,7 +2,7 @@
 //!
 //! Pattern: Cache (keyed by size and modification time) – a listing hashes a file once, not on every call.
 
-use fs_types::{BasicValue, FileRef, MediaType, Reference};
+use fs_kernel_types::{BasicValue, FileRef, MediaType, Reference};
 use sha2::{Digest, Sha256};
 use std::collections::HashMap;
 use std::fmt::Write as _;

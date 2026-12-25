@@ -2,7 +2,7 @@
 //!
 //! Pattern: Parameter object – everything someone may want differently is named data with a default, read here only.
 
-use fs_types::PersonRef;
+use fs_kernel_types::PersonRef;
 use std::path::PathBuf;
 
 /// Where the files live and how the provider names its own things. Build it with [`LocalConfig::new`] and change

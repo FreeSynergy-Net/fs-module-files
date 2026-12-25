@@ -20,9 +20,9 @@ use fs_kernel_interfaces::module::{
     ModuleCore, ModuleRead, Page, PageQuery, Refusal, RightsRules, StepRef,
 };
 use fs_kernel_interfaces::object::Stamped;
-use fs_kernel_module::{CommandKind, declaration, read_commands};
+use fs_kernel_module::{CommandKind, ModuleCatalog, declaration};
 use fs_kernel_storage::StorageProvider;
-use fs_types::{PersonRef, Utc};
+use fs_kernel_types::{PersonRef, Utc};
 
 use crate::pages::rows_form;
 
@@ -39,8 +39,9 @@ pub struct FilesCore<P> {
 
 /// What `catalog/commands.json` declares, from the copy the crate embeds (a test holds the two equal).
 fn declared() -> Declaration {
-    let commands = read_commands(include_str!("../data/commands.json"), |_| CommandKind::Set)
-        .expect("the embedded commands.json reads");
+    let commands = ModuleCatalog::parse(include_str!("../data/commands.json"))
+        .expect("the embedded commands.json reads")
+        .declared_commands(|_| CommandKind::Set);
     declaration(&commands).expect("the embedded commands.json declares every command completely")
 }
 

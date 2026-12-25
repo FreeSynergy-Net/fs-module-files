@@ -7,14 +7,14 @@
 use std::path::Path;
 
 use fs_kernel_interfaces::owner::{LocalOwner, OwnerProblem};
-use fs_person_service::PersonServiceOwner;
-use fs_types::PersonRef;
+use fs_kernel_service_shell::{PersonServiceOwner, edge_way};
+use fs_kernel_types::PersonRef;
 
 /// The owner source of the program that runs as `running` (an absolute path): the service of the module person on its usual
 /// socket, started from the program file next to `running` or in `/usr/bin` (never found on `PATH`).
 #[must_use]
 pub fn person_owner(running: &Path) -> Box<dyn LocalOwner> {
-    match PersonServiceOwner::standard(running) {
+    match PersonServiceOwner::standard(edge_way(), running) {
         Some(owner) => Box::new(owner),
         None => Box::new(NoPlace),
     }

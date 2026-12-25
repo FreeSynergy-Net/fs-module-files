@@ -3,7 +3,7 @@
 //! Pattern: Registry entry (trait first) – [`EntryType`] implements `DescribesType` from `fs-types`, so `TypeRegistry::register::<T>()`
 //! puts it in the catalog the module serves. The fields are the text values of the rows; labels are `entry.<field>`.
 
-use fs_types::{BasicType, DescribesType, FieldDescription, TypeDescription};
+use fs_kernel_types::{BasicType, DescribesType, FieldDescription, TypeDescription};
 
 use crate::keys::STATE_TRASH;
 

@@ -8,8 +8,8 @@ use fs_kernel_storage::{
     Ctl, Delete, EntryId, EntryName, Kind, MemSource, OnConflict, StorageProvider, WriteOpts,
     sample,
 };
+use fs_kernel_types::PersonRef;
 use fs_lib_storage_local::{LocalConfig, LocalFolder};
-use fs_types::PersonRef;
 
 /// Rules a single-person local folder cannot meet, each with the reason. Matching is by rule-name prefix.
 const SKIPS: &[(&str, &str)] = &[

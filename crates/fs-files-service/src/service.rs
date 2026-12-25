@@ -8,11 +8,9 @@
 use std::rc::Rc;
 
 use fs_kernel_storage::StorageProvider;
-use fs_rpc::{
-    ActorOfConnection, Caller, CallerError, FixedPerson, Guarded, OsUserIsPerson, PerConnection,
-    Ports,
-};
-use fs_types::PersonRef;
+use fs_kernel_types::PersonRef;
+use fs_kernel_way::{Caller, CallerError};
+use fs_rpc::{ActorOfConnection, FixedPerson, Guarded, OsUserIsPerson, PerConnection, Ports};
 
 use crate::core::FilesCore;
 

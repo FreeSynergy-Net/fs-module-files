@@ -1,400 +1,376 @@
 {
-  "module": "files",
-  "version": "0.2.0",
-  "contract": "files",
-  "contract_version": "0.0.2",
-  "scope": "own-contract",
-  "form_source_level": 2,
-  "provides": [
-    "files"
-  ],
-  "requires": [
+  "catalog_version": "1.0.0",
+  "commands": [
     {
-      "module": "person",
-      "required": true,
-      "at_least": "0.6.3"
+      "access": "read",
+      "activity": "Read",
+      "call": "FormSource.invoke",
+      "capability": "files.list",
+      "help": {
+        "text": "files.help.list",
+        "topic": "files-list"
+      },
+      "label": "files.cmd.list",
+      "object": "Entry",
+      "params": [
+        {
+          "hint": "files.hint.folder",
+          "label": "files.param.folder",
+          "order": 1,
+          "path": "folder",
+          "type": "text"
+        },
+        {
+          "hint": "files.hint.trash",
+          "label": "files.param.trash",
+          "order": 2,
+          "path": "trash",
+          "type": "flag"
+        },
+        {
+          "choices": [
+            {
+              "label": "files.choice.sort.name",
+              "value": "name"
+            },
+            {
+              "label": "files.choice.sort.modified",
+              "value": "modified"
+            },
+            {
+              "label": "files.choice.sort.size",
+              "value": "size"
+            }
+          ],
+          "hint": "files.hint.sort",
+          "label": "files.param.sort",
+          "order": 3,
+          "path": "sort",
+          "type": "text"
+        },
+        {
+          "hint": "files.hint.cursor",
+          "label": "files.param.cursor",
+          "order": 4,
+          "path": "cursor",
+          "type": "text"
+        },
+        {
+          "hint": "files.hint.limit",
+          "label": "files.param.limit",
+          "max": 500,
+          "min": 1,
+          "order": 5,
+          "path": "limit",
+          "type": "number"
+        }
+      ]
+    },
+    {
+      "access": "read",
+      "activity": "Read",
+      "call": "FormSource.invoke",
+      "capability": "files.get",
+      "help": {
+        "text": "files.help.get",
+        "topic": "files-get"
+      },
+      "label": "files.cmd.get",
+      "object": "Entry",
+      "one_of": [
+        [
+          "id",
+          "record"
+        ]
+      ],
+      "params": [
+        {
+          "hint": "files.hint.get-id",
+          "label": "files.param.id",
+          "order": 1,
+          "path": "id",
+          "type": "text"
+        }
+      ]
+    },
+    {
+      "access": "write",
+      "activity": "Create",
+      "call": "FormSource.invoke",
+      "capability": "files.folder.create",
+      "help": {
+        "text": "files.help.folder.create",
+        "topic": "files-folder-create"
+      },
+      "human_only": true,
+      "label": "files.cmd.folder-create",
+      "object": "Entry",
+      "params": [
+        {
+          "hint": "files.hint.name",
+          "label": "files.param.name",
+          "order": 1,
+          "path": "name",
+          "required": true,
+          "type": "text"
+        },
+        {
+          "hint": "files.hint.into",
+          "label": "files.param.folder",
+          "order": 2,
+          "path": "folder",
+          "type": "text"
+        }
+      ]
+    },
+    {
+      "access": "write",
+      "activity": "Update",
+      "call": "FormSource.invoke",
+      "capability": "files.rename",
+      "help": {
+        "text": "files.help.rename",
+        "topic": "files-rename"
+      },
+      "human_only": true,
+      "label": "files.cmd.rename",
+      "object": "Entry",
+      "one_of": [
+        [
+          "id",
+          "record"
+        ]
+      ],
+      "params": [
+        {
+          "hint": "files.hint.named",
+          "label": "files.param.id",
+          "order": 1,
+          "path": "id",
+          "type": "text"
+        },
+        {
+          "hint": "files.hint.new-name",
+          "label": "files.param.name",
+          "order": 2,
+          "path": "name",
+          "required": true,
+          "type": "text"
+        }
+      ]
+    },
+    {
+      "access": "write",
+      "activity": "Update",
+      "call": "FormSource.invoke",
+      "capability": "files.move",
+      "help": {
+        "text": "files.help.move",
+        "topic": "files-move"
+      },
+      "human_only": true,
+      "label": "files.cmd.move",
+      "object": "Entry",
+      "one_of": [
+        [
+          "id",
+          "record"
+        ]
+      ],
+      "params": [
+        {
+          "hint": "files.hint.named",
+          "label": "files.param.id",
+          "order": 1,
+          "path": "id",
+          "type": "text"
+        },
+        {
+          "hint": "files.hint.into",
+          "label": "files.param.to",
+          "order": 2,
+          "path": "to",
+          "type": "text"
+        }
+      ]
+    },
+    {
+      "access": "delete",
+      "activity": "Delete",
+      "call": "FormSource.invoke",
+      "capability": "files.trash",
+      "help": {
+        "text": "files.help.trash",
+        "topic": "files-trash"
+      },
+      "human_only": true,
+      "label": "files.cmd.trash",
+      "object": "Entry",
+      "one_of": [
+        [
+          "id",
+          "record"
+        ]
+      ],
+      "params": [
+        {
+          "hint": "files.hint.named",
+          "label": "files.param.id",
+          "order": 1,
+          "path": "id",
+          "type": "text"
+        }
+      ]
+    },
+    {
+      "access": "write",
+      "activity": "Update",
+      "call": "FormSource.invoke",
+      "capability": "files.restore",
+      "help": {
+        "text": "files.help.restore",
+        "topic": "files-restore"
+      },
+      "human_only": true,
+      "label": "files.cmd.restore",
+      "object": "Entry",
+      "one_of": [
+        [
+          "id",
+          "record"
+        ]
+      ],
+      "params": [
+        {
+          "hint": "files.hint.trashed",
+          "label": "files.param.id",
+          "order": 1,
+          "path": "id",
+          "type": "text"
+        },
+        {
+          "hint": "files.hint.restore-to",
+          "label": "files.param.to",
+          "order": 2,
+          "path": "to",
+          "type": "text"
+        }
+      ]
+    },
+    {
+      "access": "delete",
+      "activity": "Delete",
+      "call": "FormSource.invoke",
+      "capability": "files.delete",
+      "help": {
+        "text": "files.help.delete",
+        "topic": "files-delete"
+      },
+      "human_only": true,
+      "label": "files.cmd.delete",
+      "object": "Entry",
+      "one_of": [
+        [
+          "id",
+          "record"
+        ]
+      ],
+      "params": [
+        {
+          "hint": "files.hint.trashed",
+          "label": "files.param.id",
+          "order": 1,
+          "path": "id",
+          "type": "text"
+        }
+      ],
+      "question": "files.ask.delete"
     }
   ],
+  "contract": "files",
+  "contract_version": "0.0.2",
+  "form_source_level": 2,
   "kinds": [
     {
       "kind": "entry",
       "object": "Entry",
       "sets": []
-    }
-,
+    },
     {
-      "kind": "publication",
-      "object": "Publication",
-      "label": "publication",
       "extends": [
         "Object"
       ],
-      "standard": "none",
-      "sets": [],
       "fields": [
         {
-          "name": "source",
           "basic": "reference",
           "label": "publication.source",
-          "required": true,
-          "read_only": true
-        },
-        {
-          "name": "format",
-          "basic": "text",
-          "label": "publication.format",
+          "name": "source",
+          "read_only": true,
           "required": true
         },
         {
-          "name": "targetFolder",
+          "basic": "text",
+          "label": "publication.format",
+          "name": "format",
+          "required": true
+        },
+        {
           "basic": "reference",
           "label": "publication.target-folder",
-          "required": true,
-          "read_only": true
+          "name": "targetFolder",
+          "read_only": true,
+          "required": true
         },
         {
-          "name": "targetName",
           "basic": "text",
           "label": "publication.target-name",
-          "required": true,
-          "read_only": true
+          "name": "targetName",
+          "read_only": true,
+          "required": true
         },
         {
-          "name": "revision",
           "basic": "text",
           "label": "publication.revision",
+          "name": "revision",
           "read_only": true
         },
         {
-          "name": "baseDigest",
           "basic": "text",
           "label": "publication.base-digest",
+          "name": "baseDigest",
           "read_only": true
         },
         {
-          "name": "state",
           "basic": "choice",
-          "label": "publication.state",
-          "required": true,
-          "read_only": true,
           "choices": [
             "current",
             "rewritten",
             "stopped"
-          ]
+          ],
+          "label": "publication.state",
+          "name": "state",
+          "read_only": true,
+          "required": true
         }
-      ]
+      ],
+      "kind": "publication",
+      "label": "publication",
+      "object": "Publication",
+      "sets": [],
+      "standard": "none"
     }
   ],
-  "commands": [
+  "module": "files",
+  "provides": [
+    "files"
+  ],
+  "requires": [
     {
-      "capability": "files.list",
-      "object": "Entry",
-      "activity": "Read",
-      "call": "FormSource.invoke",
-      "label": "files.cmd.list",
-      "access": "read",
-      "params": [
-        {
-          "path": "folder",
-          "type": "text",
-          "label": "files.param.folder",
-          "hint": "files.hint.folder",
-          "order": 1
-        },
-        {
-          "path": "trash",
-          "type": "flag",
-          "label": "files.param.trash",
-          "hint": "files.hint.trash",
-          "order": 2
-        },
-        {
-          "path": "sort",
-          "type": "text",
-          "label": "files.param.sort",
-          "choices": [
-            {
-              "value": "name",
-              "label": "files.choice.sort.name"
-            },
-            {
-              "value": "modified",
-              "label": "files.choice.sort.modified"
-            },
-            {
-              "value": "size",
-              "label": "files.choice.sort.size"
-            }
-          ],
-          "hint": "files.hint.sort",
-          "order": 3
-        },
-        {
-          "path": "cursor",
-          "type": "text",
-          "label": "files.param.cursor",
-          "hint": "files.hint.cursor",
-          "order": 4
-        },
-        {
-          "path": "limit",
-          "type": "number",
-          "label": "files.param.limit",
-          "min": 1,
-          "max": 500,
-          "hint": "files.hint.limit",
-          "order": 5
-        }
-      ],
-      "help": {
-        "topic": "files-list",
-        "text": {
-          "en": "List the entries of a folder, one page at a time. Optional: folder = the id of a folder (none = the root of your files), trash = true to list the trash instead, sort = name (the default), modified or size, cursor (the next page) and limit (1 to 500). The answer is the scope to open in the form rows (folder?id=...&sort=...) and files-list:<n> for the entries on the page, with :more when another page follows. Sorting by type is not in this version.",
-          "de": "Listet die Einträge eines Ordners seitenweise auf. Wahlweise: folder = die Id eines Ordners (keiner = die Wurzel deiner Dateien), trash = true listet stattdessen den Papierkorb, sort = name (Standard), modified oder size, cursor (nächste Seite) und limit (1 bis 500). Die Antwort ist der Bereich, den man in der Form rows öffnet (folder?id=...&sort=...), und files-list:<n> für die Einträge der Seite, mit :more, wenn eine weitere Seite folgt. Nach Art zu sortieren gibt es in dieser Version noch nicht."
-        }
-      }
-    },
-    {
-      "capability": "files.get",
-      "object": "Entry",
-      "activity": "Read",
-      "call": "FormSource.invoke",
-      "label": "files.cmd.get",
-      "access": "read",
-      "one_of": [
-        [
-          "id",
-          "record"
-        ]
-      ],
-      "params": [
-        {
-          "path": "id",
-          "type": "text",
-          "label": "files.param.id",
-          "hint": "files.hint.get-id",
-          "order": 1
-        }
-      ],
-      "help": {
-        "topic": "files-get",
-        "text": {
-          "en": "Look up one folder or file by its id. The answer is its id and the word entry-found. An unknown id is refused with unknown-record.",
-          "de": "Sucht einen Ordner oder eine Datei über ihre Id. Die Antwort ist ihre Id und das Wort entry-found. Eine unbekannte Id wird mit unknown-record abgelehnt."
-        }
-      }
-    },
-    {
-      "capability": "files.folder.create",
-      "object": "Entry",
-      "activity": "Create",
-      "human_only": true,
-      "call": "FormSource.invoke",
-      "label": "files.cmd.folder-create",
-      "access": "write",
-      "params": [
-        {
-          "path": "name",
-          "type": "text",
-          "label": "files.param.name",
-          "required": true,
-          "hint": "files.hint.name",
-          "order": 1
-        },
-        {
-          "path": "folder",
-          "type": "text",
-          "label": "files.param.folder",
-          "hint": "files.hint.into",
-          "order": 2
-        }
-      ],
-      "help": {
-        "topic": "files-folder-create",
-        "text": {
-          "en": "Create a folder: a name (required) and the id of the folder it goes into (none = the root of your files). A name that is taken is refused, nothing is replaced. The answer is the id of the new folder and the word folder-created.",
-          "de": "Legt einen Ordner an: ein Name (Pflicht) und die Id des Ordners, in den er kommt (keiner = die Wurzel deiner Dateien). Ein Name, der schon vergeben ist, wird abgelehnt, nichts wird ersetzt. Die Antwort ist die Id des neuen Ordners und das Wort folder-created."
-        }
-      }
-    },
-    {
-      "capability": "files.rename",
-      "object": "Entry",
-      "activity": "Update",
-      "human_only": true,
-      "call": "FormSource.invoke",
-      "label": "files.cmd.rename",
-      "access": "write",
-      "one_of": [
-        [
-          "id",
-          "record"
-        ]
-      ],
-      "params": [
-        {
-          "path": "id",
-          "type": "text",
-          "label": "files.param.id",
-          "hint": "files.hint.named",
-          "order": 1
-        },
-        {
-          "path": "name",
-          "type": "text",
-          "label": "files.param.name",
-          "required": true,
-          "hint": "files.hint.new-name",
-          "order": 2
-        }
-      ],
-      "help": {
-        "topic": "files-rename",
-        "text": {
-          "en": "Give a folder or file a new name in the same folder. A name that is taken is refused. The answer is its id and the word entry-renamed.",
-          "de": "Gibt einem Ordner oder einer Datei einen neuen Namen im selben Ordner. Ein Name, der schon vergeben ist, wird abgelehnt. Die Antwort ist ihre Id und das Wort entry-renamed."
-        }
-      }
-    },
-    {
-      "capability": "files.move",
-      "object": "Entry",
-      "activity": "Update",
-      "human_only": true,
-      "call": "FormSource.invoke",
-      "label": "files.cmd.move",
-      "access": "write",
-      "one_of": [
-        [
-          "id",
-          "record"
-        ]
-      ],
-      "params": [
-        {
-          "path": "id",
-          "type": "text",
-          "label": "files.param.id",
-          "hint": "files.hint.named",
-          "order": 1
-        },
-        {
-          "path": "to",
-          "type": "text",
-          "label": "files.param.to",
-          "hint": "files.hint.into",
-          "order": 2
-        }
-      ],
-      "help": {
-        "topic": "files-move",
-        "text": {
-          "en": "Move a folder or file into another folder, named by its id (none = the root of your files). A move into the folder itself or into one of its own folders is refused, and so is a name that is taken there. The answer is its id and the word entry-moved.",
-          "de": "Verschiebt einen Ordner oder eine Datei in einen anderen Ordner, genannt über seine Id (keiner = die Wurzel deiner Dateien). Ein Verschieben in den Ordner selbst oder in einen seiner eigenen Ordner wird abgelehnt, ebenso ein Name, der dort schon vergeben ist. Die Antwort ist ihre Id und das Wort entry-moved."
-        }
-      }
-    },
-    {
-      "capability": "files.trash",
-      "object": "Entry",
-      "activity": "Delete",
-      "human_only": true,
-      "call": "FormSource.invoke",
-      "label": "files.cmd.trash",
-      "access": "delete",
-      "one_of": [
-        [
-          "id",
-          "record"
-        ]
-      ],
-      "params": [
-        {
-          "path": "id",
-          "type": "text",
-          "label": "files.param.id",
-          "hint": "files.hint.named",
-          "order": 1
-        }
-      ],
-      "help": {
-        "topic": "files-trash",
-        "text": {
-          "en": "Move a folder or file, with everything in it, into the trash. It can be brought back with files.restore until it is deleted for good. The answer is its id and the word entry-trashed.",
-          "de": "Legt einen Ordner oder eine Datei samt Inhalt in den Papierkorb. Mit files.restore holst du sie zurück, bis sie endgültig gelöscht wird. Die Antwort ist ihre Id und das Wort entry-trashed."
-        }
-      }
-    },
-    {
-      "capability": "files.restore",
-      "object": "Entry",
-      "activity": "Update",
-      "human_only": true,
-      "call": "FormSource.invoke",
-      "label": "files.cmd.restore",
-      "access": "write",
-      "one_of": [
-        [
-          "id",
-          "record"
-        ]
-      ],
-      "params": [
-        {
-          "path": "id",
-          "type": "text",
-          "label": "files.param.id",
-          "hint": "files.hint.trashed",
-          "order": 1
-        },
-        {
-          "path": "to",
-          "type": "text",
-          "label": "files.param.to",
-          "hint": "files.hint.restore-to",
-          "order": 2
-        }
-      ],
-      "help": {
-        "topic": "files-restore",
-        "text": {
-          "en": "Bring a folder or file back from the trash to its old place, or into the folder named by to. A name that is taken there is refused. An entry that is not in the trash is refused with not-in-trash. The answer is its id and the word entry-restored.",
-          "de": "Holt einen Ordner oder eine Datei aus dem Papierkorb an ihren alten Platz zurück oder in den Ordner, den to nennt. Ein Name, der dort schon vergeben ist, wird abgelehnt. Ein Eintrag, der nicht im Papierkorb liegt, wird mit not-in-trash abgelehnt. Die Antwort ist ihre Id und das Wort entry-restored."
-        }
-      }
-    },
-    {
-      "capability": "files.delete",
-      "object": "Entry",
-      "activity": "Delete",
-      "human_only": true,
-      "call": "FormSource.invoke",
-      "label": "files.cmd.delete",
-      "access": "delete",
-      "one_of": [
-        [
-          "id",
-          "record"
-        ]
-      ],
-      "question": "files.ask.delete",
-      "params": [
-        {
-          "path": "id",
-          "type": "text",
-          "label": "files.param.id",
-          "hint": "files.hint.trashed",
-          "order": 1
-        }
-      ],
-      "help": {
-        "topic": "files-delete",
-        "text": {
-          "en": "Delete a folder or file for good. Only an entry that is in the trash can be deleted, and it cannot be brought back. You are asked every time. The answer is its id and the word entry-deleted.",
-          "de": "Löscht einen Ordner oder eine Datei endgültig. Nur ein Eintrag im Papierkorb kann gelöscht werden, und er ist nicht wieder herzuholen. Du wirst jedes Mal gefragt. Die Antwort ist ihre Id und das Wort entry-deleted."
-        }
-      }
+      "at_least": "0.6.3",
+      "module": "person",
+      "required": true
     }
-  ]
+  ],
+  "scope": "own-contract",
+  "version": "0.3.0"
 }

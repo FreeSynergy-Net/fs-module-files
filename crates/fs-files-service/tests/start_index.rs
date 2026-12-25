@@ -27,8 +27,11 @@ fn the_start_names_the_damaged_file_and_leaves_it() {
     std::fs::create_dir_all(&hidden).unwrap();
     let index = hidden.join("index.toml");
     std::fs::write(&index, "broken = = =").unwrap();
-    let start =
-        Start::new(dir.path().join("data"), AllBots).with_owner(fs_kernel_storage::sample().anna);
+    let start = Start::new(
+        fs_rpc::PrivateDataDir::prepare(&dir.path().join("data")).unwrap(),
+        AllBots,
+    )
+    .with_owner(fs_kernel_storage::sample().anna);
     let why = build(&start, &FilesRoot::at(&root))
         .err()
         .expect("must not open")

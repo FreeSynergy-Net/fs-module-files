@@ -24,6 +24,10 @@ serde = { version = "1", features = ["derive"] }
 sha2 = "0.10"
 toml = "0.8"
 
+# The user id of this process (the owner check of `replace`); Unix only.
+[target.'cfg(unix)'.dependencies]
+rustix = { version = "1", features = ["process"] }
+
 [dev-dependencies]
 fs-kernel-storage = { version = "0.9.1", registry = "freesynergy", features = ["fake"] }
 tempfile = "3"

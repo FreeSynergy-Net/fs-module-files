@@ -11,6 +11,8 @@ use std::io::{self, Read, Write};
 use std::path::Path;
 use std::time::UNIX_EPOCH;
 
+mod perms;
+
 /// What the disk says about one path (the link itself, never its target).
 #[derive(Clone, Copy, Debug)]
 pub struct Meta {
@@ -174,15 +176,6 @@ impl Disk {
             .into_std();
         file.lock()?;
         Ok(file)
-    }
-
-    /// Give the file `to` the permissions of the file `from` (an edited script keeps its executable bit).
-    ///
-    /// # Errors
-    /// What the system says.
-    pub fn copy_permissions(&self, from: &RelPath, to: &RelPath) -> io::Result<()> {
-        let permissions = self.dir.metadata(from.on_disk())?.permissions();
-        self.dir.set_permissions(to.on_disk(), permissions)
     }
 
     /// Create a new file (never over an existing one).

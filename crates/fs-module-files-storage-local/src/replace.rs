@@ -105,6 +105,16 @@ impl LocalFolder {
         if self.disk.meta(&path).map_err(|e| from_io(&e, id))?.kind != Kind::File {
             return Err(Error::LinkNotFollowed(id.clone()));
         }
+        // a file of someone else inside the root (copied in, extracted from an archive) is not ours to rewrite
+        if !self
+            .disk
+            .owned_by_this_user(&path)
+            .map_err(|e| from_io(&e, id))?
+        {
+            return Err(Error::Forbidden {
+                capability: "storage.replace.foreign-owner".to_owned(),
+            });
+        }
         let current = hex(
             digest(&mut self.disk.open_file(&path).map_err(|e| from_io(&e, id))?)
                 .map_err(|e| crate::error::backend(&e))?,

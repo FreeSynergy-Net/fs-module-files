@@ -16,7 +16,7 @@ fn the_kinds_keep_the_kit_rows() {
     let catalog = ModuleCatalog::parse(COMMANDS).unwrap();
     let kinds = catalog.declared_kinds();
     let commands = catalog.declared_commands(|_| CommandKind::Record);
-    assert_eq!(kinds.len(), 2, "entry and publication");
+    assert_eq!(kinds.len(), 3, "entry, publication and place");
     assert_eq!(
         kinds[0].object.as_ref().map(CheckedName::as_str),
         Some("Entry")

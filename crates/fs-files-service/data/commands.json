@@ -358,6 +358,51 @@
       "object": "Publication",
       "sets": [],
       "standard": "none"
+    },
+    {
+      "extends": [
+        "Object"
+      ],
+      "fields": [
+        {
+          "basic": "text",
+          "label": "storage-place.name",
+          "name": "name",
+          "required": true
+        },
+        {
+          "basic": "reference",
+          "label": "storage-place.anchor",
+          "name": "anchor",
+          "read_only": true,
+          "required": true
+        },
+        {
+          "basic": "mediaType",
+          "label": "storage-place.media-kind",
+          "name": "mediaKind"
+        },
+        {
+          "basic": "choice",
+          "choices": [
+            "ask",
+            "silent"
+          ],
+          "label": "storage-place.save",
+          "name": "save",
+          "required": true
+        },
+        {
+          "basic": "flag",
+          "label": "storage-place.open-for-ai",
+          "name": "openForAi"
+        }
+      ],
+      "kind": "storage-place",
+      "label": "storage-place",
+      "object": "Collection",
+      "sets": [],
+      "standard": "none"
     }
   ],
   "module": "files",

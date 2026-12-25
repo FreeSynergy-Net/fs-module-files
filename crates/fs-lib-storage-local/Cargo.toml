@@ -16,7 +16,7 @@ dirs = "6"
 fs-kernel-storage = { version = "0.9.1", registry = "freesynergy" }
 fs-kernel-types = { version = "0.2.6", registry = "freesynergy" }
 mime_guess = "2"
-# Outside changes; 8.2.2 on purpose (9.x needs a newer MSRV, CUT-tasks-views-sync TV-C2)
+# Outside changes; 8.2.2 on purpose (9.x needs a newer minimum Rust version)
 notify = "8.2.2"
 serde = { version = "1", features = ["derive"] }
 sha2 = "0.10"

@@ -38,7 +38,7 @@ required-features = ["maker"]
 [dependencies]
 fs-files = { path = "../fs-files", version = "0.3.0", registry = "freesynergy" }
 # The local-folder provider of the storage contract.
-fs-lib-storage-local = { path = "../fs-lib-storage-local" }
+fs-lib-storage-local = { path = "../fs-lib-storage-local", version = "0.3.0" }
 fs-kernel-storage = { version = "0.9.1", registry = "freesynergy" }
 # The words a person reads at the start, from the packed texts (the loader only, no compiler).
 fs-components-mf2 = { version = "0.16.1", registry = "freesynergy", default-features = false }

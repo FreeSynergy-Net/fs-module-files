@@ -1,0 +1,24 @@
+[package]
+name = "fs-lib-storage-blobs"
+description = "The content-addressed blob store of the storage contract: bytes by their SHA-256 in the asker's own hidden space, one root, one owner"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+repository.workspace = true
+publish = false
+
+[dependencies]
+async-trait = "0.1"
+cap-std = "3"
+# The blob words (`store_blob`, `open_by_ref`, `stat_by_ref`) exist from interfaces 0.8.0 (F5a); this is the released 0.9.1 trait.
+fs-kernel-storage = { version = "0.9.1", registry = "freesynergy" }
+sha2 = "0.10"
+fs-kernel-types = { version = "0.2.6", registry = "freesynergy" }
+
+[dev-dependencies]
+fs-kernel-storage = { version = "0.9.1", registry = "freesynergy", features = ["fake"] }
+sha2 = "0.10"
+tempfile = "3"
+tokio = { version = "1", features = ["rt", "macros", "time"] }

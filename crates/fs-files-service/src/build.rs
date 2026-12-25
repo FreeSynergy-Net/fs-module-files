@@ -10,6 +10,8 @@ use std::io;
 use std::sync::Arc;
 
 use fs_components_words::ProcessEnv;
+use fs_kernel_storage::ByteCount;
+use fs_lib_storage_blobs::{BlobLimits, LocalBlobs};
 use fs_lib_storage_local::LocalFolder;
 use fs_rpc::{Ports, Start};
 
@@ -21,6 +23,12 @@ use crate::start_words::open_problem;
 
 /// The name in front of every line of the module.
 pub(crate) const NAME: &str = "fs-files-service";
+
+/// The most bytes one stored blob may have, until a setting says otherwise (data, with the store's own ceiling above it).
+const BLOB_MAX_BYTES: u64 = 1024 * 1024 * 1024;
+
+/// The folder of the blob store inside the data folder of the module.
+pub(crate) const BLOBS_DIR: &str = "blobs";
 
 /// The module over the folder `root` as the person the start value names. Call it inside the `LocalSet` of the program.
 ///
@@ -42,6 +50,23 @@ pub fn build(start: &Start, root: &FilesRoot) -> io::Result<FilesService<LocalFo
     let shown = config.root.clone();
     let folder = LocalFolder::open(config)
         .map_err(|e| io::Error::other(open_problem(&shown, &e, &ProcessEnv)))?;
+    // The blob store lives in the data folder of the module (private, made at the start), never in the shown folder. A store that
+    // belongs to another person, or a disk that refuses it, stops the start.
+    let blobs_at = start.data().path().join(BLOBS_DIR);
+    let blobs = LocalBlobs::open(
+        &blobs_at,
+        me.clone(),
+        BlobLimits {
+            max_bytes: ByteCount::new(BLOB_MAX_BYTES),
+        },
+    )
+    .map_err(|e| {
+        io::Error::other(format!(
+            "the blob store {} does not open: {e}",
+            blobs_at.display()
+        ))
+    })?;
+    let folder = folder.with_blobs(blobs);
     let core = FilesCore::over(Arc::new(folder), Box::new(FilesRules::new(me)));
     Ok(build_over(core, ports))
 }

@@ -6,9 +6,9 @@
 use crate::store::LocalFolder;
 use async_trait::async_trait;
 use fs_kernel_storage::{
-    Blob, ByteSource, ChangeSet, Ctl, Delete, Entry, EntryId, EntryName, GeneratorName, Kind,
-    Listener, OnConflict, PageReq, Result, Root, StorageCaps, StorageProvider, Subscription, Token,
-    WriteOpts,
+    Blob, BlobOpts, ByteSource, ChangeSet, Ctl, Delete, Entry, EntryId, EntryName, FileRef,
+    GeneratorName, Kind, Listener, OnConflict, PageReq, Result, Root, StorageCaps, StorageFacts,
+    StorageProvider, Subscription, Token, WriteOpts,
 };
 use fs_kernel_types::Page;
 
@@ -88,5 +88,28 @@ impl StorageProvider for LocalFolder {
     }
     async fn changes(&self, since: Option<&Token>) -> Result<ChangeSet> {
         self.lock().log.since(since)
+    }
+    async fn stat_by_ref(&self, file: &FileRef) -> Result<StorageFacts> {
+        match &self.blobs {
+            Some(blobs) => blobs.stat_by_ref(file).await,
+            None => fs_kernel_storage::provider::not_possible("storage.stat_by_ref"),
+        }
+    }
+    async fn open_by_ref(&self, file: &FileRef, ctl: &Ctl) -> Result<Box<dyn Blob>> {
+        match &self.blobs {
+            Some(blobs) => blobs.open_by_ref(file, ctl).await,
+            None => fs_kernel_storage::provider::not_possible("storage.open_by_ref"),
+        }
+    }
+    async fn store_blob(
+        &self,
+        src: &mut dyn ByteSource,
+        opts: &BlobOpts,
+        ctl: &Ctl,
+    ) -> Result<StorageFacts> {
+        match &self.blobs {
+            Some(blobs) => blobs.store_blob(src, opts, ctl).await,
+            None => fs_kernel_storage::provider::not_possible("storage.store_blob"),
+        }
     }
 }

@@ -11,7 +11,8 @@ use std::io::{self, Read, Write};
 use std::path::Path;
 use std::time::UNIX_EPOCH;
 
-mod perms;
+mod handle;
+pub use handle::{link_count, open_error, owned_by_this_user};
 
 /// What the disk says about one path (the link itself, never its target).
 #[derive(Clone, Copy, Debug)]
@@ -126,24 +127,6 @@ impl Disk {
             .sync_all()
     }
 
-    /// The number of hard links of the file `p` (1 for a file with no other name; always 1 where the system does not say).
-    ///
-    /// # Errors
-    /// What the system says.
-    #[cfg_attr(not(unix), allow(clippy::unused_self, clippy::unnecessary_wraps))] // the system says nothing there: always 1
-    pub fn link_count(&self, p: &RelPath) -> io::Result<u64> {
-        #[cfg(unix)]
-        {
-            use cap_std::fs::MetadataExt as _;
-            Ok(self.dir.symlink_metadata(p.on_disk())?.nlink())
-        }
-        #[cfg(not(unix))]
-        {
-            let _ = p;
-            Ok(1)
-        }
-    }
-
     /// Remove a file, a link or a whole folder.
     ///
     /// # Errors
@@ -154,14 +137,6 @@ impl Disk {
         } else {
             self.dir.remove_file(p.on_disk())
         }
-    }
-
-    /// Open a file for reading.
-    ///
-    /// # Errors
-    /// What the system says.
-    pub fn open_file(&self, p: &RelPath) -> io::Result<File> {
-        self.dir.open(p.on_disk())
     }
 
     /// Open (and create when missing) the lock file `p` and hold an exclusive advisory lock on it until the returned file is dropped. The lock

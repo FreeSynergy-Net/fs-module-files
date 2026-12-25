@@ -11,6 +11,7 @@ publish = false
 
 [dependencies]
 async-trait = "0.1"
+cap-fs-ext = "3"
 cap-std = "3"
 dirs = "6"
 fs-kernel-storage = { version = "0.9.1", registry = "freesynergy" }
@@ -26,7 +27,7 @@ toml = "0.8"
 
 # The user id of this process (the owner check of `replace`); Unix only.
 [target.'cfg(unix)'.dependencies]
-rustix = { version = "1", features = ["process"] }
+rustix = { version = "1", features = ["process", "fs"] }
 
 [dev-dependencies]
 fs-kernel-storage = { version = "0.9.1", registry = "freesynergy", features = ["fake"] }

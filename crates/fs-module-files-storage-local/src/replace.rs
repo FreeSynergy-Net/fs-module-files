@@ -105,33 +105,32 @@ impl LocalFolder {
         if self.disk.meta(&path).map_err(|e| from_io(&e, id))?.kind != Kind::File {
             return Err(Error::LinkNotFollowed(id.clone()));
         }
-        // a file of someone else inside the root (copied in, extracted from an archive) is not ours to rewrite
-        if !self
+        // ONE handle for every question below: open without following a link, the kind judged by fstat on the handle (a path swapped for
+        // a link after the check above is refused here, never read)
+        let mut handle = self
             .disk
-            .owned_by_this_user(&path)
-            .map_err(|e| from_io(&e, id))?
-        {
+            .open_file(&path)
+            .map_err(|e| crate::disk::open_error(&e, id))?;
+        // a file of someone else inside the root (copied in, extracted from an archive) is not ours to rewrite
+        if !crate::disk::owned_by_this_user(&handle).map_err(|e| from_io(&e, id))? {
             return Err(Error::Forbidden {
                 capability: "storage.replace.foreign-owner".to_owned(),
             });
         }
-        let current = hex(
-            digest(&mut self.disk.open_file(&path).map_err(|e| from_io(&e, id))?)
-                .map_err(|e| crate::error::backend(&e))?,
-        );
+        let current = hex(digest(&mut handle).map_err(|e| crate::error::backend(&e))?);
         if current != expect.as_str() {
             return Err(Error::RevisionConflict {
                 current: Revision::new(&current)?,
             });
         }
         // the rename would detach the file from its other names: not ours to do
-        if self.disk.link_count(&path).map_err(|e| from_io(&e, id))? > 1 {
+        if crate::disk::link_count(&handle).map_err(|e| from_io(&e, id))? > 1 {
             return Err(Error::Forbidden {
                 capability: "storage.replace.hard-linked".to_owned(),
             });
         }
         self.disk
-            .copy_permissions(&path, stage)
+            .copy_permissions_of(&handle, stage)
             .map_err(|e| from_io(&e, id))?;
         self.disk
             .rename(stage, &path)

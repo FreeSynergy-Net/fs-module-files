@@ -77,7 +77,10 @@ impl LocalFolder {
             _ => return Err(Error::NotFound(id.clone())),
         }
         let entry = self.build(&mut st, id, meta);
-        let file = self.disk.open_file(&r.path).map_err(|e| from_io(&e, id))?;
+        let file = self
+            .disk
+            .open_file(&r.path)
+            .map_err(|e| crate::disk::open_error(&e, id))?;
         Ok(Box::new(FileBlob::new(entry, file)))
     }
 

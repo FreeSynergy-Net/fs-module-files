@@ -62,9 +62,9 @@ What is left to complete THIS repo (English; public).
 ## Folded crate `crates/fs-lib-storage-local` (moved from the repo fs-lib-storage-local@b6f7ef66c88c1d9faebf950a36b0ba170e648c43, 25.12.2026; its design is `crates/fs-lib-storage-local/DESIGN.md`)
 
 - [ ] `fs-lib-storage-blobs` (the content-addressed blob store, a second crate of the old repo at its main 0c4c0e11: one root = one owner, `<root>/blobs/<aa>/<sha256>`, 15 kit rows, media type and picture size sniffed from the bytes) follows in the by-ref head (head C), with its review cards: lifecycle (delete, refcount) rows and code; K3 `open()` wipes ALL of staging and kills a second process's running write (lock the root or wipe only old files); K5 Windows race of two writers; K6 the disk work is blocking inside async fns and a full hash runs at every open (verify lazily).
-- [ ] N1 (A1): rename the folded crate to `fs-module-files-storage-local` in the first head after the unfreeze; K2 (A4): one rule for the crate names of folds (observance crates carry the family prefix), pair 1 rules it.
-- [ ] N2 (A1): a start row with the real person 0.9.0 before the 0.3.0 TAG (the tests use made-up callers).
-- [ ] K1 (A4): `metainfo.xml` lists 0.3.0 before the TAG (done in the head that carries this line); release metadata stays a TAG step.
+- [ ] N1: rename the folded crate to `fs-module-files-storage-local` in the first head after the unfreeze; K2: one rule for the crate names of folds (observance crates carry the family prefix), pair 1 rules it.
+- [ ] N2: a start row with the real person 0.9.0 before the 0.3.0 TAG (the tests use made-up callers).
+- [ ] K1: `metainfo.xml` lists 0.3.0 before the TAG (done in the head that carries this line); release metadata stays a TAG step.
 - [x] The moved `crates/fs-lib-storage-local/Cargo.toml` named a working paper in a comment (closed 25.12.2026: the comment says the reason in words now).
 - [ ] Run the conformance kit with a group root and several persons once the contract can model a single-person folder (today 197 of 211 rules are named skips).
 - [ ] Do the disk work off the async executor (`spawn_blocking`) for big copies and hashes.

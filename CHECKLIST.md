@@ -4,6 +4,7 @@ What is left to complete THIS repo (English; public).
 
 ## Blocks a green CI and a release
 
+- [ ] 25.12. Picture-store parts of capture come here (AI-written, Claude Sonnet 5.5; decision of 25.12.2026; picture side, after head C is landed and released): the no-follow open of a picture file (`O_NOFOLLOW`, create-new 0600), the capture file naming (program, UTC stamp, random part, slug) and the ZIP of a folder of pictures that never overwrites. Capture then writes only through these; it keeps no store code. NOT here: the PNG write (it goes to the format package, JPEG XL), the index file (deleted), and the folder and private-folder rule (they follow the OS part `StandardFolders` of `fs-kernel-os`). Files has none of the three today. The old code is `fs-module-capture` `no_follow.rs`, `naming.rs`, `zipper.rs` (moved, not copied; the capture side deletes its copy in the same wave).
 - [x] `fs-kernel-storage` is `publish = false` (branch `next/0.7.0` of fs-kernel-interfaces): release it, then drop the dev `[patch.freesynergy]` block (git rev) and use the registry versions. (done 16.12.2026)
 - [x] `fs-lib-storage-local` is not released (branch `unreviewed/first-slice-070`): release it, then drop its entry in the dev patch block. (done 16.12.2026)
 - [x] The capability keys `files.*` are in `capabilities.txt` of fs-kernel-interfaces `next/0.7.0`: wait for the 0.7.0 release, then the dependencies need no patch. (done 16.12.2026)

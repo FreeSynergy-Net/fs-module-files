@@ -7,8 +7,8 @@ use crate::store::LocalFolder;
 use async_trait::async_trait;
 use fs_kernel_storage::{
     Blob, BlobOpts, ByteSource, ChangeSet, Ctl, Delete, Entry, EntryId, EntryName, FileRef,
-    GeneratorName, Kind, Listener, OnConflict, PageReq, Result, Root, StorageCaps, StorageFacts,
-    StorageProvider, Subscription, Token, WriteOpts,
+    GeneratorName, Kind, Listener, OnConflict, PageReq, Result, Revision, Root, StorageCaps,
+    StorageFacts, StorageProvider, Subscription, Token, WriteOpts,
 };
 use fs_kernel_types::Page;
 
@@ -27,6 +27,7 @@ impl StorageProvider for LocalFolder {
             .with_watch(true)
             .with_delta_since(true)
             .with_scope(true)
+            .with_replace(true)
     }
     async fn roots(&self) -> Result<Vec<Root>> {
         Ok(self.do_roots())
@@ -49,6 +50,15 @@ impl StorageProvider for LocalFolder {
         ctl: &Ctl,
     ) -> Result<Entry> {
         self.do_write(at, name, src, o, ctl).await
+    }
+    async fn replace(
+        &self,
+        id: &EntryId,
+        expect: &Revision,
+        src: &mut dyn ByteSource,
+        ctl: &Ctl,
+    ) -> Result<Entry> {
+        self.do_replace(id, expect, src, ctl).await
     }
     async fn create(
         &self,

@@ -36,6 +36,18 @@ impl LocalFolder {
         } else {
             None
         };
+        // the revision of a file is the sha256 of its content (hex); a file over the checksum limit has no digest and falls back to
+        // size and modification time (such a file cannot be replaced by revision)
+        let etag = file_ref.as_ref().map_or_else(
+            || format!("{}-{}", meta.len, meta.modified_ms.unwrap_or(0)),
+            |f| {
+                f.sha256.iter().fold(String::new(), |mut hex, b| {
+                    use std::fmt::Write as _;
+                    let _ = write!(hex, "{b:02x}");
+                    hex
+                })
+            },
+        );
         Entry {
             id: id.clone(),
             name,
@@ -45,7 +57,7 @@ impl LocalFolder {
             media_type: media.map(MediaType),
             file_ref,
             owner: self.cfg.owner.clone(),
-            etag: Revision::new(&format!("{}-{}", meta.len, meta.modified_ms.unwrap_or(0))).ok(),
+            etag: Revision::new(&etag).ok(),
             link_target: None,
             generator: rec
                 .generator

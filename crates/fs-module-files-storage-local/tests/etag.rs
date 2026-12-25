@@ -1,4 +1,4 @@
-//! The etag of a listed file is a valid `Revision` (size and modification time as text), never dropped silently.
+//! The etag of a listed file is a valid `Revision` (the sha256 of its content as hex), never dropped silently.
 //!
 //! Pattern: Scenario test on a temporary folder. The adapter builds the revision with `Revision::new(..).ok()`; this row
 //! fails when the text stops being a valid revision (so `None` would hide it).
@@ -19,9 +19,9 @@ async fn a_listed_file_has_its_etag() {
         .find(|e| e.name.as_str() == "a.txt")
         .expect("the file is listed");
     let etag = file.etag.as_ref().expect("a file has a revision");
-    assert!(
-        etag.as_str().starts_with("3-"),
-        "size first: {}",
-        etag.as_str()
+    // sha256("abc")
+    assert_eq!(
+        etag.as_str(),
+        "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"
     );
 }

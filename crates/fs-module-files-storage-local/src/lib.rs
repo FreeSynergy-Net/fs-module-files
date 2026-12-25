@@ -22,6 +22,7 @@ mod provider;
 mod read;
 mod record;
 mod relpath;
+mod replace;
 mod store;
 mod trash;
 mod view;

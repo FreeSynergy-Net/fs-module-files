@@ -38,6 +38,10 @@ const SKIPS: &[(&str, &str)] = &[
         "needs the group folder and a link of the sample world",
     ),
     (
+        "replace.only-files",
+        "needs the sample's link entry; the refusal of a link is covered by the own test in replace.rs",
+    ),
+    (
         "link.never-followed",
         "needs the sample's link entry; symlinks are covered by the own tests",
     ),

@@ -111,6 +111,37 @@ impl Disk {
         self.dir.rename(from.on_disk(), &self.dir, to.on_disk())
     }
 
+    /// Make a finished rename durable: sync the folder that holds `p` (the new bytes are synced before, the rename is not durable until its folder is).
+    ///
+    /// # Errors
+    /// What the system says.
+    pub fn sync_parent(&self, p: &RelPath) -> io::Result<()> {
+        let parent = Path::new(p.on_disk())
+            .parent()
+            .filter(|d| !d.as_os_str().is_empty());
+        self.dir
+            .open(parent.unwrap_or_else(|| Path::new(".")))?
+            .sync_all()
+    }
+
+    /// The number of hard links of the file `p` (1 for a file with no other name; always 1 where the system does not say).
+    ///
+    /// # Errors
+    /// What the system says.
+    #[cfg_attr(not(unix), allow(clippy::unused_self, clippy::unnecessary_wraps))] // the system says nothing there: always 1
+    pub fn link_count(&self, p: &RelPath) -> io::Result<u64> {
+        #[cfg(unix)]
+        {
+            use cap_std::fs::MetadataExt as _;
+            Ok(self.dir.symlink_metadata(p.on_disk())?.nlink())
+        }
+        #[cfg(not(unix))]
+        {
+            let _ = p;
+            Ok(1)
+        }
+    }
+
     /// Remove a file, a link or a whole folder.
     ///
     /// # Errors
@@ -129,6 +160,29 @@ impl Disk {
     /// What the system says.
     pub fn open_file(&self, p: &RelPath) -> io::Result<File> {
         self.dir.open(p.on_disk())
+    }
+
+    /// Open (and create when missing) the lock file `p` and hold an exclusive advisory lock on it until the returned file is dropped. The lock
+    /// serializes the processes that use this provider on one root; a program that edits a file without it is not stopped by it.
+    ///
+    /// # Errors
+    /// What the system says.
+    pub fn lock_exclusive(&self, p: &RelPath) -> io::Result<std::fs::File> {
+        let file = self
+            .dir
+            .open_with(p.on_disk(), OpenOptions::new().write(true).create(true))?
+            .into_std();
+        file.lock()?;
+        Ok(file)
+    }
+
+    /// Give the file `to` the permissions of the file `from` (an edited script keeps its executable bit).
+    ///
+    /// # Errors
+    /// What the system says.
+    pub fn copy_permissions(&self, from: &RelPath, to: &RelPath) -> io::Result<()> {
+        let permissions = self.dir.metadata(from.on_disk())?.permissions();
+        self.dir.set_permissions(to.on_disk(), permissions)
     }
 
     /// Create a new file (never over an existing one).

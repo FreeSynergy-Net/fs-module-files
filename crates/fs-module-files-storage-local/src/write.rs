@@ -47,7 +47,7 @@ impl LocalFolder {
         done
     }
 
-    async fn fill_stage(
+    pub(crate) async fn fill_stage(
         &self,
         stage: &RelPath,
         src: &mut dyn ByteSource,

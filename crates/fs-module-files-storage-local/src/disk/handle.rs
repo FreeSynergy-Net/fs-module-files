@@ -98,6 +98,25 @@ impl Disk {
         Ok(file)
     }
 
+    /// Create a NEW regular file for writing and open it: it never overwrites (the open fails when the name exists), a link at the
+    /// name is not followed, and on Unix the file is private to the user (mode 0600).
+    ///
+    /// # Errors
+    /// What the system says; `AlreadyExists` when the name is taken (also when it is a link).
+    pub fn create_new_private(&self, p: &RelPath) -> io::Result<File> {
+        let mut options = OpenOptions::new();
+        options
+            .write(true)
+            .create_new(true)
+            .follow(FollowSymlinks::No);
+        #[cfg(unix)]
+        {
+            use cap_std::fs::OpenOptionsExt as _;
+            options.mode(0o600);
+        }
+        self.dir.open_with(p.on_disk(), &options)
+    }
+
     /// Give the file `to` the permissions of the open file `from` (an edited script keeps its executable bit).
     ///
     /// # Errors
@@ -217,5 +236,58 @@ mod tests {
                 fs_kernel_storage::Error::LinkNotFollowed(_)
             ));
         }
+    }
+
+    #[test]
+    fn a_new_private_file_never_overwrites() {
+        let (dir, disk, existing) = disk_with_file();
+        let fresh = RelPath::root().join("shot.png");
+        {
+            use std::io::Write as _;
+            let mut file = disk.create_new_private(&fresh).expect("create");
+            file.write_all(b"png").expect("write");
+        }
+        assert_eq!(
+            std::fs::read(dir.path().join("shot.png")).expect("read"),
+            b"png"
+        );
+        let again = disk.create_new_private(&fresh).expect_err("exists");
+        assert_eq!(again.kind(), io::ErrorKind::AlreadyExists);
+        let over = disk.create_new_private(&existing).expect_err("exists");
+        assert_eq!(over.kind(), io::ErrorKind::AlreadyExists);
+        assert_eq!(
+            std::fs::read(dir.path().join("a.txt")).expect("read"),
+            b"one"
+        );
+    }
+
+    #[cfg(unix)]
+    #[test]
+    fn a_new_private_file_is_mode_0600() {
+        use std::os::unix::fs::PermissionsExt as _;
+        let (dir, disk, _p) = disk_with_file();
+        let fresh = RelPath::root().join("private.png");
+        drop(disk.create_new_private(&fresh).expect("create"));
+        let mode = std::fs::metadata(dir.path().join("private.png"))
+            .expect("meta")
+            .permissions()
+            .mode();
+        assert_eq!(mode & 0o777, 0o600);
+    }
+
+    #[cfg(unix)]
+    #[test]
+    fn a_new_private_file_does_not_follow_a_link_at_its_name() {
+        let (dir, disk, _p) = disk_with_file();
+        std::os::unix::fs::symlink(dir.path().join("a.txt"), dir.path().join("link.png"))
+            .expect("link");
+        let refused = disk
+            .create_new_private(&RelPath::root().join("link.png"))
+            .expect_err("a link at the name");
+        assert_eq!(refused.kind(), io::ErrorKind::AlreadyExists);
+        assert_eq!(
+            std::fs::read(dir.path().join("a.txt")).expect("read"),
+            b"one"
+        );
     }
 }

@@ -18,6 +18,7 @@ mod names;
 mod outside;
 mod paging;
 mod place;
+mod private_file;
 mod provider;
 mod read;
 mod record;
@@ -34,4 +35,5 @@ pub use config::{
     DEFAULT_TRASH_NAME, LocalConfig,
 };
 pub use outside::OutsideWatch;
+pub use private_file::create_new_private;
 pub use store::{LocalFolder, MINE_ID, TRASH_ID};

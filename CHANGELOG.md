@@ -2,6 +2,10 @@
 
 Version = tag; both crates carry the same version.
 
+## Unreleased
+
+- `fs-module-files-storage-local`: `create_new_private(root, name)` makes a NEW file directly in a granted folder with `O_EXCL` and mode 0600 in one call, never overwriting, a link at the name never followed; a taken name is `AlreadyExists` (the caller picks another random part). It is the create half of the no-follow open that capture used to carry itself (AI-assisted by Claude Sonnet 5.5; Added).
+
 ## 0.3.0
 
 Working version, only lightly tested, may change.

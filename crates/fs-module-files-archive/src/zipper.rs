@@ -22,7 +22,7 @@ pub struct Part {
 pub enum BundleError {
     /// A name is not one safe plain component (a path, an absolute path, `..`, a hidden or odd name).
     UnsafeName(String),
-    /// Two parts have the same name.
+    /// Two parts have the same name, or names that differ only in case (they collide on a case-insensitive disk).
     Duplicate(String),
     /// The list is empty.
     Empty,
@@ -56,12 +56,12 @@ pub fn bundle(parts: &[Part]) -> Result<Vec<u8>, BundleError> {
     if parts.is_empty() {
         return Err(BundleError::Empty);
     }
-    let mut seen = BTreeSet::new();
+    let mut seen: BTreeSet<String> = BTreeSet::new();
     for p in parts {
         if !is_safe_name(&p.name) {
             return Err(BundleError::UnsafeName(p.name.clone()));
         }
-        if !seen.insert(p.name.as_str()) {
+        if !seen.insert(p.name.to_ascii_lowercase()) {
             return Err(BundleError::Duplicate(p.name.clone()));
         }
     }
@@ -133,6 +133,12 @@ mod tests {
             let e = bundle(&[part(bad, b"x")]).expect_err(bad);
             assert_eq!(e, BundleError::UnsafeName(bad.to_owned()), "{bad:?}");
         }
+    }
+
+    #[test]
+    fn names_that_differ_only_in_case_are_a_duplicate() {
+        let e = bundle(&[part("A.png", b"1"), part("a.PNG", b"2")]).expect_err("case");
+        assert_eq!(e, BundleError::Duplicate("a.PNG".to_owned()));
     }
 
     #[test]

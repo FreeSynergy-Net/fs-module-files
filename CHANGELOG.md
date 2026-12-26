@@ -6,7 +6,7 @@ Version = tag; both crates carry the same version.
 
 - `fs-module-files-storage-local`: `create_new_private(root, name)` makes a NEW file directly in a granted folder with `O_EXCL` and mode 0600 in one call, never overwriting, a link at the name never followed; a taken name is `AlreadyExists` (the caller picks another random part). It is the create half of the no-follow open that capture used to carry itself (AI-assisted by Claude Sonnet 5.5; Added).
 - NEW crate `fs-module-files-archive` (pure, no I/O): `naming`: the slug of an untrusted title, the compact UTC stamp, the file name from program, stamp, random part and slug, and the check for one safe plain name (AI-assisted by Claude Sonnet 5.5; Added).
-- `fs-module-files-archive`, `zipper`: `bundle(&[Part])` makes the ZIP bytes of a list of named parts (`Part { name, bytes }`), deterministic (sorted by name, fixed timestamp, mode 0644); every name must pass the safe-name check, and `BundleError` names the refusals: `UnsafeName` (a path, absolute or parent path, hidden or odd name), `Duplicate`, `Empty`, `Zip` (AI-assisted by Claude Sonnet 5.5; Added).
+- `fs-module-files-archive`, `zipper`: `bundle(&[Part])` makes the ZIP bytes of a list of named parts (`Part { name, bytes }`), deterministic (sorted by name, fixed timestamp, mode 0644); every name must pass the safe-name check, and `BundleError` names the refusals: `UnsafeName` (a path, absolute or parent path, hidden or odd name), `Duplicate` (also names that differ only in case), `Empty`, `Zip` (AI-assisted by Claude Sonnet 5.5; Added).
 
 ## 0.3.0
 

@@ -54,7 +54,13 @@ pub fn compact_stamp(rfc3339: &str) -> Option<String> {
         13 | 16 => *b == b':',
         _ => b.is_ascii_digit(),
     });
-    let utc = rfc3339.get(19..).is_some_and(|rest| rest.ends_with('Z'));
+    let utc = rfc3339.get(19..).is_some_and(|rest| {
+        let rest = rest.strip_suffix('Z').unwrap_or("\u{0}");
+        rest.is_empty()
+            || rest
+                .strip_prefix('.')
+                .is_some_and(|f| !f.is_empty() && f.bytes().all(|b| b.is_ascii_digit()))
+    });
     (shape_ok && utc).then(|| format!("{}Z", whole.replace(['-', ':'], "")))
 }
 
@@ -84,7 +90,10 @@ pub fn file_name(
 /// ASCII letters, digits, `_`, `-` and a single dot before the extension, never `..`?
 #[must_use]
 pub fn is_safe_name(name: &str) -> bool {
-    !name.is_empty()
+    let stem = name.split('.').next().unwrap_or(name);
+    !RESERVED.iter().any(|r| r.eq_ignore_ascii_case(stem))
+        && !name.ends_with('.')
+        && !name.is_empty()
         && name.len() <= MAX_NAME_LEN
         && !name.starts_with('.')
         && name.bytes().filter(|b| *b == b'.').count() <= 1
@@ -118,6 +127,9 @@ mod tests {
             Some("20261123T101500Z")
         );
         assert_eq!(compact_stamp("2026-11-23T10:15:00+01:00"), None);
+        assert_eq!(compact_stamp("2026-11-23T10:15:00.000+01:00Z"), None);
+        assert_eq!(compact_stamp("2026-11-23T10:15:00.Z"), None);
+        assert_eq!(compact_stamp("2026-11-23T10:15:00xZ"), None);
         assert_eq!(compact_stamp("not a time at all"), None);
         assert_eq!(compact_stamp(""), None);
     }
@@ -168,6 +180,9 @@ mod tests {
             "é.png",
             &"a".repeat(121),
         ] {
+            assert!(!is_safe_name(bad), "{bad:?}");
+        }
+        for bad in ["CON.png", "nul.txt", "Com1", "a."] {
             assert!(!is_safe_name(bad), "{bad:?}");
         }
         assert!(is_safe_name("0001_x.png"));

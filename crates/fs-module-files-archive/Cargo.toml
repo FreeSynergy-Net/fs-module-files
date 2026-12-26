@@ -1,0 +1,14 @@
+[package]
+name = "fs-module-files-archive"
+description = "Safe file names for files a program writes (a title is untrusted text) and a deterministic ZIP of a list of named files"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+repository.workspace = true
+publish = false
+
+[dependencies]
+
+[dev-dependencies]

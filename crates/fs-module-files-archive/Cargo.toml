@@ -10,5 +10,5 @@ repository.workspace = true
 publish = false
 
 [dependencies]
+zip = { version = "=9.8.1", default-features = false, features = ["deflate"] }
 
-[dev-dependencies]

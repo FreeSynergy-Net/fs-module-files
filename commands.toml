@@ -132,7 +132,7 @@ label = "files.cmd.list"
 help = { text = "files.help.list", topic = "files-list" }
 
 [[commands.params]]
-path = "folder"
+path = "directory"
 type = "text"
 order = 1
 label = "files.param.folder"
@@ -203,7 +203,7 @@ label = "files.param.name"
 hint = "files.hint.name"
 
 [[commands.params]]
-path = "folder"
+path = "directory"
 type = "text"
 order = 2
 label = "files.param.folder"

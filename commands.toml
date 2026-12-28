@@ -1,0 +1,323 @@
+format = "fsp/1"
+role = "module"
+# Sheet of the module `files` (S1 of the members head, ideas/CUT-files-members-head-2026-12-29.md; lands ONLY together with S2, the service on the host words).
+# The tree is MEMBERS of the object host: the kinds `directory`, `file` and `link` store their one parent and a name (unique per parent and space by the
+# root format's compare key); the name of the stored kind is `directory` everywhere (no `folder`). The addressing is by RECORD ID only: no provider path id,
+# no OS path from a caller. `file` extends the media base (MediaObject): size, digest and media-type are MEASURED by the host, read-only on every write path.
+# A `link` holds the record id of its target, never an OS path; a target that is gone reads empty and nothing outside the store is followed.
+# The member keys are the ones of fs-format-fsp (member-of, parent, name-role, compare-key, unique-in-parent, name-space) plus `format-role` (C10 adds it); the ROOT is a parentless `directory`:
+# OPEN QUESTION to C10/A1: the format says the parent field is required, a parentless root then needs its own kind or `parent` optional for the root.
+# `catalog/` is generated from this file and committed by the tool run of the S2 head (not regenerated here: no local run).
+module = "files"
+contract = "files"
+contract_version = "0.0.2"
+scope = "own-contract"
+form_source_level = 2
+provides = ["files"]
+requires = [{ "module" = "person", "required" = true, "at_least" = "0.6.3" }]
+
+[[kinds]]
+kind = "entry"
+object = "Entry"
+label = "files.entry"
+sets = []
+# The object the generic words name: any member of the tree (directory, file or link).
+field = []
+
+[[kinds]]
+kind = "directory"
+object = "Directory"
+names = "name"
+label = "files.directory"
+ai_access = "no"
+# One state: the trash is a state of a directory (restore brings back the subtree, purge in bounded pages). Moves are `member_move` words of the host.
+sets = [{ "set" = "records", "version" = 1 }, { "set" = "records.trash", "version" = 1 }]
+member-of = "Directory"
+parent = "parent"
+name-role = "name"
+compare-key = "root"
+unique-in-parent = ["name"]
+name-space = "entries"
+format-role = "format"
+field = [
+  { name = "name", basic = "text", required = true, label = "files.directory.name" },
+  # Parentless = the ROOT of a tree (one owner, the format is fixed at creation: a change is a copy into a new tree).
+  { name = "parent", basic = "reference", target = "Directory", read_only = true, label = "files.directory.parent" },
+  { name = "format", basic = "choice", choices = ["portable", "linux", "windows", "apple"], read_only = true, label = "files.directory.format" },
+]
+
+[[kinds]]
+kind = "file"
+object = "File"
+names = "name"
+label = "files.file"
+extends = ["MediaObject"]
+ai_access = "no"
+sets = [{ "set" = "records", "version" = 1 }, { "set" = "records.trash", "version" = 1 }]
+member-of = "Directory"
+parent = "parent"
+name-role = "name"
+compare-key = "root"
+unique-in-parent = ["name"]
+name-space = "entries"
+format-role = "format"
+# size, digest and media-type come from the media base and are measured by the host (read-only for every caller); the bytes are written only by the host content words.
+field = [
+  { name = "parent", basic = "reference", target = "Directory", required = true, read_only = true, label = "files.file.parent" },
+  { name = "format", basic = "choice", choices = ["portable", "linux", "windows", "apple"], read_only = true, label = "files.file.format" },
+]
+
+[[kinds]]
+kind = "link"
+object = "Link"
+names = "name"
+label = "files.link"
+ai_access = "no"
+sets = [{ "set" = "records", "version" = 1 }, { "set" = "records.trash", "version" = 1 }]
+member-of = "Directory"
+parent = "parent"
+name-role = "name"
+compare-key = "root"
+unique-in-parent = ["name"]
+name-space = "entries"
+format-role = "format"
+# The target is a record id of this store, never an OS path; a target that is gone reads empty (on_gone read) and nothing outside the store is followed.
+field = [
+  { name = "name", basic = "text", required = true, label = "files.link.name" },
+  { name = "parent", basic = "reference", target = "Directory", required = true, read_only = true, label = "files.link.parent" },
+  { name = "format", basic = "choice", choices = ["portable", "linux", "windows", "apple"], read_only = true, label = "files.link.format" },
+  { name = "target", basic = "reference", target = "File", required = true, label = "files.link.target" },
+]
+
+[[kinds]]
+kind = "publication"
+object = "Publication"
+label = "publication"
+standard = "none"
+extends = ["Object"]
+sets = []
+field = [
+  { name = "source", basic = "reference", required = true, read_only = true, label = "publication.source" },
+  { name = "format", basic = "text", required = true, label = "publication.format" },
+  { name = "targetFolder", basic = "reference", required = true, read_only = true, label = "publication.target-folder" },
+  { name = "targetName", basic = "text", required = true, read_only = true, label = "publication.target-name" },
+  { name = "revision", basic = "text", read_only = true, label = "publication.revision" },
+  { name = "baseDigest", basic = "text", read_only = true, label = "publication.base-digest" },
+  { name = "state", basic = "choice", choices = ["current", "rewritten", "stopped"], required = true, read_only = true, label = "publication.state" },
+]
+
+[[kinds]]
+kind = "storage-place"
+object = "Collection"
+label = "storage-place"
+standard = "none"
+extends = ["Object"]
+sets = []
+field = [
+  { name = "name", basic = "text", required = true, label = "storage-place.name" },
+  { name = "anchor", basic = "reference", required = true, read_only = true, label = "storage-place.anchor" },
+  { name = "mediaKind", basic = "mediaType", label = "storage-place.media-kind" },
+  { name = "save", basic = "choice", choices = ["ask", "silent"], required = true, label = "storage-place.save" },
+  { name = "openForAi", basic = "flag", label = "storage-place.open-for-ai" },
+]
+
+[[commands]]
+capability = "files.list"
+object = "Entry"
+activity = "Read"
+access = "read"
+call = "FormSource.invoke"
+label = "files.cmd.list"
+help = { text = "files.help.list", topic = "files-list" }
+
+[[commands.params]]
+path = "directory"
+type = "text"
+order = 1
+label = "files.param.directory"
+hint = "files.hint.directory"
+
+[[commands.params]]
+path = "trash"
+type = "flag"
+order = 2
+label = "files.param.trash"
+hint = "files.hint.trash"
+
+[[commands.params]]
+path = "sort"
+type = "text"
+order = 3
+label = "files.param.sort"
+hint = "files.hint.sort"
+choices = [{ label = "files.choice.sort.name", value = "name" }, { label = "files.choice.sort.modified", value = "modified" }, { label = "files.choice.sort.size", value = "size" }]
+
+[[commands.params]]
+path = "cursor"
+type = "text"
+order = 4
+label = "files.param.cursor"
+hint = "files.hint.cursor"
+
+[[commands.params]]
+path = "limit"
+type = "number"
+order = 5
+label = "files.param.limit"
+hint = "files.hint.limit"
+
+[[commands]]
+capability = "files.get"
+object = "Entry"
+activity = "Read"
+access = "read"
+call = "FormSource.invoke"
+label = "files.cmd.get"
+one_of = [["id", "record"]]
+help = { text = "files.help.get", topic = "files-get" }
+
+[[commands.params]]
+path = "id"
+type = "text"
+order = 1
+label = "files.param.id"
+hint = "files.hint.get-id"
+
+[[commands]]
+capability = "files.directory.create"
+object = "Directory"
+activity = "Create"
+access = "write"
+call = "FormSource.invoke"
+label = "files.cmd.directory-create"
+human_only = true
+help = { text = "files.help.directory.create", topic = "files-directory-create" }
+
+[[commands.params]]
+path = "name"
+type = "text"
+required = true
+order = 1
+label = "files.param.name"
+hint = "files.hint.name"
+
+[[commands.params]]
+path = "directory"
+type = "text"
+order = 2
+label = "files.param.directory"
+hint = "files.hint.into"
+
+[[commands]]
+capability = "files.rename"
+object = "Entry"
+activity = "Update"
+access = "write"
+call = "FormSource.invoke"
+label = "files.cmd.rename"
+human_only = true
+one_of = [["id", "record"]]
+help = { text = "files.help.rename", topic = "files-rename" }
+
+[[commands.params]]
+path = "id"
+type = "text"
+order = 1
+label = "files.param.id"
+hint = "files.hint.named"
+
+[[commands.params]]
+path = "name"
+type = "text"
+required = true
+order = 2
+label = "files.param.name"
+hint = "files.hint.new-name"
+
+[[commands]]
+capability = "files.move"
+object = "Entry"
+activity = "Update"
+access = "write"
+call = "FormSource.invoke"
+label = "files.cmd.move"
+human_only = true
+one_of = [["id", "record"]]
+help = { text = "files.help.move", topic = "files-move" }
+
+[[commands.params]]
+path = "id"
+type = "text"
+order = 1
+label = "files.param.id"
+hint = "files.hint.named"
+
+[[commands.params]]
+path = "to"
+type = "text"
+order = 2
+label = "files.param.to"
+hint = "files.hint.into"
+
+[[commands]]
+capability = "files.trash"
+object = "Entry"
+activity = "Delete"
+access = "delete"
+call = "FormSource.invoke"
+label = "files.cmd.trash"
+human_only = true
+one_of = [["id", "record"]]
+help = { text = "files.help.trash", topic = "files-trash" }
+
+[[commands.params]]
+path = "id"
+type = "text"
+order = 1
+label = "files.param.id"
+hint = "files.hint.named"
+
+[[commands]]
+capability = "files.restore"
+object = "Entry"
+activity = "Update"
+access = "write"
+call = "FormSource.invoke"
+label = "files.cmd.restore"
+human_only = true
+one_of = [["id", "record"]]
+help = { text = "files.help.restore", topic = "files-restore" }
+
+[[commands.params]]
+path = "id"
+type = "text"
+order = 1
+label = "files.param.id"
+hint = "files.hint.trashed"
+
+[[commands.params]]
+path = "to"
+type = "text"
+order = 2
+label = "files.param.to"
+hint = "files.hint.restore-to"
+
+[[commands]]
+capability = "files.delete"
+object = "Entry"
+activity = "Delete"
+access = "delete"
+call = "FormSource.invoke"
+label = "files.cmd.delete"
+human_only = true
+one_of = [["id", "record"]]
+question = "files.ask.delete"
+help = { text = "files.help.delete", topic = "files-delete" }
+
+[[commands.params]]
+path = "id"
+type = "text"
+order = 1
+label = "files.param.id"
+hint = "files.hint.trashed"
+

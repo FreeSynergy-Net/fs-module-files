@@ -12,6 +12,7 @@
 mod args;
 mod bin_cmds;
 mod commands;
+mod content;
 mod describe;
 mod edit_cmds;
 mod errors;
@@ -24,14 +25,15 @@ mod scope;
 mod tree;
 
 pub use args::{Args, CREATE_ARGS, DELETE_ARGS, GET_ARGS, LIST_ARGS, MOVE_ARGS, RENAME_ARGS};
-pub use args::{RESTORE_ARGS, TRASH_ARGS};
+pub use args::{CONTENT_SET_ARGS, RESTORE_ARGS, TRASH_ARGS};
 pub use commands::{FilesCommand, Handlers, Reply, handlers};
+pub use content::{TextContent, digest_of};
 pub use describe::{ENTRY, EntryType, PROGRAM as TYPE_PROGRAM};
 pub use errors::{no_expect, refusal_of, refuse};
 pub use keys::{
-    COMMAND_DELETE, COMMAND_FOLDER_CREATE, COMMAND_GET, COMMAND_LIST, COMMAND_MOVE, COMMAND_RENAME,
-    COMMAND_RESTORE, COMMAND_TRASH, FORM_ROWS, LEVEL, NOT_A_FOLDER, PAGE_MAX, PROVIDER,
-    STATE_TRASH,
+    COMMAND_CONTENT_SET, COMMAND_DELETE, COMMAND_FOLDER_CREATE, COMMAND_GET, COMMAND_LIST,
+    COMMAND_MOVE, COMMAND_RENAME, COMMAND_RESTORE, COMMAND_TRASH, CONTENT_MAX_BYTES, FORM_CONTENT,
+    FORM_ROWS, LEVEL, NOT_A_FOLDER, PAGE_MAX, PROVIDER, STATE_TRASH,
 };
 pub use listing::Listing;
 pub use offer::Offer;

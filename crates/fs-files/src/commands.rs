@@ -41,12 +41,13 @@ pub(crate) fn done(record: &str, word: &str) -> Applied {
 /// Never in practice: the keys are different, non-empty constants.
 #[must_use]
 pub fn handlers() -> Handlers {
-    let all: [Box<dyn FilesCommand>; 8] = [
+    let all: [Box<dyn FilesCommand>; 9] = [
         Box::new(read_cmds::List),
         Box::new(read_cmds::Get),
         Box::new(edit_cmds::FolderCreate),
         Box::new(edit_cmds::Rename),
         Box::new(edit_cmds::Move),
+        Box::new(edit_cmds::ContentSet),
         Box::new(bin_cmds::Trash),
         Box::new(bin_cmds::Restore),
         Box::new(bin_cmds::Delete),

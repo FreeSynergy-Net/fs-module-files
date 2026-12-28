@@ -195,6 +195,51 @@
       ]
     },
     {
+      "access": "write",
+      "activity": "Update",
+      "call": "FormSource.invoke",
+      "capability": "files.content.set",
+      "expect": "required",
+      "help": {
+        "text": "files.help.content-set",
+        "topic": "files-content-set"
+      },
+      "human_only": true,
+      "label": "files.cmd.content-set",
+      "object": "Entry",
+      "one_of": [
+        [
+          "id",
+          "record"
+        ]
+      ],
+      "params": [
+        {
+          "hint": "files.hint.named",
+          "label": "files.param.id",
+          "order": 1,
+          "path": "id",
+          "type": "text"
+        },
+        {
+          "hint": "files.hint.content-text",
+          "label": "files.param.text",
+          "order": 2,
+          "path": "text",
+          "required": true,
+          "type": "text"
+        },
+        {
+          "hint": "files.hint.content-digest",
+          "label": "files.param.digest",
+          "order": 3,
+          "path": "digest",
+          "required": true,
+          "type": "text"
+        }
+      ]
+    },
+    {
       "access": "delete",
       "activity": "Delete",
       "call": "FormSource.invoke",

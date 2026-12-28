@@ -14,7 +14,10 @@
 
 use std::sync::Arc;
 
-use fs_files::{FORM_ROWS, Files, Handlers, LEVEL, PROVIDER, handlers, refuse};
+use fs_files::{
+    COMMAND_CONTENT_SET, FORM_CONTENT, FORM_ROWS, Files, Handlers, LEVEL, PROVIDER, handlers,
+    refuse,
+};
 use fs_kernel_interfaces::module::{
     Applied, Blob, ChangeFeed, ChangePage, ChangesQuery, ClearedRevert, Context, Declaration,
     ModuleCore, ModuleRead, Page, PageQuery, Refusal, RightsRules, StepRef,
@@ -22,9 +25,9 @@ use fs_kernel_interfaces::module::{
 use fs_kernel_interfaces::object::Stamped;
 use fs_kernel_module::{CommandKind, ModuleCatalog, declaration};
 use fs_kernel_storage::StorageProvider;
-use fs_kernel_types::{PersonRef, Utc};
+use fs_kernel_types::{CheckedName as _, PersonRef, Utc};
 
-use crate::pages::rows_form;
+use crate::pages::{content_form, content_page, rows_form};
 
 /// How the provider is asked for one request: a handle of the person who asks (never shared with another request).
 type Asking<P> = Box<dyn Fn(&PersonRef) -> Arc<P> + Send + Sync>;
@@ -41,7 +44,14 @@ pub struct FilesCore<P> {
 fn declared() -> Declaration {
     let commands = ModuleCatalog::parse(include_str!("../data/commands.json"))
         .expect("the embedded commands.json reads")
-        .declared_commands(|_| CommandKind::Set);
+        .declared_commands(|key| {
+            // `expect` is for a command on one record: the text of a file is replaced on its record
+            if key.as_str() == COMMAND_CONTENT_SET {
+                CommandKind::Record
+            } else {
+                CommandKind::Set
+            }
+        });
     declaration(&commands).expect("the embedded commands.json declares every command completely")
 }
 
@@ -88,17 +98,23 @@ impl<P: StorageProvider + 'static> ModuleRead for FilesCore<P> {
     }
 
     async fn page(&self, cx: &Context, q: PageQuery) -> Result<Page, Refusal> {
-        if !rows_form(&q.form) {
+        let content = content_form(&q.form);
+        if !content && !rows_form(&q.form) {
             return Err(refuse(
                 "unknown-form",
                 404,
-                format!("this module draws {FORM_ROWS} (the entries of a folder)"),
+                format!(
+                    "this module draws {FORM_ROWS} (the entries of a folder) and {FORM_CONTENT} (one file as text)"
+                ),
             ));
         }
         if self.rules.hidden(cx, "", "").is_some() {
             return Ok(Page::default());
         }
         let provider = self.asked(cx);
+        if content {
+            return content_page(&Files::over(&*provider), &q).await;
+        }
         crate::pages::entries_page(&Files::over(&*provider), &q).await
     }
 

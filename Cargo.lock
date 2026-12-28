@@ -922,6 +922,7 @@ dependencies = [
  "fs-kernel-registry",
  "fs-kernel-storage",
  "fs-kernel-types",
+ "sha2 0.10.9",
  "tokio",
 ]
 

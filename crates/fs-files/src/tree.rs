@@ -19,7 +19,7 @@ use crate::scope::{Place, Scope};
 
 /// The files of one provider as asked by one person.
 pub struct Files<'a> {
-    provider: &'a dyn StorageProvider,
+    pub(crate) provider: &'a dyn StorageProvider,
 }
 
 impl<'a> Files<'a> {

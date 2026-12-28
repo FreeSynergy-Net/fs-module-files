@@ -31,5 +31,31 @@
       "id": "text",
       "state": "text"
     }
+  },
+  {
+    "name": "single-record",
+    "version": "1.1.0",
+    "type": "Entry",
+    "map": {
+      "item": "Entry",
+      "label": "name",
+      "content": "text",
+      "media-type": "type",
+      "fields": [
+        "revision",
+        "digest"
+      ],
+      "edit": [
+        "files.content.set"
+      ]
+    },
+    "fields": {
+      "name": "text",
+      "type": "text",
+      "text": "text",
+      "revision": "text",
+      "digest": "text",
+      "id": "text"
+    }
   }
 ]

@@ -33,3 +33,10 @@ pub const COMMAND_TRASH: &str = "files.trash";
 pub const COMMAND_RESTORE: &str = "files.restore";
 /// `files.delete`: gone for good, from the trash only (delete).
 pub const COMMAND_DELETE: &str = "files.delete";
+
+/// `files.content.set`: replace the TEXT of a file, only if its revision is the one the caller read (write, human only).
+pub const COMMAND_CONTENT_SET: &str = "files.content.set";
+/// The form that shows ONE file as text (`id`, `name`, `type`, `text`, `revision`); the code editor reads it as a single record.
+pub const FORM_CONTENT: &str = "single-record@1.1.0";
+/// The most bytes of text the module reads or writes (a file above it is refused, never cut); data of the module, 1 MiB.
+pub const CONTENT_MAX_BYTES: u64 = 1_048_576;

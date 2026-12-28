@@ -27,6 +27,8 @@ pub const MOVE_ARGS: [&str; 2] = ["id", "to"];
 pub const TRASH_ARGS: [&str; 1] = ["id"];
 /// The arguments `files.restore` takes: the entry, and optionally a folder to put it into (empty = its old place).
 pub const RESTORE_ARGS: [&str; 2] = ["id", "to"];
+/// The arguments `files.content.set` takes: the entry, the new text and the sha256 digest of the bytes read; the revision the caller read is the `expect` of the call.
+pub const CONTENT_SET_ARGS: [&str; 3] = ["id", "text", "digest"];
 /// The arguments `files.delete` takes: the entry.
 pub const DELETE_ARGS: [&str; 1] = ["id"];
 
@@ -66,6 +68,12 @@ impl<'a> Args<'a> {
     #[must_use]
     pub fn text(&self, name: &str) -> &str {
         self.got.get(name).map_or("", |t| t.trim())
+    }
+
+    /// The text of an argument EXACTLY as given (no trimming: file content keeps its blanks and its last newline), `None` when absent.
+    #[must_use]
+    pub fn raw(&self, name: &str) -> Option<&str> {
+        self.got.get(name).map(String::as_str)
     }
 
     /// A name argument as a checked `EntryName`.

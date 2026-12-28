@@ -10,8 +10,8 @@ use std::path::PathBuf;
 
 use common::{Fx, invoke};
 use fs_files::{
-    CREATE_ARGS, DELETE_ARGS, EntryType, GET_ARGS, LIST_ARGS, MOVE_ARGS, RENAME_ARGS, RESTORE_ARGS,
-    TRASH_ARGS,
+    CONTENT_SET_ARGS, CREATE_ARGS, DELETE_ARGS, EntryType, GET_ARGS, LIST_ARGS, MOVE_ARGS,
+    RENAME_ARGS, RESTORE_ARGS, TRASH_ARGS,
 };
 use fs_files_service::{read_type_catalog, type_catalog_bytes};
 use fs_kernel_interfaces::capabilities::{is_known, is_well_formed};
@@ -124,6 +124,7 @@ fn the_argument_lists_are_the_parameters_of_the_file() {
     assert_eq!(names("files.folder.create"), CREATE_ARGS);
     assert_eq!(names("files.rename"), RENAME_ARGS);
     assert_eq!(names("files.move"), MOVE_ARGS);
+    assert_eq!(names("files.content.set"), CONTENT_SET_ARGS);
     assert_eq!(names("files.trash"), TRASH_ARGS);
     assert_eq!(names("files.restore"), RESTORE_ARGS);
     assert_eq!(names("files.delete"), DELETE_ARGS);
@@ -132,7 +133,7 @@ fn the_argument_lists_are_the_parameters_of_the_file() {
 #[tokio::test]
 async fn every_capability_of_the_file_is_served_and_nothing_else_is() {
     let fx = Fx::new();
-    assert_eq!(keys().len(), 8);
+    assert_eq!(keys().len(), 9);
     for key in keys() {
         let said = invoke(&fx.core, &fx.me, &key, "", &[]).await;
         // An empty call is refused for its arguments or runs (list), never as "no such command".

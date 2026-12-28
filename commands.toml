@@ -7,6 +7,7 @@ role = "module"
 # A `link` holds the record id of its target, never an OS path; a target that is gone reads empty and nothing outside the store is followed.
 # The member keys are the ones of fs-format-fsp (member-of, parent, name-role, compare-key, unique-in-parent, name-space) plus `format-role` (C10 adds it); the ROOT is a parentless `directory`:
 # The ROOT is a parentless `directory` (no own tree kind): the reader lets `parent` be optional ONLY when member-of names the kind itself; for `file` and `link` (member-of Directory) it stays required. A root refuses to move; the format is fixed at the root.
+# S1 keeps the TEXT keys of the old catalog (texts/ is untouched: the catalog tests of the service pair the words with the labels of catalog/commands.json); the S2 head renames the keys (`files.cmd.directory-create`, `files.param.directory`, ...) and adds the labels of the new kinds in en and de together with the regenerated catalog.
 # `catalog/` is generated from this file and committed by the tool run of the S2 head (not regenerated here: no local run).
 module = "files"
 contract = "files"
@@ -131,11 +132,11 @@ label = "files.cmd.list"
 help = { text = "files.help.list", topic = "files-list" }
 
 [[commands.params]]
-path = "directory"
+path = "folder"
 type = "text"
 order = 1
-label = "files.param.directory"
-hint = "files.hint.directory"
+label = "files.param.folder"
+hint = "files.hint.folder"
 
 [[commands.params]]
 path = "trash"
@@ -189,9 +190,9 @@ object = "Directory"
 activity = "Create"
 access = "write"
 call = "FormSource.invoke"
-label = "files.cmd.directory-create"
+label = "files.cmd.folder-create"
 human_only = true
-help = { text = "files.help.directory.create", topic = "files-directory-create" }
+help = { text = "files.help.folder.create", topic = "files-folder-create" }
 
 [[commands.params]]
 path = "name"
@@ -202,10 +203,10 @@ label = "files.param.name"
 hint = "files.hint.name"
 
 [[commands.params]]
-path = "directory"
+path = "folder"
 type = "text"
 order = 2
-label = "files.param.directory"
+label = "files.param.folder"
 hint = "files.hint.into"
 
 [[commands]]

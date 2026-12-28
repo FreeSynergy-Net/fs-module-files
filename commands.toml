@@ -6,7 +6,7 @@ role = "module"
 # no OS path from a caller. `file` extends the media base (MediaObject): size, digest and media-type are MEASURED by the host, read-only on every write path.
 # A `link` holds the record id of its target, never an OS path; a target that is gone reads empty and nothing outside the store is followed.
 # The member keys are the ones of fs-format-fsp (member-of, parent, name-role, compare-key, unique-in-parent, name-space) plus `format-role` (C10 adds it); the ROOT is a parentless `directory`:
-# OPEN QUESTION to C10/A1: the format says the parent field is required, a parentless root then needs its own kind or `parent` optional for the root.
+# The ROOT is a parentless `directory` (no own tree kind): the reader lets `parent` be optional ONLY when member-of names the kind itself; for `file` and `link` (member-of Directory) it stays required. A root refuses to move; the format is fixed at the root.
 # `catalog/` is generated from this file and committed by the tool run of the S2 head (not regenerated here: no local run).
 module = "files"
 contract = "files"

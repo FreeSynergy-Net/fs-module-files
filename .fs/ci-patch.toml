@@ -1,8 +1,8 @@
 # CI line only (never landed): the neighbours that are not in the index yet, by the exact sha of the owner's pushed commit.
-[patch.freesynergy]
 [registries.freesynergy]
 index = "https://github.com/FreeSynergy-Net/fs-crates"
 
+[patch.freesynergy]
 fs-core-value = { git = "https://github.com/FreeSynergy-Net/fs-core-registry", rev = "d17fbc62628d60e324f668cc704035f4ab375ca7" }
 fs-core-time = { git = "https://github.com/FreeSynergy-Net/fs-core-registry", rev = "d17fbc62628d60e324f668cc704035f4ab375ca7" }
 fs-core-command = { git = "https://github.com/FreeSynergy-Net/fs-core-registry", rev = "d17fbc62628d60e324f668cc704035f4ab375ca7" }

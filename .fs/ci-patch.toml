@@ -12,4 +12,4 @@ fs-format-synonyms = { git = "https://github.com/FreeSynergy-Net/fs-format-synon
 fs-format-target = { git = "https://github.com/FreeSynergy-Net/fs-format-target", rev = "525685df4ca48509a1301a08003c2961ac065fd2" }
 fs-format-command-line = { git = "https://github.com/FreeSynergy-Net/fs-format-command-line", rev = "bb4f68af0a7de8f7c1485561868f0d33cd22bc62" }
 fs-format-toml = { git = "https://github.com/FreeSynergy-Net/fs-format-toml", rev = "96e52608aed4545a5e0c278c0b758d295df6c769" }
-fs-format-fsp = { git = "https://github.com/FreeSynergy-Net/fs-format-fsp", rev = "4af3f544396052fdd83a497c4db124d2b99d188e" }
+fs-format-fsp = { git = "https://github.com/FreeSynergy-Net/fs-format-fsp", rev = "552ec44053f8e0aba89f1d30cb900e2d829d6fa3" }

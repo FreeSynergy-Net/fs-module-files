@@ -44,7 +44,7 @@ field = [
   { name = "name", basic = "text", required = true, label = "files.directory.name" },
   # Parentless = the ROOT of a tree (one owner, the format is fixed at creation: a change is a copy into a new tree).
   { name = "parent", basic = "reference", target = "Directory", read_only = true, label = "files.directory.parent" },
-  { name = "format", basic = "choice", choices = ["portable", "linux", "windows", "apple"], read_only = true, label = "files.directory.format" },
+  { name = "format", basic = "choice", choices = ["portable", "linux", "windows", "apple"], required = true, read_only = true, label = "files.directory.format" },
 ]
 
 [[kinds]]
@@ -65,7 +65,7 @@ format-role = "format"
 # size, digest and media-type come from the media base and are measured by the host (read-only for every caller); the bytes are written only by the host content words.
 field = [
   { name = "parent", basic = "reference", target = "Directory", required = true, read_only = true, label = "files.file.parent" },
-  { name = "format", basic = "choice", choices = ["portable", "linux", "windows", "apple"], read_only = true, label = "files.file.format" },
+  { name = "format", basic = "choice", choices = ["portable", "linux", "windows", "apple"], required = true, read_only = true, label = "files.file.format" },
 ]
 
 [[kinds]]
@@ -86,7 +86,7 @@ format-role = "format"
 field = [
   { name = "name", basic = "text", required = true, label = "files.link.name" },
   { name = "parent", basic = "reference", target = "Directory", required = true, read_only = true, label = "files.link.parent" },
-  { name = "format", basic = "choice", choices = ["portable", "linux", "windows", "apple"], read_only = true, label = "files.link.format" },
+  { name = "format", basic = "choice", choices = ["portable", "linux", "windows", "apple"], required = true, read_only = true, label = "files.link.format" },
   { name = "target", basic = "reference", target = "File", required = true, label = "files.link.target" },
 ]
 

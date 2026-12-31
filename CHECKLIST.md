@@ -9,7 +9,7 @@ What is left to complete THIS repo (English; public).
 - [x] `fs-lib-storage-local` is not released (branch `unreviewed/first-slice-070`): release it, then drop its entry in the dev patch block. (done 16.12.2026)
 - [x] The capability keys `files.*` are in `capabilities.txt` of fs-kernel-interfaces `next/0.7.0`: wait for the 0.7.0 release, then the dependencies need no patch. (done 16.12.2026)
 - [x] Entry of the repo in the release tooling (the preapproved list, the module and repo rows of the blueprint catalog); a step of the owner of fs-tool-release. (done 16.12.2026: the preapproved list meant here is `.fs/preapproved.toml` of fs-tool-release; it is not the allow list of the registry, see the next line)
-- [ ] The registry `fs-crates` has no line for this repo in `allowed-sources.txt`: needed only if the crates `fs-files` and `fs-files-service` are to be served (the RPM and MSI do not need it).
+- [ ] The Repository `data/crate-sources.toml` has no line for this repo: needed only if the crates `fs-files` and `fs-files-service` are to be served (the RPM and MSI do not need it).
 
 ## Slice 1 gaps
 

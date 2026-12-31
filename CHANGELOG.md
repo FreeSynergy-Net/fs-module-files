@@ -2,6 +2,10 @@
 
 Version = tag; both crates carry the same version.
 
+## Unreleased
+
+- Changed (R5, index window; AI-assisted by Claude Sonnet 5.5): the registry `freesynergy` is the sparse index of the repository Repository (`.cargo/config.toml`) and `Cargo.lock` is regenerated (no source names fs-crates). No code changes.
+
 ## 0.3.0
 
 Working version, only lightly tested, may change.
